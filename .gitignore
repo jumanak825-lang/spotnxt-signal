@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Collected by hand, may hold real brand names: not committed
+data/real/competitor_ads.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Next.js build output, if a build is ever run from the repo root
+.next/
+out/

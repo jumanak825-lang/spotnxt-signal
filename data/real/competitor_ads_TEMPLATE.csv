@@ -1,0 +1,3 @@
+snapshot_date,brand,page_name,ad_library_id,start_date,platforms,format,language,hook_type,offer_type,discount_pct,occasion,headline,primary_text,landing_domain,is_active
+14/12/2026,"EXAMPLE ROW, DELETE ME",Example Modest Wear,000000000000000,02/11/2026,"facebook,instagram",image,en,offer,free_shipping,0,none,Free delivery across the UAE,Example copy. Replace this row with a real ad.,example.invalid,true
+2026-12-14,"SECOND EXAMPLE ROW, DELETE ME",Example Abaya House,111111111111111,2026-11-20,instagram,ugc_video,ar,,,,,باقة رمضان بسعر خاص,Leave tag columns blank and the tagger fills them in.,example.invalid,true

@@ -1,0 +1,11 @@
+{
+  "name": "spotnxt-signal-tools",
+  "private": true,
+  "description": "Repo level tooling only. The deployed app is web/, which has its own package.json.",
+  "scripts": {
+    "shoot": "node screenshots/shoot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

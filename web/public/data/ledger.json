@@ -1,0 +1,202 @@
+{
+ "actions": [
+  {
+   "action_id": "led_001",
+   "created_at": "2026-09-08",
+   "measured_at": "2026-09-22",
+   "type": "pause_fatigued",
+   "type_label": "Pause fatigued ad",
+   "target_ids": [],
+   "expected_impact_aed": 4100.0,
+   "measured_impact_aed": 4444.51,
+   "error_pct": 8.4,
+   "within_band": true,
+   "confidence": "high",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_002",
+   "created_at": "2026-09-15",
+   "measured_at": "2026-09-29",
+   "type": "shift_budget",
+   "type_label": "Shift budget",
+   "target_ids": [],
+   "expected_impact_aed": 5200.0,
+   "measured_impact_aed": 6106.4,
+   "error_pct": 17.4,
+   "within_band": true,
+   "confidence": "medium",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_003",
+   "created_at": "2026-09-29",
+   "measured_at": "2026-10-13",
+   "type": "new_creative_from_driver",
+   "type_label": "New creative from driver",
+   "target_ids": [],
+   "expected_impact_aed": 6400.0,
+   "measured_impact_aed": 5995.21,
+   "error_pct": -6.3,
+   "within_band": true,
+   "confidence": "high",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_004",
+   "created_at": "2026-10-06",
+   "measured_at": "2026-10-20",
+   "type": "pause_fatigued",
+   "type_label": "Pause fatigued ad",
+   "target_ids": [],
+   "expected_impact_aed": 3300.0,
+   "measured_impact_aed": 2803.44,
+   "error_pct": -15.0,
+   "within_band": true,
+   "confidence": "medium",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_005",
+   "created_at": "2026-10-13",
+   "measured_at": "2026-10-27",
+   "type": "offer_correction",
+   "type_label": "Offer correction",
+   "target_ids": [],
+   "expected_impact_aed": 2600.0,
+   "measured_impact_aed": 2570.49,
+   "error_pct": -1.1,
+   "within_band": true,
+   "confidence": "high",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_006",
+   "created_at": "2026-10-20",
+   "measured_at": "2026-11-03",
+   "type": "shift_budget",
+   "type_label": "Shift budget",
+   "target_ids": [],
+   "expected_impact_aed": 4800.0,
+   "measured_impact_aed": 4556.48,
+   "error_pct": -5.1,
+   "within_band": true,
+   "confidence": "high",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_007",
+   "created_at": "2026-10-27",
+   "measured_at": "2026-11-10",
+   "type": "close_market_gap",
+   "type_label": "Close a market gap",
+   "target_ids": [],
+   "expected_impact_aed": 5600.0,
+   "measured_impact_aed": 3754.96,
+   "error_pct": -32.9,
+   "within_band": false,
+   "confidence": "medium",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_008",
+   "created_at": "2026-11-03",
+   "measured_at": "2026-11-17",
+   "type": "new_creative_from_driver",
+   "type_label": "New creative from driver",
+   "target_ids": [],
+   "expected_impact_aed": 7100.0,
+   "measured_impact_aed": 3485.02,
+   "error_pct": -50.9,
+   "within_band": false,
+   "confidence": "medium",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_009",
+   "created_at": "2026-11-10",
+   "measured_at": "2026-11-24",
+   "type": "seasonal_prep",
+   "type_label": "Seasonal prep",
+   "target_ids": [],
+   "expected_impact_aed": 9200.0,
+   "measured_impact_aed": 7094.48,
+   "error_pct": -22.9,
+   "within_band": true,
+   "confidence": "medium",
+   "status": "measured"
+  },
+  {
+   "action_id": "led_010",
+   "created_at": "2026-11-17",
+   "measured_at": "2026-12-01",
+   "type": "pause_fatigued",
+   "type_label": "Pause fatigued ad",
+   "target_ids": [],
+   "expected_impact_aed": 3900.0,
+   "measured_impact_aed": 3139.5,
+   "error_pct": -19.5,
+   "within_band": true,
+   "confidence": "medium",
+   "status": "measured"
+  }
+ ],
+ "hit_rate_by_type": [
+  {
+   "type": "pause_fatigued",
+   "label": "Pause fatigued ad",
+   "measured": 3,
+   "hits": 3,
+   "hit_rate_pct": 100.0,
+   "median_error_pct": 15.0
+  },
+  {
+   "type": "shift_budget",
+   "label": "Shift budget",
+   "measured": 2,
+   "hits": 2,
+   "hit_rate_pct": 100.0,
+   "median_error_pct": 11.2
+  },
+  {
+   "type": "seasonal_prep",
+   "label": "Seasonal prep",
+   "measured": 1,
+   "hits": 1,
+   "hit_rate_pct": 100.0,
+   "median_error_pct": 22.9
+  },
+  {
+   "type": "offer_correction",
+   "label": "Offer correction",
+   "measured": 1,
+   "hits": 1,
+   "hit_rate_pct": 100.0,
+   "median_error_pct": 1.1
+  },
+  {
+   "type": "new_creative_from_driver",
+   "label": "New creative from driver",
+   "measured": 2,
+   "hits": 1,
+   "hit_rate_pct": 50.0,
+   "median_error_pct": 28.6
+  },
+  {
+   "type": "close_market_gap",
+   "label": "Close a market gap",
+   "measured": 1,
+   "hits": 0,
+   "hit_rate_pct": 0.0,
+   "median_error_pct": 32.9
+  }
+ ],
+ "summary": {
+  "measured_count": 10,
+  "total_expected_aed": 52200.0,
+  "total_measured_aed": 43950.49,
+  "capture_rate_pct": 84.2,
+  "median_abs_error_pct": 16.2,
+  "hit_definition": "A forecast counts as a hit when the measured impact lands within 25% of it, measured 14 days after the action against the ads that were not touched."
+ }
+}
