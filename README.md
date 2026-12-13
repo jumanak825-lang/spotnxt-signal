@@ -119,22 +119,27 @@ Two more limits that are specific to this prototype:
 
 ## Deploying
 
-The live demo is on GitHub Pages, served from the `gh-pages` branch. Every route
-is prerendered, so the site needs no server. To rebuild and republish it:
+The live demo is on GitHub Pages, built and published by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to
+`main`, so the site always matches the committed code. Every route is
+prerendered, so it needs no server.
+
+To reproduce that build locally:
 
 ```bash
 cd web
 GITHUB_PAGES=true npm run build   # static export into web/out, base path /spotnxt-signal
 ```
 
-Then publish the contents of `web/out` to the `gh-pages` branch, keeping the
-`.nojekyll` file so that the `_next` directory is served.
+`GITHUB_PAGES=true` is the only thing that turns on the static export, the
+`/spotnxt-signal` base path, and a build without link prefetching. Without it
+the build is an ordinary Next.js build, which is what Vercel runs: import the
+repo in Vercel, set the **root directory to `web`**, framework Next.js, and
+deploy. The JSON in `web/public/data` is committed, so no Python runs on either
+host.
 
-`GITHUB_PAGES=true` is the only thing that turns on the export and the base
-path. Without it the build is an ordinary Next.js build, which is what Vercel
-runs: import the repo in Vercel, set the **root directory to `web`**, framework
-Next.js, and deploy. The JSON in `web/public/data` is committed, so no Python
-runs on either host.
+The `gh-pages` branch holds an earlier hand built export and is no longer used:
+the workflow publishes straight from the build artifact.
 
 ## Repository layout
 
