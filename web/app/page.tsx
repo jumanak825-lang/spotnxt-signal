@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { PREFETCH } from "@/components/nav";
 import { ArrowRight } from "lucide-react";
 
 import { ChartCard } from "@/components/chart-card";
@@ -80,7 +82,7 @@ export default function OverviewPage() {
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
-            <Link href="/actions">
+            <Link href="/actions" prefetch={PREFETCH}>
               See the full plan
               <ArrowRight className="size-4" aria-hidden />
             </Link>

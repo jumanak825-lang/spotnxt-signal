@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
         images: { unoptimized: true },
       }
     : {}),
+  env: { NEXT_PUBLIC_STATIC_EXPORT: onGithubPages ? "true" : "false" },
   cacheComponents: !onGithubPages,
   partialPrefetching: !onGithubPages,
   turbopack: {

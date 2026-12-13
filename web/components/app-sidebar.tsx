@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { NAV_ITEMS } from "@/components/nav";
+import { NAV_ITEMS, PREFETCH, normalisePath } from "@/components/nav";
 import {
   Sidebar,
   SidebarContent,
@@ -27,7 +27,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/">
+              <Link href="/" prefetch={PREFETCH}>
                 <span
                   aria-hidden
                   className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground num text-[13px] font-semibold"
@@ -53,7 +53,7 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV_ITEMS.map((item) => {
-                const active = pathname === item.href;
+                const active = normalisePath(pathname) === item.href;
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -61,7 +61,7 @@ export function AppSidebar() {
                       isActive={active}
                       tooltip={item.title}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} prefetch={PREFETCH}>
                         <item.icon aria-hidden />
                         <span>{item.title}</span>
                       </Link>
