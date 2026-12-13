@@ -1,6 +1,6 @@
 # Spotnxt Signal
 
-**Live demo:** not deployed yet. See "Deploying" below.
+**Live demo: https://jumanak825-lang.github.io/spotnxt-signal/**
 
 Spotnxt Signal is a data intelligence layer for a UAE D2C brand's paid social. It reads three things at once: the brand's own ad results, what competitors are running in the Meta Ad Library, and the UAE retail calendar. It turns them into one ranked action queue, where every action carries an expected AED impact, a confidence level, a one line reason, and the evidence behind it. The point is not another dashboard. A dashboard tells you ROAS fell; this tells you which four ads to pause, which AED 855 to move, what that is worth next month, and then measures whether it was right. The brand performance data in this prototype is **simulated**, labelled as such on every page and every chart that uses it. Every AED figure in the interface is computed from that data by code in `pipeline/analyse.py`. None of them are written by hand.
 
@@ -119,11 +119,22 @@ Two more limits that are specific to this prototype:
 
 ## Deploying
 
-Not deployed yet. The intended path, which needs a GitHub account and a Vercel account:
+The live demo is on GitHub Pages, served from the `gh-pages` branch. Every route
+is prerendered, so the site needs no server. To rebuild and republish it:
 
-1. Create a public GitHub repo named `spotnxt-signal` and push this directory.
-2. Import it in Vercel, set the **root directory to `web`**, framework Next.js, and deploy. The JSON in `web/public/data` is committed, so no Python runs on Vercel.
-3. Put the resulting URL at the top of this file.
+```bash
+cd web
+GITHUB_PAGES=true npm run build   # static export into web/out, base path /spotnxt-signal
+```
+
+Then publish the contents of `web/out` to the `gh-pages` branch, keeping the
+`.nojekyll` file so that the `_next` directory is served.
+
+`GITHUB_PAGES=true` is the only thing that turns on the export and the base
+path. Without it the build is an ordinary Next.js build, which is what Vercel
+runs: import the repo in Vercel, set the **root directory to `web`**, framework
+Next.js, and deploy. The JSON in `web/public/data` is committed, so no Python
+runs on either host.
 
 ## Repository layout
 
