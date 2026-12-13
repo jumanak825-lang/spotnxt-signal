@@ -17,3 +17,6 @@ Thumbs.db
 # Next.js build output, if a build is ever run from the repo root
 .next/
 out/
+
+# Scratch scripts and one-off captures used while debugging
+screenshots/_*
