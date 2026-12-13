@@ -1,0 +1,43 @@
+1:"$Sreact.fragment"
+2:"/spotnxt-signal/_next/static/chunks/12zzghlqdi8c5.js"
+3:"/spotnxt-signal/_next/static/chunks/07d_9qg-oyvv0.js"
+4:"/spotnxt-signal/_next/static/chunks/38x96i--9v_2u.js"
+5:"/spotnxt-signal/_next/static/chunks/38ji_lzdig4zo.js"
+6:"/spotnxt-signal/_next/static/chunks/2_8cluiemu7v0.js"
+7:"/spotnxt-signal/_next/static/chunks/15zz6bzpw0wml.js"
+8:I[89554,["$2","$3","$4","$5","$6","$7"],"ThemeProvider"]
+9:I[28231,["$2","$3","$4","$5","$6","$7"],"TooltipProvider"]
+a:I[11522,["$2","$3","$4","$5","$6","$7"],"SidebarProvider"]
+b:I[60313,["$2","$3","$4","$5","$6","$7"],"AppSidebar"]
+c:I[11522,["$2","$3","$4","$5","$6","$7"],"SidebarInset"]
+d:I[46217,["$2","$3","$4","$5","$6","$7"],"AppHeader"]
+e:I[39756,["$2","$3","$4","$5","$6","$7"],"default"]
+f:I[37457,["$2","$3","$4","$5","$6","$7"],"default"]
+13:"/spotnxt-signal/_next/static/chunks/2xv92vxg9mcf-.js"
+14:"/spotnxt-signal/_next/static/chunks/0m3y71rgi8k0r.js"
+15:I[5014,["$2","$3","$4","$5","$6","$7","$13","$14"],"default"]
+1a:"ViewportBoundary"
+1b:I[97367,["$2","$3","$4","$5","$6","$7"],"$1a"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2","$3","$4","$5","$6","$7"],"$1d"]
+1f:"$Sreact.suspense"
+21:I[68027,["$2","$3","$4","$5","$6","$7"],"default",1]
+:HL["/spotnxt-signal/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/spotnxt-signal/_next/static/chunks/3u7-afnl20-pt.css","style"]
+:HL["/spotnxt-signal/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/spotnxt-signal/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+11:X
+12:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","div",null,{"className":"mb-6 flex flex-wrap items-start justify-between gap-3","children":[["$","div",null,{"className":"min-w-0","children":[["$","h1",null,{"className":"text-2xl font-semibold tracking-[-0.01em]","children":"Impact Simulator"}],["$","p",null,{"className":"mt-1 max-w-3xl text-sm text-muted-foreground","children":"Pick the actions worth doing and see what next month looks like if they land. Accepted actions from the Action Plan are selected to start with."}]]}],["$","div",null,{"className":"flex shrink-0 items-center gap-2","children":["$","span",null,{"className":"inline-flex shrink-0 items-center gap-1.5 rounded-md border border-warning/30 bg-warning-bg px-2 py-0.5 text-xs font-medium text-warning-fg","title":"All brand performance figures in this prototype are simulated, not real results.","children":[["$","$L15",null,{"ref":"$undefined","icon":{"name":"flask-conical","size":24,"node":[["path",{"d":"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2","key":"18mbvz"}],["path",{"d":"M6.453 15h11.094","key":"3shlmq"}],["path",{"d":"M8.5 2h7","key":"csnxdl"}]]},"className":"size-3","aria-hidden":true}],"Simulated data"]}]}]]}],"$L16"],["$L17","$L18"],"$L19"]}],"p":false,"v":null}}]]
+10:[["children",{"s":"simulator","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$11"},"c":"$Q12"}]]
+0:{"P":null,"c":["","simulator",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/spotnxt-signal/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/spotnxt-signal/_next/static/chunks/3u7-afnl20-pt.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/spotnxt-signal/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/spotnxt-signal/_next/static/chunks/07d_9qg-oyvv0.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/spotnxt-signal/_next/static/chunks/38x96i--9v_2u.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/spotnxt-signal/_next/static/chunks/38ji_lzdig4zo.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/spotnxt-signal/_next/static/chunks/2_8cluiemu7v0.js","async":true,"nonce":"$undefined"}],["$","script","script-5",{"src":"/spotnxt-signal/_next/static/chunks/15zz6bzpw0wml.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L8",null,{"attribute":"class","defaultTheme":"light","enableSystem":false,"disableTransitionOnChange":true,"children":["$","$L9",null,{"delayDuration":200,"children":["$","$La",null,{"children":[["$","$Lb",null,{}],["$","$Lc",null,{"className":"min-w-0","children":[["$","$Ld",null,{}],["$","div",null,{"className":"mx-auto w-full max-w-[1280px] flex-1 px-3 py-6 sm:px-6","children":["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]}]}]}]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":"$L1c"}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$21",[["$","link","0",{"rel":"stylesheet","href":"/spotnxt-signal/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/spotnxt-signal/_next/static/chunks/3u7-afnl20-pt.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"yyK5maAq9yntZkwdNpisG"}
+22:I[21582,["$2","$3","$4","$5","$6","$7","$13","$14"],"Simulator"]
+23:I[97367,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+11:C
+16:["$","$L22",null,{}]
+17:["$","script","script-0",{"src":"/spotnxt-signal/_next/static/chunks/2xv92vxg9mcf-.js","async":true,"nonce":"$undefined"}]
+18:["$","script","script-1",{"src":"/spotnxt-signal/_next/static/chunks/0m3y71rgi8k0r.js","async":true,"nonce":"$undefined"}]
+19:["$","$L23",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+25:I[27201,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+20:[["$","title","0",{"children":"Impact Simulator"}],["$","meta","1",{"name":"description","content":"Turns a UAE brand's ad results, live competitor ads and the retail calendar into a ranked action queue, each action carrying an expected AED impact and the evidence behind it."}],["$","link","2",{"rel":"icon","href":"/spotnxt-signal/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L25","3",{}]]
+24:null

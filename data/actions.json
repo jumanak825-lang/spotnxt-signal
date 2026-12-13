@@ -1,0 +1,449 @@
+{
+ "actions": [
+  {
+   "id": "act_011",
+   "type": "offer_correction",
+   "type_label": "Offer correction",
+   "title": "Cut the 40% discount back to 17% plus a gift",
+   "reason": "Ads above 30% off return 2.53x while 17% off with a gift returns 3.62x. At 40% off the contribution margin falls to 17%, so breakeven rises to 5.9x and the deep discount does not clear it.",
+   "evidence_ref": "offers",
+   "evidence": {
+    "kind": "offer_comparison",
+    "deep": {
+     "avg_discount_pct": 39.7,
+     "roas": 2.53,
+     "spend_aed": 22125.68,
+     "margin_pct": 17.1,
+     "breakeven_roas": 5.86
+    },
+    "modest": {
+     "avg_discount_pct": 16.7,
+     "roas": 3.62,
+     "spend_aed": 43188.1
+    },
+    "formula": "Margin saved = monthly revenue on deep discounts x discount gap"
+   },
+   "impact_point_aed": 4293.04,
+   "impact_low_aed": 2833.15,
+   "impact_high_aed": 5752.94,
+   "metric": "saving",
+   "confidence": "medium",
+   "confidence_reason": "221 purchases behind the estimate; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.1,
+   "priority": 3305.64,
+   "affected_ids": [
+    "ad_052",
+    "ad_053",
+    "ad_054",
+    "ad_055",
+    "ad_056"
+   ],
+   "rank": 1
+  },
+  {
+   "id": "act_009",
+   "type": "close_market_gap",
+   "type_label": "Close a market gap",
+   "title": "Run gift with purchase in bilingual copy as creator style video",
+   "reason": "Only 5 of 150 competitor ads occupy this cell, and the account's own prospecting already returns 4.85x there against 3.19x overall, on 85 purchases across 2 ads. A novelty discount of 50% is applied because the cell is thinly tested.",
+   "evidence_ref": "gaps",
+   "evidence": {
+    "kind": "gap_cell",
+    "cell": {
+     "offer_type": "gift",
+     "language": "bilingual",
+     "competitor_ads": 5,
+     "competitor_median_days_live": 21,
+     "competitor_long_running": 1,
+     "brand_roas": 4.85,
+     "brand_spend_aed": 5413.15,
+     "brand_purchases": 85,
+     "brand_ads": 2,
+     "brand_has_data": true,
+     "best_format": "ugc_video",
+     "label": "gap",
+     "roas_vs_account": 1.68
+    },
+    "test_budget_aed": 7236.88,
+    "account_roas": 3.19,
+    "formula": "Extra revenue = test budget x (brand ROAS in the cell - account ROAS) x 0.5 novelty discount. The budget is moved rather than added, so only ROAS above the account average counts."
+   },
+   "impact_point_aed": 6014.72,
+   "impact_low_aed": 3247.58,
+   "impact_high_aed": 8781.86,
+   "metric": "revenue",
+   "confidence": "low",
+   "confidence_reason": "85 purchases behind the estimate; this action type has landed within band only 0% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 2706.62,
+   "affected_ids": [],
+   "rank": 2
+  },
+  {
+   "id": "act_007",
+   "type": "new_creative_from_driver",
+   "type_label": "New creative from driver",
+   "title": "Test more bundle offer creative",
+   "reason": "Bundle offer lifts predicted ROAS by 0.49 on average. It carries 6% of spend and returns 4.01x where the account averages 3.19x. Moving AED 7.2k a month behind it adds about 0.49x on that spend.",
+   "evidence_ref": "drivers",
+   "evidence": {
+    "kind": "driver",
+    "feature": "offer_type",
+    "value": "bundle",
+    "mean_shap": 0.4924,
+    "spend_share_pct": 5.9,
+    "observed_roas": 4.01,
+    "ad_weeks": 58,
+    "test_budget_aed": 7236.88,
+    "applied_lift": 0.492,
+    "account_roas": 3.19,
+    "formula": "Extra revenue = test budget x ROAS lift, where the lift is the lower of the model's SHAP estimate and the cell's observed ROAS above the account average"
+   },
+   "impact_point_aed": 3563.44,
+   "impact_low_aed": 2351.65,
+   "impact_high_aed": 4775.23,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "192 purchases behind the estimate; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 2494.41,
+   "affected_ids": [],
+   "rank": 3
+  },
+  {
+   "id": "act_003",
+   "type": "shift_budget",
+   "type_label": "Shift budget",
+   "title": "Move AED 855 a month from set_003_3 to set_006_2",
+   "reason": "set_006_2 (lookalike) returns 7.22x while set_003_3 (broad) returns 2.22x, a gap of 5.00x. The move is capped at 20% of the source budget per step.",
+   "evidence_ref": "adsets",
+   "evidence": {
+    "kind": "adset_pair",
+    "source": {
+     "adset_id": "set_003_3",
+     "roas": 2.22,
+     "spend_aed": 4274.63,
+     "audience_type": "broad"
+    },
+    "target": {
+     "adset_id": "set_006_2",
+     "roas": 7.22,
+     "spend_aed": 878.01,
+     "audience_type": "lookalike"
+    },
+    "moved_aed": 854.93,
+    "formula": "Extra revenue = moved AED x (target ROAS - source ROAS) x 0.7 diminishing returns factor"
+   },
+   "impact_point_aed": 2994.07,
+   "impact_low_aed": 1975.9,
+   "impact_high_aed": 4012.24,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "only 17 purchases behind the estimate; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 2095.85,
+   "affected_ids": [
+    "set_003_3",
+    "set_006_2"
+   ],
+   "rank": 4
+  },
+  {
+   "id": "act_006",
+   "type": "new_creative_from_driver",
+   "type_label": "New creative from driver",
+   "title": "Test more gift with purchase creative",
+   "reason": "Gift with purchase lifts predicted ROAS by 0.75 on average. It carries 17% of spend and returns 3.58x where the account averages 3.19x. Moving AED 7.2k a month behind it adds about 0.39x on that spend.",
+   "evidence_ref": "drivers",
+   "evidence": {
+    "kind": "driver",
+    "feature": "offer_type",
+    "value": "gift",
+    "mean_shap": 0.7475,
+    "spend_share_pct": 16.8,
+    "observed_roas": 3.58,
+    "ad_weeks": 151,
+    "test_budget_aed": 7236.88,
+    "applied_lift": 0.392,
+    "account_roas": 3.19,
+    "formula": "Extra revenue = test budget x ROAS lift, where the lift is the lower of the model's SHAP estimate and the cell's observed ROAS above the account average"
+   },
+   "impact_point_aed": 2838.59,
+   "impact_low_aed": 1873.3,
+   "impact_high_aed": 3803.89,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "526 purchases behind the estimate; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 1987.02,
+   "affected_ids": [],
+   "rank": 5
+  },
+  {
+   "id": "act_004",
+   "type": "shift_budget",
+   "type_label": "Shift budget",
+   "title": "Move AED 443 a month from set_006_3 to set_005_2",
+   "reason": "set_005_2 (retargeting) returns 8.60x while set_006_3 (broad) returns 1.78x, a gap of 6.82x. The move is capped at 20% of the source budget per step.",
+   "evidence_ref": "adsets",
+   "evidence": {
+    "kind": "adset_pair",
+    "source": {
+     "adset_id": "set_006_3",
+     "roas": 1.78,
+     "spend_aed": 2212.75,
+     "audience_type": "broad"
+    },
+    "target": {
+     "adset_id": "set_005_2",
+     "roas": 8.6,
+     "spend_aed": 1214.48,
+     "audience_type": "retargeting"
+    },
+    "moved_aed": 442.55,
+    "formula": "Extra revenue = moved AED x (target ROAS - source ROAS) x 0.7 diminishing returns factor"
+   },
+   "impact_point_aed": 2112.52,
+   "impact_low_aed": 1394.13,
+   "impact_high_aed": 2830.9,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "only 28 purchases behind the estimate; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 1478.76,
+   "affected_ids": [
+    "set_006_3",
+    "set_005_2"
+   ],
+   "rank": 6
+  },
+  {
+   "id": "act_010",
+   "type": "close_market_gap",
+   "type_label": "Close a market gap",
+   "title": "Run bundle offer in bilingual copy as creator style video",
+   "reason": "Only 2 of 150 competitor ads occupy this cell, and the account's own prospecting already returns 3.99x there against 3.19x overall, on 76 purchases across 4 ads. A novelty discount of 50% is applied because the cell is thinly tested.",
+   "evidence_ref": "gaps",
+   "evidence": {
+    "kind": "gap_cell",
+    "cell": {
+     "offer_type": "bundle",
+     "language": "bilingual",
+     "competitor_ads": 2,
+     "competitor_median_days_live": 13,
+     "competitor_long_running": 0,
+     "brand_roas": 3.99,
+     "brand_spend_aed": 6720.1,
+     "brand_purchases": 76,
+     "brand_ads": 4,
+     "brand_has_data": true,
+     "best_format": "ugc_video",
+     "label": "gap",
+     "roas_vs_account": 0.82
+    },
+    "test_budget_aed": 7236.88,
+    "account_roas": 3.19,
+    "formula": "Extra revenue = test budget x (brand ROAS in the cell - account ROAS) x 0.5 novelty discount. The budget is moved rather than added, so only ROAS above the account average counts."
+   },
+   "impact_point_aed": 2902.86,
+   "impact_low_aed": 1567.37,
+   "impact_high_aed": 4238.35,
+   "metric": "revenue",
+   "confidence": "low",
+   "confidence_reason": "76 purchases behind the estimate; this action type has landed within band only 0% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 1306.29,
+   "affected_ids": [],
+   "rank": 7
+  },
+  {
+   "id": "act_001",
+   "type": "pause_fatigued",
+   "type_label": "Pause fatigued ad",
+   "title": "Pause 4 fatigued english copy studio image ads",
+   "reason": "Their link CTR fell 46% against their own first week and they return 1.25x, below breakeven 2.0x. They are on track to spend AED 4.5k over the next 30 days.",
+   "evidence_ref": "fatigue",
+   "evidence": {
+    "kind": "fatigue_table",
+    "ad_ids": [
+     "ad_017",
+     "ad_013",
+     "ad_014",
+     "ad_016"
+    ],
+    "next_30_day_spend_aed": 4455.92,
+    "formula": "Saved contribution = next 30 day spend at the current rate x (1 - ad ROAS / breakeven ROAS)"
+   },
+   "impact_point_aed": 1674.28,
+   "impact_low_aed": 904.01,
+   "impact_high_aed": 2444.55,
+   "metric": "saving",
+   "confidence": "low",
+   "confidence_reason": "thin evidence, 8 purchases in the window; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.37,
+   "priority": 1033.75,
+   "affected_ids": [
+    "ad_017",
+    "ad_013",
+    "ad_014",
+    "ad_016"
+   ],
+   "rank": 8
+  },
+  {
+   "id": "act_005",
+   "type": "shift_budget",
+   "type_label": "Shift budget",
+   "title": "Move AED 531 a month from set_001_1 to set_005_1",
+   "reason": "set_005_1 (retargeting) returns 4.83x while set_001_1 (broad) returns 2.30x, a gap of 2.53x. The move is capped at 20% of the source budget per step.",
+   "evidence_ref": "adsets",
+   "evidence": {
+    "kind": "adset_pair",
+    "source": {
+     "adset_id": "set_001_1",
+     "roas": 2.3,
+     "spend_aed": 2653.14,
+     "audience_type": "broad"
+    },
+    "target": {
+     "adset_id": "set_005_1",
+     "roas": 4.83,
+     "spend_aed": 2348.88,
+     "audience_type": "retargeting"
+    },
+    "moved_aed": 530.63,
+    "formula": "Extra revenue = moved AED x (target ROAS - source ROAS) x 0.7 diminishing returns factor"
+   },
+   "impact_point_aed": 941.0,
+   "impact_low_aed": 621.0,
+   "impact_high_aed": 1261.0,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "36 purchases behind the estimate; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 658.7,
+   "affected_ids": [
+    "set_001_1",
+    "set_005_1"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "act_002",
+   "type": "pause_fatigued",
+   "type_label": "Pause fatigued ad",
+   "title": "Pause 1 fatigued arabic copy creator style video ad",
+   "reason": "Their link CTR fell 30% against their own first week and they return 0.56x, below breakeven 2.0x. They are on track to spend AED 806 over the next 30 days.",
+   "evidence_ref": "fatigue",
+   "evidence": {
+    "kind": "fatigue_table",
+    "ad_ids": [
+     "ad_038"
+    ],
+    "next_30_day_spend_aed": 805.8,
+    "formula": "Saved contribution = next 30 day spend at the current rate x (1 - ad ROAS / breakeven ROAS)"
+   },
+   "impact_point_aed": 580.18,
+   "impact_low_aed": 313.26,
+   "impact_high_aed": 847.09,
+   "metric": "saving",
+   "confidence": "low",
+   "confidence_reason": "thin evidence, 1 purchases in the window; this action type has landed within band 100% of the time; holdout error is 45% of mean ROAS.",
+   "urgency": 1.13,
+   "priority": 294.74,
+   "affected_ids": [
+    "ad_038"
+   ],
+   "rank": 10
+  },
+  {
+   "id": "act_008",
+   "type": "new_creative_from_driver",
+   "type_label": "New creative from driver",
+   "title": "Test more carousel creative",
+   "reason": "Carousel lifts predicted ROAS by 0.05 on average. It carries 19% of spend and returns 3.58x where the account averages 3.19x. Moving AED 7.2k a month behind it adds about 0.05x on that spend.",
+   "evidence_ref": "drivers",
+   "evidence": {
+    "kind": "driver",
+    "feature": "format",
+    "value": "carousel",
+    "mean_shap": 0.0521,
+    "spend_share_pct": 18.6,
+    "observed_roas": 3.58,
+    "ad_weeks": 158,
+    "test_budget_aed": 7236.88,
+    "applied_lift": 0.052,
+    "account_roas": 3.19,
+    "formula": "Extra revenue = test budget x ROAS lift, where the lift is the lower of the model's SHAP estimate and the cell's observed ROAS above the account average"
+   },
+   "impact_point_aed": 377.04,
+   "impact_low_aed": 248.82,
+   "impact_high_aed": 505.26,
+   "metric": "revenue",
+   "confidence": "medium",
+   "confidence_reason": "527 purchases behind the estimate; holdout error is 45% of mean ROAS.",
+   "urgency": 1.0,
+   "priority": 263.93,
+   "affected_ids": [],
+   "rank": 11
+  }
+ ],
+ "totals": {
+  "count": 11,
+  "impact_low_aed": 17330.17,
+  "impact_high_aed": 39253.31,
+  "impact_point_aed": 28291.74,
+  "revenue_aed": 21744.24,
+  "saving_aed": 6547.5
+ },
+ "by_type": [
+  {
+   "type": "pause_fatigued",
+   "label": "Pause fatigued ad",
+   "count": 2,
+   "impact_point_aed": 2254.46
+  },
+  {
+   "type": "shift_budget",
+   "label": "Shift budget",
+   "count": 3,
+   "impact_point_aed": 6047.59
+  },
+  {
+   "type": "new_creative_from_driver",
+   "label": "New creative from driver",
+   "count": 3,
+   "impact_point_aed": 6779.07
+  },
+  {
+   "type": "close_market_gap",
+   "label": "Close a market gap",
+   "count": 2,
+   "impact_point_aed": 8917.58
+  },
+  {
+   "type": "seasonal_prep",
+   "label": "Seasonal prep",
+   "count": 0,
+   "impact_point_aed": 0
+  },
+  {
+   "type": "offer_correction",
+   "label": "Offer correction",
+   "count": 1,
+   "impact_point_aed": 4293.04
+  }
+ ],
+ "score_formula": "priority = expected impact AED x confidence weight x urgency",
+ "confidence_weights": {
+  "high": 1.0,
+  "medium": 0.7,
+  "low": 0.45
+ },
+ "guardrails": [
+  "Budget moves are capped at 20% of the source budget per step.",
+  "Nothing is applied automatically. Every action needs approval.",
+  "No action recommends copying a competitor's wording, prices or trademarks.",
+  "Any action whose evidence is below the minimum data threshold is marked low confidence."
+ ]
+}

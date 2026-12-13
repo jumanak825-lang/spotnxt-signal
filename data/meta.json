@@ -1,0 +1,160 @@
+{
+ "generated_at": "2026-12-13T20:01:44Z",
+ "seed": 42,
+ "brand_name": "Demo Brand (simulated)",
+ "brand_is_simulated": true,
+ "competitor_source": "simulated",
+ "competitor_snapshot_date": "2026-12-14",
+ "competitor_ads": 150,
+ "competitor_brands": 8,
+ "period": {
+  "start": "2026-06-03",
+  "end": "2026-12-13",
+  "days": 194
+ },
+ "counts": {
+  "campaigns": 6,
+  "adsets": 18,
+  "ads": 60,
+  "ad_days": 6195
+ },
+ "data_sources": [
+  {
+   "layer": "Own performance",
+   "source": "Meta Marketing API, Insights endpoint",
+   "status": "simulated",
+   "gives": "Spend, impressions, reach, frequency, clicks, actions, revenue",
+   "limit": "Asset breakdowns cover only impressions, clicks, spend, reach, actions and action values. Default attribution is 7 day click.",
+   "note": "Column names match the API, so a real export plugs in without a schema change."
+  },
+  {
+   "layer": "Competitor ads, Meta",
+   "source": "Meta Ad Library website",
+   "status": "simulated",
+   "gives": "Creative, copy, page, platforms, start date",
+   "limit": "No spend, reach or impressions for commercial ads. Outside the EU inactive commercial ads are not kept, so duration needs repeated snapshots.",
+   "note": "Days live, format, language, offer, hook, occasion and ad count are the only competitor signals used."
+  },
+  {
+   "layer": "Competitor ads, TikTok",
+   "source": "TikTok Creative Center, Top Ads",
+   "status": "roadmap",
+   "gives": "High performing ads by region, industry and objective",
+   "limit": "No spend. UAE is one of the regions in the Top Ads filter.",
+   "note": "Not in the prototype."
+  },
+  {
+   "layer": "Competitor ads, Google",
+   "source": "Google Ads Transparency Center",
+   "status": "roadmap",
+   "gives": "Advertiser, verified location, ads by date and location",
+   "limit": "No spend. Recipient counts only in some regions.",
+   "note": "Not in the prototype."
+  },
+  {
+   "layer": "Calendar",
+   "source": "Dubai 2027 retail calendar, UAE Astronomy Centre estimates",
+   "status": "real",
+   "gives": "Festival, sale and religious dates with source links",
+   "limit": "Moon sighting can shift Ramadan and Eid by a day.",
+   "note": "Dates are real and each row carries its source URL."
+  },
+  {
+   "layer": "Commerce",
+   "source": "Shopify or WooCommerce",
+   "status": "simulated",
+   "gives": "Orders, AOV, new versus returning customer, margin",
+   "limit": "Needs brand consent to connect.",
+   "note": "Margin is assumed at 50% in the prototype."
+  }
+ ],
+ "assumptions": [
+  {
+   "key": "gross_margin",
+   "label": "Gross margin",
+   "value": "50%",
+   "note": "Assumed for the simulated brand. Sets breakeven ROAS."
+  },
+  {
+   "key": "breakeven_roas",
+   "label": "Breakeven ROAS",
+   "value": "2.0x",
+   "note": "1 / gross margin. Not an industry benchmark."
+  },
+  {
+   "key": "fatigue_ctr_drop",
+   "label": "Fatigue CTR drop",
+   "value": "30%",
+   "note": "Starting threshold, configurable, not an industry fact."
+  },
+  {
+   "key": "fatigue_frequency",
+   "label": "Fatigue frequency",
+   "value": "3.5",
+   "note": "Lifetime frequency above this counts toward the flag."
+  },
+  {
+   "key": "learning_days",
+   "label": "Learning phase",
+   "value": "7 days",
+   "note": "Ads younger than this are excluded from waste and pause actions."
+  },
+  {
+   "key": "diminishing_returns",
+   "label": "Diminishing returns factor",
+   "value": "0.7",
+   "note": "Applied to moved budget, because the receiving ad set will not hold its ROAS at a higher spend."
+  },
+  {
+   "key": "budget_move_cap",
+   "label": "Budget move cap",
+   "value": "20%",
+   "note": "Matches the cap Spotnxt publishes."
+  },
+  {
+   "key": "novelty_discount",
+   "label": "Novelty discount",
+   "value": "0.5",
+   "note": "Applied to gap cells, which are thinly tested by definition."
+  },
+  {
+   "key": "test_budget_share",
+   "label": "Test budget",
+   "value": "10% of monthly spend",
+   "note": "The budget assumed behind a new creative or gap test."
+  },
+  {
+   "key": "seasonal_lead",
+   "label": "Seasonal lead time",
+   "value": "90 days",
+   "note": "How far ahead a calendar event raises an action."
+  },
+  {
+   "key": "min_panel_spend",
+   "label": "Minimum ad week spend",
+   "value": "AED 120",
+   "note": "An ad week below this is left out of the driver model, because its ROAS is too noisy to learn from."
+  },
+  {
+   "key": "holdout",
+   "label": "Driver model holdout",
+   "value": "last 4 weeks, R2 0.29, MAE 1.47",
+   "note": "Time based split. Reported as measured, not tuned to look good."
+  }
+ ],
+ "limits": [
+  "No competitor spend data exists for commercial ads, so a long running ad is a proxy for a profitable one, not a measurement.",
+  "Meta's default attribution is 7 day click, so these numbers differ from a Shopify report. The ledger uses the same window throughout.",
+  "Small accounts carry thin data. Confidence drops rather than the threshold moving.",
+  "Tagger errors, Arabic copy especially, skew the driver model. A human can correct a tag and the correction is logged.",
+  "Scraping the Ad Library at scale may conflict with Meta's terms, so the prototype uses a small manual sample.",
+  "Synthetic data can make any model look good. The brand data here is labelled, the planted patterns are moderate, and holdout error is reported as measured."
+ ],
+ "production_path": [
+  "Connect the Meta Marketing API for live own performance, replacing the simulated layer.",
+  "Snapshot the Ad Library weekly so start date becomes days live and stopped ads are caught.",
+  "Add TikTok Creative Center and Google Ads Transparency Center as competitor sources.",
+  "Evaluate the Arabic aware tagger against 200 hand labelled ads.",
+  "Send the top 3 actions as a WhatsApp or Slack digest."
+ ]
+}

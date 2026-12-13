@@ -1,0 +1,5 @@
+:HL["/spotnxt-signal/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/spotnxt-signal/_next/static/chunks/3u7-afnl20-pt.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"yyK5maAq9yntZkwdNpisG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
