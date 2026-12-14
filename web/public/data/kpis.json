@@ -1907,7 +1907,7 @@
    "claimed_delta": 0.0
   },
   "impact_claimable": false,
-  "no_claim_reason": "Whether occasion tagged creative beats untagged creative in this account depends on where the window is drawn: the advantage runs from -0.14x to +0.58x across 5 windows of its own peak season. An effect that changes sign with the window is noise, so no AED figure is attached to a season here."
+  "no_claim_reason": "Whether occasion tagged creative beats untagged creative in this account depends on where the window is drawn: the advantage runs from -0.14x to +0.58x across 5 windows of its own peak season. An effect that changes sign with the window is noise, so it cannot be used to price a season here."
  },
  "waste_coverage": {
   "waste_30d_aed": 38575.74,

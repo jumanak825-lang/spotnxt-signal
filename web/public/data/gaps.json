@@ -1466,6 +1466,9 @@
    "roas_vs_account": 0.28
   }
  ],
+ "action_rule": "Only the 2 strongest gaps become actions, ranked by the brand's own prospecting ROAS above the account average, and only where the estimate clears AED 150 a month. 4 cells are marked Gap here, so the rest are real openings that rank below the top 2 and raise nothing yet.",
+ "max_gap_actions": 2,
+ "min_action_aed": 150,
  "top_crowded": [
   {
    "offer_type": "percent_off",

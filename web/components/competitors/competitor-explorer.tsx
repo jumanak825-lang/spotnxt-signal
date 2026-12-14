@@ -176,11 +176,14 @@ export function CompetitorExplorer({ proxyNote }: { proxyNote: string }) {
               <TableHeader>
                 <TableRow>
                   <TableHead className="h-10 text-xs">Brand</TableHead>
+                  {/* Days live is the one number in this table, and the whole
+                      point of it, so it sits beside the brand and stays on
+                      screen at narrow widths instead of scrolling away. */}
+                  <TableHead className="h-10 text-right text-xs">Days live</TableHead>
                   <TableHead className="h-10 text-xs">Headline</TableHead>
                   <TableHead className="h-10 text-xs">Format</TableHead>
                   <TableHead className="h-10 text-xs">Language</TableHead>
                   <TableHead className="h-10 text-xs">Offer</TableHead>
-                  <TableHead className="h-10 text-right text-xs">Days live</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -188,6 +191,9 @@ export function CompetitorExplorer({ proxyNote }: { proxyNote: string }) {
                   <TableRow key={`${ad.ad_library_id}-${i}`} className="h-10">
                     <TableCell className="whitespace-nowrap text-[13px] font-medium">
                       {ad.brand}
+                    </TableCell>
+                    <TableCell className="num text-right text-[13px]">
+                      {count(ad.days_live)}
                     </TableCell>
                     <TableCell className="max-w-[320px] truncate text-[13px] text-muted-foreground">
                       {ad.headline}
@@ -200,9 +206,6 @@ export function CompetitorExplorer({ proxyNote }: { proxyNote: string }) {
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-[13px]">
                       {taxonomyLabel(ad.offer_type)}
-                    </TableCell>
-                    <TableCell className="num text-right text-[13px]">
-                      {count(ad.days_live)}
                     </TableCell>
                   </TableRow>
                 ))}

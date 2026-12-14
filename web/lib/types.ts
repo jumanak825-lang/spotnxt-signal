@@ -266,6 +266,10 @@ export interface Gaps {
   top_crowded: GapGridCell[];
   counts: Record<GapLabel, number>;
   note: string;
+  /** Which gap cells become actions, written by analyse.py. */
+  action_rule: string;
+  max_gap_actions: number;
+  min_action_aed: number;
 }
 
 /* ------------------------------------------------------------- actions.json */

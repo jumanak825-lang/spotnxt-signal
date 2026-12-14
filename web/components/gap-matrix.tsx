@@ -202,11 +202,17 @@ export function GapMatrix({ gaps }: { gaps: Gaps }) {
         ))}
       </div>
 
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
         A gap is {gaps.thresholds.low_competitor_count} competitor ads or fewer with
         brand ROAS above its own median of {multiple(gaps.brand_median_roas)}. Crowded
         is {gaps.thresholds.crowded_competitor_count} ads or more. Select a cell for
         the numbers behind it.
+      </p>
+      {/* Not every cell marked Gap turns into an action, and the page has to
+          say so rather than leave the reader to notice. The sentence comes
+          from analyse.py, so it cannot drift from the rule it describes. */}
+      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+        {gaps.action_rule}
       </p>
     </div>
   );

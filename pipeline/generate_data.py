@@ -116,13 +116,16 @@ def seasonality(d: date) -> float:
 def build_ad_plan(rng: np.random.Generator) -> pd.DataFrame:
     """6 campaigns, 18 ad sets, 60 ads with controlled creative mix."""
 
+    # Short names on purpose. An ad set label is audience, age band and
+    # campaign, and a budget shift action names two of them in one title, so
+    # a long campaign name pushes that title onto three lines on a phone.
     campaigns = [
-        ("cmp_001", "Always on prospecting", "conversions"),
-        ("cmp_002", "Occasion storytelling", "conversions"),
-        ("cmp_003", "Creator and UGC", "conversions"),
-        ("cmp_004", "Offer and promotion", "conversions"),
-        ("cmp_005", "Retargeting and winback", "conversions"),
-        ("cmp_006", "Seasonal peak push", "conversions"),
+        ("cmp_001", "Always on", "conversions"),
+        ("cmp_002", "Occasion", "conversions"),
+        ("cmp_003", "Creator UGC", "conversions"),
+        ("cmp_004", "Offers", "conversions"),
+        ("cmp_005", "Winback", "conversions"),
+        ("cmp_006", "Seasonal", "conversions"),
     ]
 
     # Three ad sets per campaign: (audience_type, age_band, placement).

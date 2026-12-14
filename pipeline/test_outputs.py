@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -636,6 +637,97 @@ def main() -> int:
             "UAE Astronomy Centre estimates" not in text,
             "README still cites the old calendar source row",
         )
+
+    # --- round 3 leftovers -------------------------------------------------
+
+    # L1 A budget shift names where the money comes from as well as where it
+    # goes, and neither name is a raw id.
+    if "actions.json" in loaded:
+        for a in loaded["actions.json"]["actions"]:
+            if a["type"] != "shift_budget":
+                continue
+            check(
+                " from " in a["title"] and " to " in a["title"],
+                f"{a['id']} does not name both ad sets: {a['title']!r}",
+            )
+            src = (a["evidence"].get("source") or {}).get("adset_name", "")
+            tgt = (a["evidence"].get("target") or {}).get("adset_name", "")
+            check(
+                bool(src) and bool(tgt),
+                f"{a['id']} evidence does not name both ad sets",
+            )
+            for name in (src, tgt):
+                if name:
+                    head = name.split(",")[0]
+                    check(
+                        head in a["title"],
+                        f"{a['id']} title does not carry {head!r}: {a['title']!r}",
+                    )
+            check(
+                not re.search(r"set_\d{3}_\d", a["title"]),
+                f"{a['id']} shows a raw ad set id: {a['title']!r}",
+            )
+            # Long enough to fit two ad set names, short enough to stay on two
+            # lines on a phone. 90 characters is the ceiling that holds.
+            check(
+                len(a["title"]) <= 90,
+                f"{a['id']} title is {len(a['title'])} characters, too long for a "
+                f"narrow screen: {a['title']!r}",
+            )
+            # A campaign shared by both ad sets is written once, not twice.
+            for part in set(re.findall(r", ([A-Z][A-Za-z ]+)", a["title"])):
+                check(
+                    a["title"].count(f", {part}") == 1,
+                    f"{a['id']} repeats the campaign {part!r}: {a['title']!r}",
+                )
+
+    # L2 The Ramadan paragraph on the Overview must say it once. The card
+    # supplies the lead sentence, so the reason must not repeat it.
+    if "kpis.json" in loaded:
+        up = loaded["kpis.json"].get("upcoming") or {}
+        reason = up.get("no_claim_reason") or ""
+        if reason:
+            check(
+                "no AED figure is attached" not in reason.lower(),
+                f"the upcoming reason repeats the card's own sentence: {reason!r}",
+            )
+
+    # L4 The gap grid must publish the rule that decides which gaps act, and
+    # the rule must match what the action list actually did.
+    if "gaps.json" in loaded and "actions.json" in loaded:
+        g = loaded["gaps.json"]
+        for key in ("action_rule", "max_gap_actions", "min_action_aed"):
+            check(key in g, f"gaps.json is missing '{key}'")
+        raised = [a for a in loaded["actions.json"]["actions"] if a["type"] == "close_market_gap"]
+        marked = [c for c in g["grid"] if c["label"] == "gap"]
+        check(
+            len(raised) <= g["max_gap_actions"],
+            f"{len(raised)} gap actions were raised against a cap of "
+            f"{g['max_gap_actions']}",
+        )
+        check(
+            str(g["max_gap_actions"]) in g["action_rule"]
+            and str(g["min_action_aed"]) in g["action_rule"],
+            f"the published rule does not quote its own numbers: {g['action_rule']!r}",
+        )
+        if len(marked) > len(raised):
+            check(
+                str(len(marked)) in g["action_rule"],
+                f"{len(marked)} cells are marked Gap and only {len(raised)} act, "
+                f"but the rule does not say so: {g['action_rule']!r}",
+            )
+        # The cells that did act must be the strongest by brand ROAS.
+        ranked = sorted(marked, key=lambda c: -(c.get("roas_vs_account") or 0))
+        won = {
+            (a["evidence"]["cell"]["offer_type"], a["evidence"]["cell"]["language"])
+            for a in raised
+        }
+        for c in ranked[: len(raised)]:
+            key = (c["offer_type"], c["language"])
+            check(
+                key in won,
+                f"{key} is a stronger gap than one that acted, but raised nothing",
+            )
 
     print(f"{checks} checks run")
     if failures:

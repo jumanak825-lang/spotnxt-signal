@@ -131,21 +131,21 @@
    "id": "act_002",
    "type": "shift_budget",
    "type_label": "Shift budget",
-   "title": "Move AED 832 a month to Retargeting 25-34, Retargeting and winback",
-   "reason": "Retargeting 25-34, Retargeting and winback returns 6.95x while Broad 25-34, Creator and UGC returns 1.94x, a gap of 5.01x. The move is capped at 20% of the source budget per step.",
+   "title": "Move AED 832 a month from Broad 25-34, Creator UGC to Retargeting 25-34, Winback",
+   "reason": "Retargeting 25-34, Winback returns 6.95x while Broad 25-34, Creator UGC returns 1.94x, a gap of 5.01x. The move is capped at 20% of the source budget per step.",
    "evidence_ref": "adsets",
    "evidence": {
     "kind": "adset_pair",
     "source": {
      "adset_id": "set_003_3",
-     "adset_name": "Broad 25-34, Creator and UGC",
+     "adset_name": "Broad 25-34, Creator UGC",
      "roas": 1.94,
      "spend_aed": 4160.9,
      "audience_type": "broad"
     },
     "target": {
      "adset_id": "set_005_1",
-     "adset_name": "Retargeting 25-34, Retargeting and winback",
+     "adset_name": "Retargeting 25-34, Winback",
      "roas": 6.95,
      "spend_aed": 2287.91,
      "audience_type": "retargeting"
@@ -251,21 +251,21 @@
    "id": "act_003",
    "type": "shift_budget",
    "type_label": "Shift budget",
-   "title": "Move AED 428 a month to Lookalike 35-44, Seasonal peak push",
-   "reason": "Lookalike 35-44, Seasonal peak push returns 7.91x while Broad 25-34, Seasonal peak push returns 1.66x, a gap of 6.26x. The move is capped at 20% of the source budget per step.",
+   "title": "Move AED 428 a month from Broad 25-34 to Lookalike 35-44, Seasonal",
+   "reason": "Lookalike 35-44, Seasonal returns 7.91x while Broad 25-34, Seasonal returns 1.66x, a gap of 6.26x. The move is capped at 20% of the source budget per step.",
    "evidence_ref": "adsets",
    "evidence": {
     "kind": "adset_pair",
     "source": {
      "adset_id": "set_006_3",
-     "adset_name": "Broad 25-34, Seasonal peak push",
+     "adset_name": "Broad 25-34, Seasonal",
      "roas": 1.66,
      "spend_aed": 2138.27,
      "audience_type": "broad"
     },
     "target": {
      "adset_id": "set_006_2",
-     "adset_name": "Lookalike 35-44, Seasonal peak push",
+     "adset_name": "Lookalike 35-44, Seasonal",
      "roas": 7.91,
      "spend_aed": 853.62,
      "audience_type": "lookalike"
@@ -294,21 +294,21 @@
    "id": "act_004",
    "type": "shift_budget",
    "type_label": "Shift budget",
-   "title": "Move AED 517 a month to Retargeting 35-44, Retargeting and winback",
-   "reason": "Retargeting 35-44, Retargeting and winback returns 6.50x while Broad 18-24, Always on prospecting returns 1.95x, a gap of 4.56x. The move is capped at 20% of the source budget per step.",
+   "title": "Move AED 517 a month from Broad 18-24, Always on to Retargeting 35-44, Winback",
+   "reason": "Retargeting 35-44, Winback returns 6.50x while Broad 18-24, Always on returns 1.95x, a gap of 4.56x. The move is capped at 20% of the source budget per step.",
    "evidence_ref": "adsets",
    "evidence": {
     "kind": "adset_pair",
     "source": {
      "adset_id": "set_001_1",
-     "adset_name": "Broad 18-24, Always on prospecting",
+     "adset_name": "Broad 18-24, Always on",
      "roas": 1.95,
      "spend_aed": 2586.29,
      "audience_type": "broad"
     },
     "target": {
      "adset_id": "set_005_2",
-     "adset_name": "Retargeting 35-44, Retargeting and winback",
+     "adset_name": "Retargeting 35-44, Winback",
      "roas": 6.5,
      "spend_aed": 1179.83,
      "audience_type": "retargeting"

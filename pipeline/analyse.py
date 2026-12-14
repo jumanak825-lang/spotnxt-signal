@@ -78,6 +78,8 @@ SEASONAL_LEAD_DAYS = 90             # look this far ahead for calendar events
 # not separable from that error, so it raises no action. The model cannot
 # resolve a +0.05x lift when it misses by 1.57x on held out weeks.
 DRIVER_MIN_LIFT_SHARE = 0.10        # of holdout MAE
+MAX_GAP_ACTIONS = 2                 # strongest gap cells that become actions
+MIN_ACTION_AED = 150                # below this an action is not worth raising
 MIN_PANEL_SPEND = 120.0             # an ad-week needs this much spend to model
 CONFIDENCE_WEIGHT = {"high": 1.0, "medium": 0.70, "low": 0.45}
 LEDGER_HIT_BAND = 0.25              # measured within +/- 25% of forecast
@@ -777,6 +779,17 @@ def build_gaps(d: Data) -> dict[str, Any]:
             "min_brand_ads": 2,
         },
         "top_gaps": gaps[:6],
+        # Stated here rather than written into the page, so the sentence the
+        # reader sees cannot drift from the rule the code applies.
+        "action_rule": (
+            f"Only the {MAX_GAP_ACTIONS} strongest gaps become actions, ranked by "
+            f"the brand's own prospecting ROAS above the account average, and only "
+            f"where the estimate clears AED {MIN_ACTION_AED} a month. "
+            f"{len(gaps)} cells are marked Gap here, so the rest are real openings "
+            f"that rank below the top {MAX_GAP_ACTIONS} and raise nothing yet."
+        ),
+        "max_gap_actions": MAX_GAP_ACTIONS,
+        "min_action_aed": MIN_ACTION_AED,
         "top_crowded": crowded[:6],
         "counts": {
             lab: sum(1 for g in grid if g["label"] == lab)
@@ -1167,6 +1180,22 @@ def spread_for(confidence: str, mae_ratio: float) -> float:
     return float(np.clip(base + 0.4 * max(mae_ratio - 0.25, 0.0), 0.12, 0.55))
 
 
+def move_phrase(d: Data, source_id: str, target_id: str) -> str:
+    """"from A to B", with a shared campaign name written once.
+
+    An ad set label is "Audience Age, Campaign". Where both ad sets sit in
+    the same campaign, repeating that campaign twice in one title reads as a
+    mistake and costs a line on a phone, so it is said once at the end.
+    """
+    src, tgt = d.adset_label(source_id), d.adset_label(target_id)
+    if ", " in src and ", " in tgt:
+        src_set, src_campaign = src.split(", ", 1)
+        tgt_set, tgt_campaign = tgt.split(", ", 1)
+        if src_campaign == tgt_campaign:
+            return f"from {src_set} to {tgt_set}, {tgt_campaign}"
+    return f"from {src} to {tgt}"
+
+
 def make_action(
     *,
     aid: str,
@@ -1289,7 +1318,7 @@ def build_actions(
             * float(np.clip(1 - a["roas_14d"] / a["breakeven_roas"], 0, 1))
             for a in group
         )
-        if saving < 150:
+        if saving < MIN_ACTION_AED:
             continue
         purchases = sum(a["purchases_14d"] for a in group)
         avg_drop = float(np.mean([a["ctr_change_pct"] for a in group]))
@@ -1390,9 +1419,7 @@ def build_actions(
             make_action(
                 aid=next_id(),
                 atype="shift_budget",
-                title=(
-                    f"Move {aed(moved)} a month to {d.adset_label(target_id)}"
-                ),
+                title=f"Move {aed(moved)} a month {move_phrase(d, source_id, target_id)}",
                 reason=(
                     f"{d.adset_label(target_id)} returns {target.roas:.2f}x while "
                     f"{d.adset_label(source_id)} returns {source.roas:.2f}x, a gap of "
@@ -1455,7 +1482,7 @@ def build_actions(
         if lift < drivers["model"]["mae"] * DRIVER_MIN_LIFT_SHARE:
             continue
         extra = test_budget * lift
-        if extra < 150:
+        if extra < MIN_ACTION_AED:
             continue
         cell = d.window(90)
         cell = cell[cell[f["feature"]].astype(str) == f["value"]]
@@ -1502,12 +1529,12 @@ def build_actions(
         )
 
     # --- 4. Close a market gap --------------------------------------------
-    for cell in gaps["top_gaps"][:2]:
+    for cell in gaps["top_gaps"][:MAX_GAP_ACTIONS]:
         b_roas = cell["brand_roas"] or 0
         # The test budget is moved from somewhere, so only the ROAS above the
         # account average is new money.
         extra = test_budget * max(b_roas - account_roas, 0.0) * NOVELTY_DISCOUNT
-        if extra < 150:
+        if extra < MIN_ACTION_AED:
             continue
         # The brand's own ads in this cell, used to weight contribution margin
         # by the discount those ads carry.
@@ -1617,7 +1644,7 @@ def build_actions(
         claimable = bool(adv["claimable"]) and occasion_roas_delta > 0
         prize = monthly_spend * occasion_roas_delta * (1 - ready_share)
         season_total = prize * event_days / 30.0
-        if claimable and prize < 150:
+        if claimable and prize < MIN_ACTION_AED:
             continue
         purchases = int(peak.purchases.sum())
         conf, conf_reason = grade(purchases, "seasonal_prep", ledger, mae_ratio)
@@ -2135,8 +2162,8 @@ def build_calendar_readiness(d: Data) -> dict[str, Any]:
             f"account depends on where the window is drawn: the advantage runs "
             f"from {adv['min_delta']:+.2f}x to {adv['max_delta']:+.2f}x across "
             f"{len(adv['per_window'])} windows of its own peak season. An effect "
-            "that changes sign with the window is noise, so no AED figure is "
-            "attached to a season here."
+            "that changes sign with the window is noise, so it cannot be used "
+            "to price a season here."
         )
         if not adv["claimable"]
         else "",

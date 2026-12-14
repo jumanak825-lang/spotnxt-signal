@@ -130,7 +130,8 @@ export function FatigueTable({
         >
           {(["all", "fatigued", "watch", "healthy"] as const).map((key) => (
             <ToggleGroupItem key={key} value={key} className="px-3 text-xs capitalize">
-              {key === "all" ? "All" : key} ({counts[key]})
+              {key === "all" ? "All" : key[0].toUpperCase() + key.slice(1)} (
+              {counts[key]})
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
