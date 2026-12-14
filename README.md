@@ -41,14 +41,29 @@ The own performance columns are named to match the Marketing API, so a real expo
 
 The creative driver model is an XGBoost regressor on ad level 7 day ROAS, one row per ad per week, spend weighted, with a time based split: it trains on everything up to 15 Nov 2026 and is tested on the four weeks after that, which it never saw. Holdout **R squared 0.29, MAE 1.47 ROAS**, against 1.78 for predicting the account average every time. That is a modest model and the app says so on the Creative Intelligence page rather than burying it. SHAP splits each prediction into the contribution of each attribute, which is what the driver chart shows.
 
+## How calendar dates are known
+
+The calendar is real data, and each row records how its date is known, because the basis differs and the app should not present an estimate as a confirmed date.
+
+| Basis | Meaning | Rows |
+|---|---|---|
+| `fixed` | Set in the UAE public holiday schedule, same dates each year | Eid Al Etihad: Commemoration Day 1 Dec, National Day 2 and 3 Dec |
+| `announced` | Published by the organiser for that edition | Dubai Shopping Festival, Dubai Summer Surprises |
+| `moon_sighting` | Expected, confirmed only on sighting | Ramadan, Eid Al Fitr, Eid Al Adha |
+| `estimated` | No official date exists, derived from a known anchor | White Friday, estimated from Black Friday, 27 Nov 2026 |
+
+A row with basis `estimated` carries no source URL, because no published source supports it. The chart legend and the Overview caption both say so.
+
 ## Assumptions
 
 These are starting points set in one place in the pipeline, not industry facts, and they are listed in the app on the Architecture page as well.
 
 | Assumption | Value | Why |
 |---|---|---|
-| Gross margin | 50% | Assumed for the simulated brand. Sets breakeven ROAS. |
-| Breakeven ROAS | 2.0x | 1 / gross margin. Not an industry benchmark. |
+| Impact unit | Contribution margin | Every action impact is AED of contribution margin a month, which is why the actions can be added together. Revenue and margin saved are different units and are never summed. An action that grows revenue is converted at the margin that revenue earns after its discount. |
+| Gross margin | 50% | Assumed for the simulated brand, at full price. Sets breakeven ROAS. |
+| Breakeven ROAS at full price | 2.0x | 1 / gross margin. Only correct with no discount. |
+| Breakeven ROAS when discounted | Per ad | Cost of goods is a fixed share of the full price, so a discount comes straight out of margin. Each ad is judged against its own bar: 2.43x at 15% off, 3.50x at 30% off, 6.00x at 40% off. Judging a discounted ad against a flat 2.0x calls it profitable when it is not. |
 | Fatigue CTR drop | 30% | Starting threshold, configurable. |
 | Fatigue frequency | 3.5 | Lifetime frequency above this counts toward the flag. |
 | Learning phase | 7 days | Ads younger than this are excluded from waste and pause actions. |

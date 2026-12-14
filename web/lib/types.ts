@@ -40,13 +40,42 @@ export interface DailyPoint {
   wasted_aed: number;
 }
 
+/** How a calendar date is known. An estimate is never shown as confirmed. */
+export type DateBasis = "fixed" | "announced" | "moon_sighting" | "estimated";
+
 export interface CalendarEvent {
   event: string;
   start_date: string;
   end_date: string;
   type: "festival" | "religious" | "sale";
-  source_url: string;
+  /** Null where no published source covers the date, as with White Friday. */
+  source_url: string | null;
   moon_sighting: boolean;
+  date_basis: DateBasis;
+  basis_note: string;
+}
+
+export interface UpcomingEvent extends CalendarEvent {
+  days_until: number;
+  occasion_tag: string | null;
+  ready_spend_share_pct: number;
+}
+
+export interface OccasionAdvantage {
+  per_window: { window: string; delta: number; tagged_rows: number; plain_rows: number }[];
+  min_delta: number;
+  max_delta: number;
+  claimable: boolean;
+  claimed_delta: number;
+}
+
+export interface Upcoming {
+  today: string;
+  lead_window_days: number;
+  events: UpcomingEvent[];
+  occasion_advantage: OccasionAdvantage;
+  impact_claimable: boolean;
+  no_claim_reason: string;
 }
 
 export interface Kpis {
@@ -65,6 +94,7 @@ export interface Kpis {
   };
   daily: DailyPoint[];
   events: CalendarEvent[];
+  upcoming: Upcoming;
 }
 
 /* ------------------------------------------------------------- drivers.json */
@@ -124,13 +154,19 @@ export interface FatigueAd {
   spend_30d: number;
   purchases_14d: number;
   days_live: number;
+  /** The ad's own discount, and the breakeven that discount implies. */
+  discount_pct: number;
+  margin_pct: number;
+  breakeven_roas: number;
   below_breakeven: boolean;
   flag: FatigueFlag;
   ctr_series: number[];
 }
 
 export interface Fatigue {
+  /** Breakeven at full price. Each ad carries its own, above. */
   breakeven_roas: number;
+  breakeven_note: string;
   thresholds: { ctr_drop_pct: number; frequency: number; learning_days: number };
   ads: FatigueAd[];
   counts: Record<FatigueFlag, number>;
@@ -189,6 +225,8 @@ export interface GapGridCell {
   offer_type: string;
   language: string;
   competitor_ads: number;
+  /** Brands present in THIS cell, not across the whole set. */
+  competitor_brands: number;
   competitor_median_days_live: number;
   competitor_long_running: number;
   brand_roas: number | null;
@@ -231,9 +269,13 @@ export interface Action {
   reason: string;
   evidence_ref: string;
   evidence: Record<string, unknown> & { formula?: string; kind?: string };
+  /** Contribution margin AED a month. The one unit every action reports in. */
   impact_point_aed: number;
   impact_low_aed: number;
   impact_high_aed: number;
+  /** Gross revenue moved, for a revenue action. Never added to a margin figure. */
+  impact_revenue_aed: number;
+  margin_pct: number | null;
   metric: "revenue" | "saving";
   confidence: Confidence;
   confidence_reason: string;
@@ -244,13 +286,17 @@ export interface Action {
 
 export interface Actions {
   actions: Action[];
+  unit: "contribution_margin_aed_per_month";
   totals: {
     count: number;
     impact_low_aed: number;
     impact_high_aed: number;
     impact_point_aed: number;
-    revenue_aed: number;
-    saving_aed: number;
+    /** Both in contribution margin, so they add to impact_point_aed. */
+    from_growth_aed: number;
+    from_saving_aed: number;
+    /** Reported alongside, never summed into the total. */
+    gross_revenue_moved_aed: number;
   };
   by_type: {
     type: ActionType;

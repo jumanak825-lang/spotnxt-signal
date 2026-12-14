@@ -209,7 +209,7 @@ export function Simulator() {
                         {aed(shown)}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {action.metric === "saving" ? "margin saved" : "added revenue"}
+                        {action.metric === "saving" ? "margin saved" : "margin on new revenue"}
                       </p>
                     </div>
                   </CardContent>
@@ -236,12 +236,16 @@ export function Simulator() {
             {sim.selected.length > 0 ? (
               <dl className="mt-3 space-y-1 border-t pt-3 text-[13px]">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-muted-foreground">Added revenue</dt>
-                  <dd className="num">{aed(sim.revenueImpact)}</dd>
+                  <dt className="text-muted-foreground">Margin from growth</dt>
+                  <dd className="num">{aed(sim.marginFromGrowth)}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">Margin saved</dt>
-                  <dd className="num">{aed(sim.savingImpact)}</dd>
+                  <dd className="num">{aed(sim.marginFromSaving)}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-t pt-1 text-muted-foreground">
+                  <dt>Gross revenue moved</dt>
+                  <dd className="num">{aed(sim.grossRevenueImpact)}</dd>
                 </div>
               </dl>
             ) : null}
@@ -327,12 +331,20 @@ export function Simulator() {
                   recalculated here.
                 </p>
                 <p>
+                  Every action is stated in contribution margin a month, which is why
+                  they can be added. An action that grows revenue is converted at the
+                  margin that revenue earns after its discount, so AED 1,000 of new
+                  revenue on ads running 15% off counts as about AED 410, not AED
+                  1,000. Revenue and margin saved are different units and are never
+                  summed.
+                </p>
+                <p>
                   Spend is held flat: every action moves budget or frees it by pausing,
                   so none of them asks for more money. That is why ROAS and cost per
                   purchase improve without spend changing.
                 </p>
                 <p>
-                  Added purchases are added revenue divided by the current average
+                  Added purchases are added gross revenue divided by the current average
                   order value of {aed(BASE.aov)}, and new customers follow at the
                   current share of {Math.round(BASE.newCustomerRate * 100)}%. Both are
                   assumptions, not measurements.

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { ChartCard } from "@/components/chart-card";
 import { SpendRevenueChart } from "@/components/charts/spend-revenue-chart";
 import { KpiCard } from "@/components/kpi-card";
+import { UpcomingCard } from "@/components/upcoming-card";
 import { ConfidencePill, TypeTag } from "@/components/pills";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,7 +22,7 @@ export default function OverviewPage() {
     spend: `${meta.counts.ads} ads across ${meta.counts.adsets} ad sets and ${meta.counts.campaigns} campaigns.`,
     roas: `Breakeven is ${multiple(kpis.secondary.breakeven_roas, 1)} at a ${meta.assumptions.find((a) => a.key === "gross_margin")?.value} gross margin.`,
     cpa: `${kpis.secondary.purchases} purchases, ${kpis.secondary.new_customers} of them new customers.`,
-    wasted_spend: `${percent(kpis.secondary.wasted_share_pct, 0)} of spend, on ads past the learning phase returning under breakeven.`,
+    wasted_spend: `${percent(kpis.secondary.wasted_share_pct, 0)} of spend, on ads past the learning phase returning under their own breakeven. A discounted ad needs more than 2.0x: at 30% off it needs 3.5x.`,
   };
 
   return (
@@ -63,11 +64,15 @@ export default function OverviewPage() {
       </section>
 
       <section className="mb-6">
+        <UpcomingCard upcoming={kpis.upcoming} />
+      </section>
+
+      <section className="mb-6">
         <ChartCard
           title="Spend and revenue, daily"
-          conclusion={`Revenue tracked spend closely through the quiet summer, then pulled away during White Friday and Eid Al Etihad, when the account returned ${multiple(kpis.secondary.revenue_aed / kpis.cards[0].value)} on the last 30 days of spend.`}
+          conclusion={`Revenue and spend both grew steadily from the quiet summer through to December, and the account returned ${multiple(kpis.secondary.revenue_aed / kpis.cards[0].value)} on the last 30 days of spend. The shaded calendar windows raised daily revenue but not return: ROAS inside them sat close to the surrounding weeks.`}
           simulated
-          caveat="Brand performance is simulated. The shaded windows are real UAE retail calendar dates."
+          caveat="Brand performance is simulated. The shaded windows are real UAE calendar dates, except White Friday, which has no official date and is estimated from Black Friday, 27 Nov 2026."
         >
           <SpendRevenueChart daily={kpis.daily} events={kpis.events} />
         </ChartCard>
@@ -84,7 +89,7 @@ export default function OverviewPage() {
                 actions.totals.impact_low_aed,
                 actions.totals.impact_high_aed,
               )}{" "}
-              a month.
+              a month in contribution margin.
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
@@ -123,7 +128,7 @@ export default function OverviewPage() {
                     {rangeAed(action.impact_low_aed, action.impact_high_aed)}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    a month, {action.metric === "saving" ? "saved" : "added"}
+                    a month in margin
                   </p>
                 </div>
               </CardContent>
@@ -134,9 +139,11 @@ export default function OverviewPage() {
         {wasted ? (
           <p className="mt-4 text-xs text-muted-foreground">
             Wasted spend of {aed(wasted.value)} and the action impacts above are two
-            different measures. Waste is spend already made on ads returning under
-            breakeven. The actions estimate what changes next month, and pausing an ad
-            recovers its contribution margin rather than its whole spend.
+            different measures. Waste is spend already made on ads that did not clear
+            their own discount adjusted breakeven. The actions estimate what changes
+            next month, and every one of them is stated in contribution margin, so
+            they can be added together. Pausing an ad recovers its contribution
+            margin, not its whole spend.
           </p>
         ) : null}
       </section>

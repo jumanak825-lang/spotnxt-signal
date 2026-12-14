@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T20:01:44Z",
+ "generated_at": "2026-12-14T15:38:19Z",
  "seed": 42,
  "brand_name": "Demo Brand (simulated)",
  "brand_is_simulated": true,
@@ -70,6 +70,12 @@
  ],
  "assumptions": [
   {
+   "key": "impact_unit",
+   "label": "Impact unit",
+   "value": "Contribution margin",
+   "note": "Every action impact is AED of contribution margin a month, so the actions can be added together. Revenue and margin are different units: an action that grows revenue is converted at the margin that revenue earns after its discount."
+  },
+  {
    "key": "gross_margin",
    "label": "Gross margin",
    "value": "50%",
@@ -77,9 +83,9 @@
   },
   {
    "key": "breakeven_roas",
-   "label": "Breakeven ROAS",
+   "label": "Breakeven ROAS at full price",
    "value": "2.0x",
-   "note": "1 / gross margin. Not an industry benchmark."
+   "note": "1 / gross margin, and only correct at full price. A discount comes out of margin, so each ad is judged against its own bar: 2.43x at 15% off, 3.50x at 30% off, 6.00x at 40% off. Not an industry benchmark."
   },
   {
    "key": "fatigue_ctr_drop",
@@ -138,7 +144,7 @@
   {
    "key": "holdout",
    "label": "Driver model holdout",
-   "value": "last 4 weeks, R2 0.29, MAE 1.47",
+   "value": "last 4 weeks, R2 0.26, MAE 1.65",
    "note": "Time based split. Reported as measured, not tuned to look good."
   }
  ],

@@ -201,7 +201,12 @@ export function SpendRevenueChart({
           <span key={e.event}>
             {i > 0 ? <span className="mr-3 text-border">/</span> : null}
             {e.event}
-            {e.moon_sighting ? " (expected, depends on moon sighting)" : ""}
+            {/* Never present an estimate or an expected date as a confirmed one. */}
+            {e.date_basis === "moon_sighting"
+              ? " (expected, depends on moon sighting)"
+              : e.date_basis === "estimated"
+                ? " (estimated, no official date)"
+                : ""}
           </span>
         ))}
       </p>

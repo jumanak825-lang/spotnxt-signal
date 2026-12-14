@@ -1,9 +1,9 @@
-event,start_date,end_date,type,source_url,moon_sighting
-Dubai Shopping Festival,2026-12-04,2027-01-17,sale,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no
-Ramadan and Eid season,2027-02-08,2027-03-14,religious,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,yes
-Ramadan begins,2027-02-08,2027-02-08,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes
-Eid Al Fitr,2027-03-09,2027-03-10,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes
-Eid Al Adha,2027-05-13,2027-05-23,religious,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,yes
-Dubai Summer Surprises,2027-07-01,2027-08-29,festival,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no
-White Friday,2026-11-24,2026-11-30,sale,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no
-Eid Al Etihad,2026-12-01,2026-12-04,festival,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no
+event,start_date,end_date,type,source_url,moon_sighting,date_basis,basis_note
+Dubai Shopping Festival,2026-12-04,2027-01-17,sale,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no,announced,Announced in Dubai's published retail calendar.
+Ramadan and Eid season,2027-02-08,2027-03-14,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes,moon_sighting,Expected dates. The start depends on moon sighting.
+Ramadan begins,2027-02-08,2027-02-08,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes,moon_sighting,Expected date. Depends on moon sighting.
+Eid Al Fitr,2027-03-09,2027-03-10,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes,moon_sighting,Expected dates. Depend on moon sighting.
+Eid Al Adha,2027-05-13,2027-05-23,religious,https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates,yes,moon_sighting,Expected dates. Depend on moon sighting.
+Dubai Summer Surprises,2027-07-01,2027-08-29,festival,https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435,no,announced,Announced in Dubai's published retail calendar.
+White Friday,2026-11-26,2026-11-30,sale,,no,estimated,"Retailer led, with no official date. Estimated from Black Friday, 27 Nov 2026, which is the day after the fourth Thursday in November."
+Eid Al Etihad,2026-12-01,2026-12-03,festival,https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays,no,fixed,"Commemoration Day 1 Dec, National Day 2 and 3 Dec, fixed in the UAE public holiday schedule."

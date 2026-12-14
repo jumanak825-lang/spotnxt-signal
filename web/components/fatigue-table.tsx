@@ -34,7 +34,7 @@ const COLUMNS: { key: SortKey; label: string; numeric: boolean }[] = [
   { key: "ad_id", label: "Ad", numeric: false },
   { key: "ctr_change_pct", label: "CTR change", numeric: true },
   { key: "frequency", label: "Frequency", numeric: true },
-  { key: "roas_14d", label: "ROAS 14d", numeric: true },
+  { key: "roas_14d", label: "ROAS 14d / breakeven", numeric: true },
   { key: "spend_30d", label: "Spend 30d", numeric: true },
   { key: "days_live", label: "Days live", numeric: true },
 ];
@@ -136,7 +136,9 @@ export function FatigueTable({
         </ToggleGroup>
         <p className="text-xs text-muted-foreground">
           Fatigued means link CTR down {thresholds.ctr_drop_pct}% or more against the
-          ad&apos;s own first week and frequency above {thresholds.frequency}.
+          ad&apos;s own first week and frequency above {thresholds.frequency}. Each ad
+          is judged against its own breakeven, which rises with its discount: 2.0x at
+          full price, 3.5x at 30% off.
         </p>
       </div>
 
@@ -212,8 +214,12 @@ export function FatigueTable({
                       "num text-right text-[13px]",
                       ad.below_breakeven && "text-danger",
                     )}
+                    title={`Breakeven ${multiple(ad.breakeven_roas)} at ${ad.discount_pct}% off, where contribution margin is ${ad.margin_pct}%`}
                   >
                     {multiple(ad.roas_14d)}
+                    <span className="ml-1 text-muted-foreground">
+                      / {multiple(ad.breakeven_roas)}
+                    </span>
                   </TableCell>
                   <TableCell className="num text-right text-[13px]">
                     {aed(ad.spend_30d)}

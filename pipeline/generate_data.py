@@ -98,11 +98,11 @@ BASE_AOV = 340.0
 def seasonality(d: date) -> float:
     """Spend and conversion lift from the UAE retail calendar."""
     lift = 1.0
-    # White Friday, 24 to 30 Nov 2026.
-    if date(2026, 11, 24) <= d <= date(2026, 11, 30):
+    # White Friday, the retailer led window around Black Friday 27 Nov 2026.
+    if date(2026, 11, 26) <= d <= date(2026, 11, 30):
         lift *= 1.34
-    # Eid Al Etihad / UAE National Day, 1 to 4 Dec 2026.
-    if date(2026, 12, 1) <= d <= date(2026, 12, 4):
+    # Eid Al Etihad: Commemoration Day 1 Dec, National Day 2 and 3 Dec 2026.
+    if date(2026, 12, 1) <= d <= date(2026, 12, 3):
         lift *= 1.22
     # Dubai Shopping Festival opens 4 Dec 2026.
     if d >= date(2026, 12, 4):
@@ -753,21 +753,48 @@ def build_competitors(rng: np.random.Generator) -> pd.DataFrame:
 
 
 def build_calendar() -> pd.DataFrame:
+    """The real UAE retail and religious calendar, with how each date is known.
+
+    date_basis matters more than the date. The Gulf News article covers Dubai's
+    2027 retail calendar, so it supports the 2027 festival rows and nothing
+    else. It was previously cited for White Friday 2026 and Eid Al Etihad 2026,
+    which it does not cover. Those two now carry their own basis:
+
+      fixed         set in the UAE public holiday schedule, same dates yearly
+      announced     published by the organiser for that edition
+      moon_sighting expected, confirmed only on sighting
+      estimated     no official date exists, derived from a known anchor
+    """
     gulfnews = "https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435"
     khaleej = "https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates"
+    uae_gov = "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"
     rows = [
-        ("Dubai Shopping Festival", "2026-12-04", "2027-01-17", "sale", gulfnews, "no"),
-        ("Ramadan and Eid season", "2027-02-08", "2027-03-14", "religious", gulfnews, "yes"),
-        ("Ramadan begins", "2027-02-08", "2027-02-08", "religious", khaleej, "yes"),
-        ("Eid Al Fitr", "2027-03-09", "2027-03-10", "religious", khaleej, "yes"),
-        ("Eid Al Adha", "2027-05-13", "2027-05-23", "religious", gulfnews, "yes"),
-        ("Dubai Summer Surprises", "2027-07-01", "2027-08-29", "festival", gulfnews, "no"),
-        ("White Friday", "2026-11-24", "2026-11-30", "sale", gulfnews, "no"),
-        ("Eid Al Etihad", "2026-12-01", "2026-12-04", "festival", gulfnews, "no"),
+        ("Dubai Shopping Festival", "2026-12-04", "2027-01-17", "sale", gulfnews, "no",
+         "announced", "Announced in Dubai's published retail calendar."),
+        ("Ramadan and Eid season", "2027-02-08", "2027-03-14", "religious", khaleej, "yes",
+         "moon_sighting", "Expected dates. The start depends on moon sighting."),
+        ("Ramadan begins", "2027-02-08", "2027-02-08", "religious", khaleej, "yes",
+         "moon_sighting", "Expected date. Depends on moon sighting."),
+        ("Eid Al Fitr", "2027-03-09", "2027-03-10", "religious", khaleej, "yes",
+         "moon_sighting", "Expected dates. Depend on moon sighting."),
+        ("Eid Al Adha", "2027-05-13", "2027-05-23", "religious", khaleej, "yes",
+         "moon_sighting", "Expected dates. Depend on moon sighting."),
+        ("Dubai Summer Surprises", "2027-07-01", "2027-08-29", "festival", gulfnews, "no",
+         "announced", "Announced in Dubai's published retail calendar."),
+        # No official White Friday date exists: it is a retailer led window.
+        # Black Friday 2026 is 27 Nov, the day after the fourth Thursday.
+        ("White Friday", "2026-11-26", "2026-11-30", "sale", "", "no",
+         "estimated", "Retailer led, with no official date. Estimated from Black Friday, "
+                      "27 Nov 2026, which is the day after the fourth Thursday in November."),
+        # Commemoration Day and National Day are fixed by the holiday schedule.
+        ("Eid Al Etihad", "2026-12-01", "2026-12-03", "festival", uae_gov, "no",
+         "fixed", "Commemoration Day 1 Dec, National Day 2 and 3 Dec, fixed in the UAE "
+                  "public holiday schedule."),
     ]
     return pd.DataFrame(
         rows,
-        columns=["event", "start_date", "end_date", "type", "source_url", "moon_sighting"],
+        columns=["event", "start_date", "end_date", "type", "source_url",
+                 "moon_sighting", "date_basis", "basis_note"],
     )
 
 

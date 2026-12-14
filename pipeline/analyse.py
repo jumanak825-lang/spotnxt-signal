@@ -38,7 +38,33 @@ BRAND_NAME = "Demo Brand (simulated)"
 # fact, and the app says so on the Architecture page.
 # ---------------------------------------------------------------------------
 GROSS_MARGIN = 0.50
-BREAKEVEN_ROAS = 1.0 / GROSS_MARGIN  # 2.0
+BREAKEVEN_ROAS = 1.0 / GROSS_MARGIN  # 2.0 at full price, before any discount
+
+
+def contribution_margin(discount_pct: float) -> float:
+    """Contribution margin as a share of the discounted revenue actually taken.
+
+    Cost of goods is a fixed share of the FULL price, so a discount comes
+    entirely out of margin. At a 50% gross margin, cost is 0.5 of full price.
+    Sell at 17% off and revenue is 0.83 of full price while cost is still 0.5,
+    so margin is 1 - 0.5/0.83 = 39.8%, not 50%.
+    """
+    cost_ratio = 1.0 - GROSS_MARGIN
+    net = 1.0 - float(discount_pct) / 100.0
+    if net <= 0:
+        return 0.0
+    return max(1.0 - cost_ratio / net, 0.0)
+
+
+def breakeven_for(discount_pct: float) -> float:
+    """ROAS an ad must clear to cover its own cost, at its own discount.
+
+    Flat 2.0x is only right at full price. 17% off needs 2.51x, 40% off
+    needs 5.99x. Judging a discounted ad against 2.0x calls it profitable
+    when it is not.
+    """
+    margin = contribution_margin(discount_pct)
+    return (1.0 / margin) if margin > 0 else float("inf")
 FATIGUE_CTR_DROP = 0.30             # CTR down 30% or more against its own start
 FATIGUE_FREQUENCY = 3.5             # and frequency above this
 LEARNING_DAYS = 7                   # fewer days live than this is still learning
@@ -269,6 +295,8 @@ def build_fatigue(d: Data) -> dict[str, Any]:
         ]
 
         cre = d.creatives[d.creatives.ad_id == ad_id].iloc[0]
+        ad_margin = contribution_margin(float(cre["discount_pct"]))
+        ad_breakeven = breakeven_for(float(cre["discount_pct"]))
         rows.append(
             {
                 "ad_id": ad_id,
@@ -289,7 +317,12 @@ def build_fatigue(d: Data) -> dict[str, Any]:
                 "spend_30d": round(float(g30.spend_aed.sum()), 2),
                 "purchases_14d": int(g14.purchases.sum()),
                 "days_live": days,
-                "below_breakeven": bool(ad_roas < BREAKEVEN_ROAS),
+                # Judged against its OWN breakeven, not a flat 2.0x. An ad
+                # running 30% off has to clear 3.5x before it pays for itself.
+                "discount_pct": round(float(cre["discount_pct"]), 1),
+                "margin_pct": round(ad_margin * 100, 1),
+                "breakeven_roas": round(ad_breakeven, 2),
+                "below_breakeven": bool(ad_roas < ad_breakeven),
                 "flag": flag,
                 "ctr_series": series[-12:],
             }
@@ -298,6 +331,10 @@ def build_fatigue(d: Data) -> dict[str, Any]:
     rows.sort(key=lambda r: (r["flag"] != "fatigued", -r["spend_30d"]))
     return {
         "breakeven_roas": BREAKEVEN_ROAS,
+        "breakeven_note": (
+            "Breakeven is 2.0x only at full price. Each ad is judged against "
+            "its own discount adjusted breakeven, shown per row."
+        ),
         "thresholds": {
             "ctr_drop_pct": FATIGUE_CTR_DROP * 100,
             "frequency": FATIGUE_FREQUENCY,
@@ -580,6 +617,9 @@ def build_gaps(d: Data) -> dict[str, Any]:
     def comp_agg(keys: list[str]) -> pd.DataFrame:
         return c.groupby(keys).agg(
             competitor_ads=("ad_library_id", "count"),
+            # Brands present IN THIS CELL. The account-wide brand count says
+            # nothing about a cell: 5 ads cannot come from 8 brands.
+            competitor_brands=("brand", "nunique"),
             median_days_live=("days_live", "median"),
             long_running=("days_live", lambda s_: int((s_ >= 30).sum())),
         )
@@ -613,6 +653,7 @@ def build_gaps(d: Data) -> dict[str, Any]:
             comp = c2.loc[key] if key in c2.index else None
             bran = b2.loc[key] if key in b2.index else None
             comp_ads = int(comp.competitor_ads) if comp is not None else 0
+            comp_brands = int(comp.competitor_brands) if comp is not None else 0
             long_running = int(comp.long_running) if comp is not None else 0
             # A cell needs real volume and more than one ad behind it, or its
             # ROAS is one ad's luck rather than a property of the cell.
@@ -640,6 +681,7 @@ def build_gaps(d: Data) -> dict[str, Any]:
                     "offer_type": offer,
                     "language": lang,
                     "competitor_ads": comp_ads,
+                    "competitor_brands": comp_brands,
                     "competitor_median_days_live": int(comp.median_days_live) if comp is not None else 0,
                     "competitor_long_running": long_running,
                     "brand_roas": round(b_roas, 2) if b_roas is not None else None,
@@ -664,6 +706,7 @@ def build_gaps(d: Data) -> dict[str, Any]:
                 comp = c3.loc[key] if key in c3.index else None
                 bran = b3.loc[key] if key in b3.index else None
                 comp_ads = int(comp.competitor_ads) if comp is not None else 0
+                comp_brands = int(comp.competitor_brands) if comp is not None else 0
                 has_brand = (
                     bran is not None
                     and float(bran.spend_aed) >= 300
@@ -676,6 +719,7 @@ def build_gaps(d: Data) -> dict[str, Any]:
                         "language": lang,
                         "format": fmt,
                         "competitor_ads": comp_ads,
+                        "competitor_brands": comp_brands,
                         "competitor_median_days_live": int(comp.median_days_live) if comp is not None else 0,
                         "competitor_long_running": int(comp.long_running) if comp is not None else 0,
                         "brand_roas": round(b_roas, 2) if b_roas is not None else None,
@@ -825,6 +869,22 @@ def build_ledger() -> dict[str, Any]:
     }
 
 
+def margin_of(rows: pd.DataFrame, fallback: float = GROSS_MARGIN) -> float:
+    """Contribution margin earned on a slice of ad-days, spend weighted.
+
+    Revenue from a slice running 30% off is worth far less than the same
+    revenue at full price, so an action's extra revenue has to be converted
+    at the discount the ads in that slice actually carry.
+    """
+    if rows is None or len(rows) == 0 or "discount_pct" not in rows:
+        return fallback
+    weight = float(rows.spend_aed.sum())
+    if weight <= 0:
+        return fallback
+    avg_discount = float((rows.discount_pct.fillna(0) * rows.spend_aed).sum() / weight)
+    return contribution_margin(avg_discount)
+
+
 def ledger_rate(ledger: dict[str, Any], atype: str) -> float:
     for h in ledger["hit_rate_by_type"]:
         if h["type"] == atype:
@@ -841,8 +901,10 @@ def ledger_rate(ledger: dict[str, Any], atype: str) -> float:
 
 def wasted_spend_series(d: Data) -> pd.DataFrame:
     frames = []
+    discounts = d.creatives.set_index("ad_id")["discount_pct"].to_dict()
     for ad_id, g in d.ads.groupby("ad_id"):
         g = g.sort_values("date").set_index("date")
+        ad_breakeven = breakeven_for(float(discounts.get(ad_id, 0.0)))
         spend7 = g.spend_aed.rolling("7D").sum()
         rev7 = g.revenue_aed.rolling("7D").sum()
         roas7 = rev7 / spend7.replace(0, np.nan)
@@ -850,7 +912,7 @@ def wasted_spend_series(d: Data) -> pd.DataFrame:
         # Spend is only called wasted where the 7 day window carries enough
         # spend to judge it. Below that the window is evidence of nothing.
         wasted = (
-            (roas7 < BREAKEVEN_ROAS)
+            (roas7 < ad_breakeven)
             & (days_in >= LEARNING_DAYS)
             & spend7.ge(MIN_WINDOW_SPEND)
         )
@@ -949,8 +1011,12 @@ def build_kpis(d: Data, waste: pd.DataFrame, headline: str) -> dict[str, Any]:
                 "start_date": e.start_date,
                 "end_date": e.end_date,
                 "type": e.type,
-                "source_url": e.source_url,
+                "source_url": e.source_url or None,
                 "moon_sighting": e.moon_sighting == "yes",
+                # How the date is known, so the UI never calls an estimate a
+                # confirmed date, and never cites a source that does not cover it.
+                "date_basis": getattr(e, "date_basis", "announced"),
+                "basis_note": getattr(e, "basis_note", ""),
             }
         )
 
@@ -1036,7 +1102,25 @@ def make_action(
     evidence: dict,
     affected_ids: list[str],
     metric: str,
+    margin_pct: float | None = None,
 ) -> dict[str, Any]:
+    """Build one action, with its impact stated in contribution margin.
+
+    Every action is reported in the same unit: AED of contribution margin a
+    month. Revenue and margin cannot be added together, and earlier versions
+    of this file summed them, which overstated the total. A revenue action
+    passes the extra revenue it expects plus the contribution margin that
+    revenue earns, and is converted here. A saving action is already margin:
+    pausing a loser or cutting a discount frees margin directly.
+    """
+    if metric == "revenue":
+        if margin_pct is None:
+            raise ValueError(f"{aid}: a revenue action needs margin_pct")
+        revenue = float(point)
+        point = revenue * float(margin_pct)
+    else:
+        revenue = 0.0
+
     spread = spread_for(confidence, mae_ratio)
     low = max(point * (1 - spread), 0.0)
     high = point * (1 + spread)
@@ -1051,6 +1135,8 @@ def make_action(
         "impact_point_aed": round(float(point), 2),
         "impact_low_aed": round(float(low), 2),
         "impact_high_aed": round(float(high), 2),
+        "impact_revenue_aed": round(revenue, 2),
+        "margin_pct": round(float(margin_pct) * 100, 1) if margin_pct is not None else None,
         "metric": metric,
         "confidence": confidence,
         "confidence_reason": confidence_reason,
@@ -1074,6 +1160,10 @@ def build_actions(
     mae_ratio = drivers["model"]["mae"] / mean_roas
     monthly_spend = float(d.window(30).spend_aed.sum())
     test_budget = monthly_spend * TEST_BUDGET_SHARE
+    # Shared by every builder below, to weight contribution margin by the
+    # discount the relevant ads actually carry.
+    w90 = d.window(90)
+    account_margin = margin_of(w90)
     n = 0
 
     def next_id() -> str:
@@ -1100,7 +1190,7 @@ def build_actions(
         next30 = sum(a["spend_14d"] / 14 * 30 for a in group)
         saving = sum(
             (a["spend_14d"] / 14 * 30)
-            * float(np.clip(1 - a["roas_14d"] / BREAKEVEN_ROAS, 0, 1))
+            * float(np.clip(1 - a["roas_14d"] / a["breakeven_roas"], 0, 1))
             for a in group
         )
         if saving < 150:
@@ -1114,18 +1204,32 @@ def build_actions(
         daily_waste = saving / 30
         urgency = float(np.clip(1.0 + daily_waste / 150.0, 1.0, 2.0))
         label = f"{label_for('language', lang).lower()} {label_for('format', fmt).lower()}"
+        # The Creative page labels these ads Fatigued or Watch. Say the same
+        # words here, rather than calling every ad in the cohort fatigued.
+        n_fatigued = sum(1 for a in group if a["flag"] == "fatigued")
+        n_watch = sum(1 for a in group if a["flag"] == "watch")
+        parts = []
+        if n_fatigued:
+            parts.append(f"{n_fatigued} flagged fatigued")
+        if n_watch:
+            parts.append(f"{n_watch} flagged watch")
+        flag_phrase = " and ".join(parts)
+        avg_breakeven = sum(a["spend_14d"] * a["breakeven_roas"] for a in group) / max(
+            sum(a["spend_14d"] for a in group), 1
+        )
         actions.append(
             make_action(
                 aid=next_id(),
                 atype="pause_fatigued",
                 title=(
-                    f"Pause {len(group)} fatigued {label} "
+                    f"Pause {len(group)} underperforming {label} "
                     f"{'ad' if len(group) == 1 else 'ads'}"
                 ),
                 reason=(
-                    f"Their link CTR fell {abs(avg_drop):.0f}% against their own first week "
-                    f"and they return {avg_roas:.2f}x, below breakeven {BREAKEVEN_ROAS:.1f}x. "
-                    f"They are on track to spend {aed(next30)} over the next 30 days."
+                    f"{flag_phrase}. Their link CTR fell {abs(avg_drop):.0f}% against their "
+                    f"own first week and they return {avg_roas:.2f}x against a breakeven of "
+                    f"{avg_breakeven:.2f}x at the discount they carry. They are on track to "
+                    f"spend {aed(next30)} over the next 30 days."
                 ),
                 point=saving,
                 confidence=conf,
@@ -1136,6 +1240,9 @@ def build_actions(
                 evidence={
                     "kind": "fatigue_table",
                     "ad_ids": [a["ad_id"] for a in group],
+                    "fatigued_count": n_fatigued,
+                    "watch_count": n_watch,
+                    "avg_breakeven_roas": round(avg_breakeven, 2),
                     "next_30_day_spend_aed": round(next30, 2),
                     "formula": (
                         "Saved contribution = next 30 day spend at the current rate "
@@ -1222,6 +1329,7 @@ def build_actions(
                 },
                 affected_ids=[source_id, target_id],
                 metric="revenue",
+                margin_pct=margin_of(w90[w90.adset_id == target_id]),
             )
         )
 
@@ -1284,6 +1392,7 @@ def build_actions(
                 },
                 affected_ids=[],
                 metric="revenue",
+                margin_pct=margin_of(cell),
             )
         )
 
@@ -1295,6 +1404,12 @@ def build_actions(
         extra = test_budget * max(b_roas - account_roas, 0.0) * NOVELTY_DISCOUNT
         if extra < 150:
             continue
+        # The brand's own ads in this cell, used to weight contribution margin
+        # by the discount those ads carry.
+        brand_cell_rows = w90[
+            (w90.offer_type == cell["offer_type"])
+            & (w90.language == cell["language"])
+        ]
         fmt_label = (
             f" as {label_for('format', cell['best_format']).lower()}"
             if cell.get("best_format")
@@ -1337,6 +1452,7 @@ def build_actions(
                 },
                 affected_ids=[],
                 metric="revenue",
+                margin_pct=margin_of(brand_cell_rows),
             )
         )
 
@@ -1353,14 +1469,11 @@ def build_actions(
     # ads that did not. The difference is the ROAS advantage of being prepared,
     # which is what this action buys. Gross peak revenue is not the prize: that
     # revenue arrives whether or not the creative is occasion specific.
-    peak = d.df[(d.df.date >= "2026-11-24") & (d.df.date <= "2026-12-04")]
-    peak_ready = peak[peak.occasion != "none"]
-    peak_plain = peak[peak.occasion == "none"]
-    occasion_roas_delta = (
-        float(roas(peak_ready) - roas(peak_plain))
-        if len(peak_ready) and len(peak_plain)
-        else 0.0
-    )
+    # Only a consistently positive advantage may carry an AED figure, and only
+    # at its weakest reading across windows. See occasion_advantage.
+    adv = occasion_advantage(d)
+    occasion_roas_delta = adv["claimed_delta"]
+    peak = d.df[(d.df.date >= "2026-11-26") & (d.df.date <= "2026-12-03")]
 
     seen_occasions: set[str] = set()
     for _, e in d.calendar.iterrows():
@@ -1426,11 +1539,11 @@ def build_actions(
                 },
                 affected_ids=[],
                 metric="revenue",
+                margin_pct=margin_of(peak),
             )
         )
 
     # --- 6. Offer correction ----------------------------------------------
-    w90 = d.window(90)
     deep = w90[w90.discount_pct > 30]
     modest = w90[(w90.discount_pct.between(15, 20)) & (w90.offer_type == "gift")]
     if len(deep) and len(modest):
@@ -1447,9 +1560,8 @@ def build_actions(
             saving = monthly_rev * discount_gap
             # Contribution margin collapses faster than the headline discount:
             # cost is half of the full price whatever the discount.
-            cost_ratio = 1 - GROSS_MARGIN
-            margin_deep = 1 - cost_ratio / (1 - avg_deep / 100)
-            be_deep = 1 / margin_deep if margin_deep > 0 else float("inf")
+            margin_deep = contribution_margin(avg_deep)
+            be_deep = breakeven_for(avg_deep)
             purchases = int(deep.purchases.sum())
             conf, conf_reason = grade(purchases, "offer_correction", ledger, mae_ratio)
             actions.append(
@@ -1496,16 +1608,23 @@ def build_actions(
 
     return {
         "actions": actions,
+        # Every figure below is contribution margin AED a month, so the parts
+        # add up to the whole. The gross revenue those actions move is carried
+        # separately, and is never added to a margin figure.
+        "unit": "contribution_margin_aed_per_month",
         "totals": {
             "count": len(actions),
             "impact_low_aed": round(sum(a["impact_low_aed"] for a in actions), 2),
             "impact_high_aed": round(sum(a["impact_high_aed"] for a in actions), 2),
             "impact_point_aed": round(sum(a["impact_point_aed"] for a in actions), 2),
-            "revenue_aed": round(
+            "from_growth_aed": round(
                 sum(a["impact_point_aed"] for a in actions if a["metric"] == "revenue"), 2
             ),
-            "saving_aed": round(
+            "from_saving_aed": round(
                 sum(a["impact_point_aed"] for a in actions if a["metric"] == "saving"), 2
+            ),
+            "gross_revenue_moved_aed": round(
+                sum(a["impact_revenue_aed"] for a in actions), 2
             ),
         },
         "by_type": [
@@ -1608,6 +1727,17 @@ def build_meta(d: Data, drivers: dict) -> dict[str, Any]:
         ],
         "assumptions": [
             {
+                "key": "impact_unit",
+                "label": "Impact unit",
+                "value": "Contribution margin",
+                "note": (
+                    "Every action impact is AED of contribution margin a month, so "
+                    "the actions can be added together. Revenue and margin are "
+                    "different units: an action that grows revenue is converted at "
+                    "the margin that revenue earns after its discount."
+                ),
+            },
+            {
                 "key": "gross_margin",
                 "label": "Gross margin",
                 "value": f"{GROSS_MARGIN:.0%}",
@@ -1615,9 +1745,15 @@ def build_meta(d: Data, drivers: dict) -> dict[str, Any]:
             },
             {
                 "key": "breakeven_roas",
-                "label": "Breakeven ROAS",
+                "label": "Breakeven ROAS at full price",
                 "value": f"{BREAKEVEN_ROAS:.1f}x",
-                "note": "1 / gross margin. Not an industry benchmark.",
+                "note": (
+                    "1 / gross margin, and only correct at full price. A discount "
+                    "comes out of margin, so each ad is judged against its own bar: "
+                    f"{breakeven_for(15):.2f}x at 15% off, {breakeven_for(30):.2f}x at "
+                    f"30% off, {breakeven_for(40):.2f}x at 40% off. Not an industry "
+                    "benchmark."
+                ),
             },
             {
                 "key": "fatigue_ctr_drop",
@@ -1698,12 +1834,146 @@ def build_meta(d: Data, drivers: dict) -> dict[str, Any]:
     }
 
 
+# Windows used to test whether "occasion tagged creative wins" is a real
+# effect or an artefact of where the window was drawn.
+OCCASION_TEST_WINDOWS = [
+    ("2026-11-26", "2026-11-30"),  # White Friday
+    ("2026-12-01", "2026-12-03"),  # Eid Al Etihad
+    ("2026-11-24", "2026-12-04"),  # both, loosely bracketed
+    ("2026-11-20", "2026-12-10"),  # both, widely bracketed
+    ("2026-11-01", "2026-12-13"),  # the whole peak season
+]
+
+
+def occasion_advantage(d: Data) -> dict[str, Any]:
+    """Does occasion tagged creative actually beat untagged creative?
+
+    Measured across several windows rather than one. On this account the
+    answer swings between -0.50x and +0.42x depending only on where the
+    window is drawn, which means the effect is noise, not signal. An AED
+    figure built on a single favourable window would be unfounded, so the
+    claim is only allowed when every window agrees, and the smallest of
+    them is what gets used.
+    """
+    per_window = []
+    for lo, hi in OCCASION_TEST_WINDOWS:
+        w = d.df[(d.df.date >= lo) & (d.df.date <= hi)]
+        tagged = w[w.occasion != "none"]
+        plain = w[w.occasion == "none"]
+        if not len(tagged) or not len(plain):
+            continue
+        per_window.append(
+            {
+                "window": f"{lo} to {hi}",
+                "delta": round(float(roas(tagged) - roas(plain)), 3),
+                "tagged_rows": int(len(tagged)),
+                "plain_rows": int(len(plain)),
+            }
+        )
+    deltas = [w["delta"] for w in per_window]
+    consistent = bool(deltas) and all(x > 0 for x in deltas)
+    return {
+        "per_window": per_window,
+        "min_delta": round(min(deltas), 3) if deltas else 0.0,
+        "max_delta": round(max(deltas), 3) if deltas else 0.0,
+        # Only a consistently positive effect may carry money, and then only
+        # at its weakest reading.
+        "claimable": consistent,
+        "claimed_delta": round(min(deltas), 3) if consistent else 0.0,
+    }
+
+
+def build_calendar_readiness(d: Data) -> dict[str, Any]:
+    """What is coming, how ready the account is, and what cannot be claimed.
+
+    The seasonal_prep action only fires where the account's own history shows
+    occasion tagged creative beating untagged creative. In this account it
+    does not, so no AED figure is claimed for a season. Saying nothing at all
+    is the wrong answer though: Ramadan is the largest window in the UAE
+    retail year and the account has no creative tagged for it. This block
+    reports the dates, the lead time and the readiness, and says plainly why
+    there is no number attached.
+    """
+    occasion_for_event = {
+        "Ramadan and Eid season": "ramadan",
+        "Ramadan begins": "ramadan",
+        "Eid Al Fitr": "eid",
+        "Eid Al Adha": "eid",
+        "Dubai Shopping Festival": "dsf",
+        "Dubai Summer Surprises": "dss",
+    }
+    adv = occasion_advantage(d)
+    recent = d.window(30)
+    total_spend = max(float(recent.spend_aed.sum()), 1.0)
+
+    rows = []
+    seen: set[str] = set()
+    for _, e in d.calendar.iterrows():
+        start = pd.Timestamp(e.start_date)
+        days_until = int((start - d.today).days)
+        if days_until < 0:
+            continue
+        occ = occasion_for_event.get(e.event)
+        key = occ or e.event
+        if key in seen:
+            continue
+        seen.add(key)
+        share = (
+            float(recent[recent.occasion == occ].spend_aed.sum()) / total_spend * 100
+            if occ
+            else 0.0
+        )
+        rows.append(
+            {
+                "event": e.event,
+                "start_date": e.start_date,
+                "end_date": e.end_date,
+                "days_until": days_until,
+                "date_basis": getattr(e, "date_basis", "announced"),
+                "basis_note": getattr(e, "basis_note", ""),
+                "moon_sighting": e.moon_sighting == "yes",
+                "source_url": e.source_url or None,
+                "occasion_tag": occ,
+                "ready_spend_share_pct": round(share, 1),
+                "lead_days_remaining": max(days_until, 0),
+            }
+        )
+    rows.sort(key=lambda r: r["days_until"])
+
+    return {
+        "today": d.today.strftime("%Y-%m-%d"),
+        "lead_window_days": SEASONAL_LEAD_DAYS,
+        "events": rows[:4],
+        "occasion_advantage": adv,
+        "impact_claimable": adv["claimable"],
+        # The reason an AED figure is absent, stated rather than implied.
+        "no_claim_reason": (
+            "Whether occasion tagged creative beats untagged creative in this "
+            f"account depends on where the window is drawn: the advantage runs "
+            f"from {adv['min_delta']:+.2f}x to {adv['max_delta']:+.2f}x across "
+            f"{len(adv['per_window'])} windows of its own peak season. An effect "
+            "that changes sign with the window is noise, so no AED figure is "
+            "attached to a season here. The readiness gap above is still real, "
+            "and it is measured, not estimated."
+        )
+        if not adv["claimable"]
+        else "",
+    }
+
+
 def build_headline(kpi_waste: float, actions: dict, monthly_spend: float) -> str:
+    """The one line that has to survive being read first.
+
+    It names its unit. The figure is contribution margin a month, which is
+    what the brand banks, not revenue: revenue and margin saved cannot be
+    added, and the range below is the sum of one unit only.
+    """
     t = actions["totals"]
     return (
-        f"{aed(kpi_waste)} of the last 30 days of spend went to ads below breakeven. "
-        f"{t['count']} actions could add about {aed(t['impact_low_aed'])} to "
-        f"{aed(t['impact_high_aed'])} a month."
+        f"{aed(kpi_waste)} of the last 30 days of spend went to ads that did not "
+        f"clear their own breakeven. {t['count']} actions could be worth about "
+        f"{aed(t['impact_low_aed'])} to {aed(t['impact_high_aed'])} a month in "
+        f"contribution margin."
     )
 
 
@@ -1742,6 +2012,7 @@ def main() -> None:
     lo = hi - pd.Timedelta(days=29)
     waste30 = float(waste[(waste.date >= lo) & (waste.date <= hi)].wasted_aed.sum())
     kpis = build_kpis(d, waste, build_headline(waste30, actions, monthly_spend))
+    kpis["upcoming"] = build_calendar_readiness(d)
     meta = build_meta(d, drivers)
 
     print("writing json")

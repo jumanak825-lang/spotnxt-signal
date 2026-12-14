@@ -4,6 +4,10 @@ Not part of the shipped pipeline, used while tuning generate_data.py.
 import os
 import pandas as pd
 
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from analyse import breakeven_for
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = os.path.join(os.path.dirname(HERE), "data", "simulated")
 
@@ -28,14 +32,20 @@ rb = b.revenue_aed.sum() / b.spend_aed.sum()
 print(f"    AR/bi UGC occasion ROAS {ra:.2f}x ({a.ad_id.nunique()} ads)   "
       f"EN image ROAS {rb:.2f}x ({b.ad_id.nunique()} ads)   ratio {ra/rb:.2f}x  [target ~1.4]")
 
-print("\n[2] fatigued English studio-image ads below breakeven 2.0 in last 14 days")
+print("\n[2] English studio-image ads below breakeven in last 14 days")
 l14 = df[df.date > END - pd.Timedelta(days=14)]
 g = l14.groupby("ad_id").agg(spend=("spend_aed", "sum"), rev=("revenue_aed", "sum"),
                              freq=("frequency", "max"), grp=("group", "first"),
-                             fmt=("format", "first"), lang=("language", "first"))
+                             fmt=("format", "first"), lang=("language", "first"),
+                             disc=("discount_pct", "max"))
 g["roas"] = g.rev / g.spend
-below = g[(g.roas < 2.0)]
-print(f"    ads live in last 14d: {len(g)}   below breakeven: {len(below)}  [target 6 to 8]")
+# Flat 2.0 is only the full price bar. The app judges each ad against its own
+# discount adjusted breakeven, so report both.
+g["breakeven"] = [breakeven_for(x) for x in g.disc]
+below = g[g.roas < 2.0]
+below_own = g[g.roas < g.breakeven]
+print(f"    ads live in last 14d: {len(g)}   below flat 2.0: {len(below)}  [target 6 to 8]")
+print(f"    below their own discount adjusted breakeven: {len(below_own)}")
 print(f"    of those, EN image: {len(below[(below.fmt=='image')&(below.lang=='en')])}")
 print(f"    freq>3.5 in last 14d: {int((g.freq > 3.5).sum())}")
 print(f"    wasted spend last 30d: AED "

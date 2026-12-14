@@ -44,8 +44,11 @@ export interface SimResult {
   impactPoint: number;
   impactLow: number;
   impactHigh: number;
-  revenueImpact: number;
-  savingImpact: number;
+  /** Contribution margin a month, split by where it comes from. */
+  marginFromGrowth: number;
+  marginFromSaving: number;
+  /** Gross revenue the growth actions move. Never added to a margin figure. */
+  grossRevenueImpact: number;
   after: {
     spend: number;
     revenue: number;
@@ -56,7 +59,13 @@ export interface SimResult {
     cpa: number;
   };
   /** Per action, after the budget move cap is applied. */
-  scaled: { action: Action; point: number; low: number; high: number }[];
+  scaled: {
+    action: Action;
+    point: number;
+    low: number;
+    high: number;
+    grossRevenue: number;
+  }[];
 }
 
 /**
@@ -91,15 +100,20 @@ export function simulate(
       point: action.impact_point_aed * f,
       low: action.impact_low_aed * f,
       high: action.impact_high_aed * f,
+      grossRevenue: action.impact_revenue_aed * f,
     };
   });
 
   const sum = (pick: (s: (typeof scaled)[number]) => number) =>
     scaled.reduce((t, s) => t + pick(s), 0);
 
+  // Every action's point figure is contribution margin a month, so these add up.
   const impactPoint = sum((s) => s.point);
-  const revenueImpact = sum((s) => (s.action.metric === "revenue" ? s.point : 0));
-  const savingImpact = sum((s) => (s.action.metric === "saving" ? s.point : 0));
+  const marginFromGrowth = sum((s) => (s.action.metric === "revenue" ? s.point : 0));
+  const marginFromSaving = sum((s) => (s.action.metric === "saving" ? s.point : 0));
+  // Projected revenue and purchases move with GROSS revenue, not with margin.
+  // Adding a margin figure to a revenue line was the unit error this fixes.
+  const grossRevenueImpact = sum((s) => s.grossRevenue);
 
   // Spend freed by pausing fatigued ads: it leaves the wasted bucket.
   const freedSpend = scaled.reduce((t, s) => {
@@ -108,17 +122,18 @@ export function simulate(
     return t + spend;
   }, 0);
 
-  const addedPurchases = base.aov > 0 ? revenueImpact / base.aov : 0;
+  const addedPurchases = base.aov > 0 ? grossRevenueImpact / base.aov : 0;
   const purchases = base.purchases + addedPurchases;
-  const revenue = base.revenue + revenueImpact;
+  const revenue = base.revenue + grossRevenueImpact;
 
   return {
     selected,
     impactPoint,
     impactLow: sum((s) => s.low),
     impactHigh: sum((s) => s.high),
-    revenueImpact,
-    savingImpact,
+    marginFromGrowth,
+    marginFromSaving,
+    grossRevenueImpact,
     after: {
       spend: base.spend,
       revenue,

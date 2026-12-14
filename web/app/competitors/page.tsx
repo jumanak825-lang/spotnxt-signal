@@ -33,8 +33,11 @@ export default function CompetitorsPage() {
                 <>
                   {taxonomyLabel(topGap.offer_type)} offers in{" "}
                   {taxonomyLabel(topGap.language)} are the clearest gap:{" "}
-                  {count(topGap.competitor_ads)} competitor ads across{" "}
-                  {count(competitors.brand_count)} brands, while the brand earns{" "}
+                  {count(topGap.competitor_ads)} competitor ads from{" "}
+                  {count(topGap.competitor_brands)}{" "}
+                  {topGap.competitor_brands === 1 ? "brand" : "brands"} occupy it,
+                  out of {count(competitors.total_ads)} ads across{" "}
+                  {count(competitors.brand_count)} brands in the set. The brand earns{" "}
                   {topGap.brand_roas === null
                     ? "above its median"
                     : `${multiple(topGap.brand_roas)}`}{" "}

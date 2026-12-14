@@ -56,7 +56,9 @@ export function ActionList({ data }: { data: Actions }) {
       <Card className="mb-4 gap-0 py-0">
         <CardContent className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5">
           <div>
-            <p className="text-[13px] text-muted-foreground">AED at stake</p>
+            <p className="text-[13px] text-muted-foreground">
+              Contribution margin at stake
+            </p>
             <p className="figure mt-1 text-[26px] leading-none">
               {rangeAed(atStakeLow, atStakeHigh)}
             </p>
@@ -208,7 +210,7 @@ export function ActionList({ data }: { data: Actions }) {
                           {rangeAed(action.impact_low_aed, action.impact_high_aed)}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          a month, {action.metric === "saving" ? "saved" : "added"}
+                          a month in margin
                         </p>
                         <p className="num mt-1 text-xs text-muted-foreground">
                           point {aed(action.impact_point_aed)}

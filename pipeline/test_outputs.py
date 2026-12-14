@@ -155,6 +155,137 @@ def main() -> int:
             total = sum(r["pct"] for r in rows)
             check(abs(total - 100) < 1.5, f"competitor {name} shares sum to {total:.1f}%")
 
+    # ------------------------------------------------------------------
+    # Unit integrity. Every one of these guards a mistake that was shipped
+    # once: adding revenue to margin, judging a discounted ad against the
+    # full price breakeven, labelling a Watch ad fatigued, citing a source
+    # that does not cover the date, and counting brands from the wrong set.
+    # ------------------------------------------------------------------
+    if "actions.json" in loaded:
+        act = loaded["actions.json"]
+        t = act["totals"]
+        check(
+            act.get("unit") == "contribution_margin_aed_per_month",
+            f"actions.json must declare its unit, got {act.get('unit')!r}",
+        )
+        parts = t["from_growth_aed"] + t["from_saving_aed"]
+        check(
+            abs(parts - t["impact_point_aed"]) < 1.0,
+            f"totals do not reconcile: growth {t['from_growth_aed']:.2f} + saving "
+            f"{t['from_saving_aed']:.2f} = {parts:.2f}, but point is "
+            f"{t['impact_point_aed']:.2f}",
+        )
+        check(
+            t["gross_revenue_moved_aed"] >= t["from_growth_aed"],
+            "gross revenue moved should be at least the margin earned on it",
+        )
+        check(
+            t["impact_point_aed"] < t["gross_revenue_moved_aed"] + t["from_saving_aed"] + 1,
+            "the total looks like it still sums revenue and margin together",
+        )
+        for a in act["actions"]:
+            if a["metric"] == "revenue":
+                check(
+                    a["margin_pct"] is not None and 0 < a["margin_pct"] <= 100,
+                    f"{a['id']} is a revenue action with no usable margin",
+                )
+                expected = a["impact_revenue_aed"] * a["margin_pct"] / 100.0
+                # margin_pct is published to one decimal, so recomputing from
+                # it can only agree to within half that step on the revenue.
+                tol = a["impact_revenue_aed"] * 0.0005 + 0.5
+                check(
+                    abs(expected - a["impact_point_aed"]) <= tol,
+                    f"{a['id']}: {a['impact_revenue_aed']:.0f} x {a['margin_pct']}% "
+                    f"should be {expected:.0f} within {tol:.1f}, got "
+                    f"{a['impact_point_aed']:.0f}",
+                )
+            else:
+                check(
+                    a["impact_revenue_aed"] == 0,
+                    f"{a['id']} is a saving action but carries gross revenue",
+                )
+
+    if "fatigue.json" in loaded:
+        fat = loaded["fatigue.json"]
+        for ad in fat["ads"]:
+            be = ad["breakeven_roas"]
+            check(
+                abs(be - 2.0) < 0.01 if ad["discount_pct"] == 0 else be > 2.0,
+                f"{ad['ad_id']} at {ad['discount_pct']}% off has breakeven {be}, "
+                "which cannot be right: a discount can only raise it",
+            )
+            check(
+                ad["below_breakeven"] == (ad["roas_14d"] < be),
+                f"{ad['ad_id']} flag disagrees with its own breakeven: "
+                f"{ad['roas_14d']}x against {be}x",
+            )
+
+    if "actions.json" in loaded and "fatigue.json" in loaded:
+        flags = {a["ad_id"]: a["flag"] for a in loaded["fatigue.json"]["ads"]}
+        for a in loaded["actions.json"]["actions"]:
+            if a["type"] != "pause_fatigued":
+                continue
+            ids = a["evidence"]["ad_ids"]
+            n_fat = sum(1 for i in ids if flags.get(i) == "fatigued")
+            check(
+                a["evidence"]["fatigued_count"] == n_fat,
+                f"{a['id']} claims {a['evidence']['fatigued_count']} fatigued ads "
+                f"but the fatigue table flags {n_fat}",
+            )
+            # The word "fatigued" in a title must not cover a Watch ad.
+            if "fatigued" in a["title"].lower():
+                check(
+                    all(flags.get(i) == "fatigued" for i in ids),
+                    f"{a['id']} says fatigued in its title but includes "
+                    f"{[i for i in ids if flags.get(i) != 'fatigued']}",
+                )
+
+    if "kpis.json" in loaded:
+        kp = loaded["kpis.json"]
+        for e in kp["events"]:
+            check(
+                e.get("date_basis") in ("fixed", "announced", "moon_sighting", "estimated"),
+                f"{e['event']} has no usable date_basis",
+            )
+            # An estimate has no published source, so it must not cite one.
+            if e["date_basis"] == "estimated":
+                check(
+                    not e.get("source_url"),
+                    f"{e['event']} is estimated but cites {e.get('source_url')}, "
+                    "which cannot support it",
+                )
+            else:
+                check(
+                    bool(e.get("source_url")),
+                    f"{e['event']} claims basis {e['date_basis']} with no source",
+                )
+        up = kp.get("upcoming")
+        check(up is not None, "kpis.json carries no upcoming calendar block")
+        if up:
+            check(len(up["events"]) > 0, "no upcoming calendar events")
+            check(
+                all(e["days_until"] >= 0 for e in up["events"]),
+                "an upcoming event is in the past",
+            )
+            if not up["impact_claimable"]:
+                check(
+                    len(up["no_claim_reason"]) > 40,
+                    "no AED figure is claimed but no reason is given",
+                )
+
+    if "gaps.json" in loaded and "competitors.json" in loaded:
+        brands = loaded["competitors.json"]["brand_count"]
+        for cell in loaded["gaps.json"]["grid"]:
+            cb = cell.get("competitor_brands")
+            check(cb is not None, "a gap cell has no competitor_brands count")
+            if cb is not None:
+                check(
+                    cb <= cell["competitor_ads"],
+                    f"{cell['offer_type']}/{cell['language']}: {cell['competitor_ads']} "
+                    f"ads cannot come from {cb} brands",
+                )
+                check(cb <= brands, "a cell has more brands than the whole set")
+
     print(f"{checks} checks run")
     if failures:
         print(f"\n{len(failures)} FAILED:")
