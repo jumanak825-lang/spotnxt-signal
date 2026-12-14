@@ -287,6 +287,12 @@ export interface Action {
   impact_revenue_aed: number;
   margin_pct: number | null;
   metric: "revenue" | "saving";
+  /**
+   * False where the account's data cannot price the action. The impact fields
+   * are then zero, the action is ranked by urgency, and it is left out of
+   * every total and of the simulator.
+   */
+  impact_estimated: boolean;
   confidence: Confidence;
   confidence_reason: string;
   urgency: number;
@@ -299,6 +305,9 @@ export interface Actions {
   unit: "contribution_margin_aed_per_month";
   totals: {
     count: number;
+    /** Totals cover the priced actions only. */
+    priced_count: number;
+    unpriced_count: number;
     impact_low_aed: number;
     impact_high_aed: number;
     impact_point_aed: number;
@@ -329,11 +338,13 @@ export interface LedgerRow {
   type_label: string;
   target_ids: string[];
   expected_impact_aed: number;
-  measured_impact_aed: number;
-  error_pct: number;
-  within_band: boolean;
+  /** Null where the forecast could not be scored against a counterfactual. */
+  measured_impact_aed: number | null;
+  error_pct: number | null;
+  within_band: boolean | null;
   confidence: Confidence;
-  status: string;
+  status: "measured" | "not_measured";
+  note: string;
 }
 
 export interface Ledger {
@@ -342,12 +353,15 @@ export interface Ledger {
     type: ActionType;
     label: string;
     measured: number;
+    unmeasured: number;
     hits: number;
     hit_rate_pct: number;
-    median_error_pct: number;
+    median_error_pct: number | null;
   }[];
   summary: {
+    logged_count: number;
     measured_count: number;
+    unmeasured_count: number;
     total_expected_aed: number;
     total_measured_aed: number;
     capture_rate_pct: number;

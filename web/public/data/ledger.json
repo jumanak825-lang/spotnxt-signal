@@ -12,7 +12,8 @@
    "error_pct": 8.4,
    "within_band": true,
    "confidence": "high",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_002",
@@ -26,7 +27,8 @@
    "error_pct": 17.4,
    "within_band": true,
    "confidence": "medium",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_003",
@@ -40,7 +42,8 @@
    "error_pct": -6.3,
    "within_band": true,
    "confidence": "high",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_004",
@@ -54,7 +57,8 @@
    "error_pct": -15.0,
    "within_band": true,
    "confidence": "medium",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_005",
@@ -68,7 +72,8 @@
    "error_pct": -1.1,
    "within_band": true,
    "confidence": "high",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_006",
@@ -82,7 +87,8 @@
    "error_pct": -5.1,
    "within_band": true,
    "confidence": "high",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_007",
@@ -96,7 +102,8 @@
    "error_pct": -32.9,
    "within_band": false,
    "confidence": "medium",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_008",
@@ -110,7 +117,8 @@
    "error_pct": -50.9,
    "within_band": false,
    "confidence": "medium",
-   "status": "measured"
+   "status": "measured",
+   "note": ""
   },
   {
    "action_id": "led_009",
@@ -120,11 +128,12 @@
    "type_label": "Seasonal prep",
    "target_ids": [],
    "expected_impact_aed": 9200.0,
-   "measured_impact_aed": 7094.48,
-   "error_pct": -22.9,
-   "within_band": true,
-   "confidence": "medium",
-   "status": "measured"
+   "measured_impact_aed": null,
+   "error_pct": null,
+   "within_band": null,
+   "confidence": "low",
+   "status": "not_measured",
+   "note": "Not scored. Peak revenue arrives with or without occasion tagged creative, so the forecast has no clean counterfactual. The detector now raises this type with no AED figure."
   },
   {
    "action_id": "led_010",
@@ -134,11 +143,12 @@
    "type_label": "Pause underperforming ads",
    "target_ids": [],
    "expected_impact_aed": 3900.0,
-   "measured_impact_aed": 3139.5,
-   "error_pct": -19.5,
+   "measured_impact_aed": 3947.27,
+   "error_pct": 1.2,
    "within_band": true,
-   "confidence": "medium",
-   "status": "measured"
+   "confidence": "high",
+   "status": "measured",
+   "note": ""
   }
  ],
  "hit_rate_by_type": [
@@ -146,57 +156,65 @@
    "type": "pause_fatigued",
    "label": "Pause underperforming ads",
    "measured": 3,
+   "unmeasured": 0,
    "hits": 3,
    "hit_rate_pct": 100.0,
-   "median_error_pct": 15.0
+   "median_error_pct": 8.4
   },
   {
    "type": "shift_budget",
    "label": "Shift budget",
    "measured": 2,
+   "unmeasured": 0,
    "hits": 2,
    "hit_rate_pct": 100.0,
    "median_error_pct": 11.2
   },
   {
-   "type": "seasonal_prep",
-   "label": "Seasonal prep",
-   "measured": 1,
-   "hits": 1,
-   "hit_rate_pct": 100.0,
-   "median_error_pct": 22.9
-  },
-  {
-   "type": "offer_correction",
-   "label": "Offer correction",
-   "measured": 1,
-   "hits": 1,
-   "hit_rate_pct": 100.0,
-   "median_error_pct": 1.1
-  },
-  {
    "type": "new_creative_from_driver",
    "label": "New creative from driver",
    "measured": 2,
+   "unmeasured": 0,
    "hits": 1,
    "hit_rate_pct": 50.0,
    "median_error_pct": 28.6
   },
   {
+   "type": "offer_correction",
+   "label": "Offer correction",
+   "measured": 1,
+   "unmeasured": 0,
+   "hits": 1,
+   "hit_rate_pct": 100.0,
+   "median_error_pct": 1.1
+  },
+  {
    "type": "close_market_gap",
    "label": "Close a market gap",
    "measured": 1,
+   "unmeasured": 0,
    "hits": 0,
    "hit_rate_pct": 0.0,
    "median_error_pct": 32.9
+  },
+  {
+   "type": "seasonal_prep",
+   "label": "Seasonal prep",
+   "measured": 0,
+   "unmeasured": 1,
+   "hits": 0,
+   "hit_rate_pct": 0.0,
+   "median_error_pct": null
   }
  ],
  "summary": {
-  "measured_count": 10,
-  "total_expected_aed": 52200.0,
-  "total_measured_aed": 43950.49,
-  "capture_rate_pct": 84.2,
-  "median_abs_error_pct": 16.2,
-  "hit_definition": "A forecast counts as a hit when the measured impact lands within 25% of it, measured 14 days after the action against the ads that were not touched."
+  "logged_count": 10,
+  "measured_count": 9,
+  "unmeasured_count": 1,
+  "total_expected_aed": 43000.0,
+  "total_measured_aed": 37663.78,
+  "capture_rate_pct": 87.6,
+  "median_abs_error_pct": 8.4,
+  "hit_definition": "A forecast counts as a hit when the measured impact lands within 25% of it, measured 14 days after the action against the ads that were not touched. Totals and rates cover the 9 forecasts that could be scored, not the 1 that could not."
  }
 }

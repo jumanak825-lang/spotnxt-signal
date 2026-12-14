@@ -25,6 +25,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const BASE = baseline();
+// Only actions with an AED estimate can be simulated. The one the data cannot
+// price is named under the list instead of sitting there as a toggle that
+// changes nothing.
+const SIMULATABLE = actionsData.actions.filter((a) => a.impact_estimated);
+const UNPRICED = actionsData.actions.filter((a) => !a.impact_estimated);
 
 type MetricRow = {
   label: string;
@@ -134,8 +139,7 @@ export function Simulator() {
               <div>
                 <h2 className="text-[15px] font-semibold">Actions to apply</h2>
                 <p className="num mt-0.5 text-[13px] text-muted-foreground">
-                  {count(sim.selected.length)} of {count(actionsData.actions.length)}{" "}
-                  selected
+                  {count(sim.selected.length)} of {count(SIMULATABLE.length)} selected
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -144,7 +148,7 @@ export function Simulator() {
                   size="sm"
                   onClick={() => {
                     setTouched(true);
-                    setSelected(new Set(actionsData.actions.map((a) => a.id)));
+                    setSelected(new Set(SIMULATABLE.map((a) => a.id)));
                   }}
                 >
                   Select all
@@ -166,7 +170,7 @@ export function Simulator() {
         </Card>
 
         <ul className="space-y-2">
-          {actionsData.actions.map((action) => {
+          {SIMULATABLE.map((action) => {
             const on = selected.has(action.id);
             const row = sim.scaled.find((s) => s.action.id === action.id);
             const shown = row ? row.point : action.impact_point_aed;
@@ -218,6 +222,16 @@ export function Simulator() {
             );
           })}
         </ul>
+        {UNPRICED.length > 0 && (
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            {UNPRICED.length === 1
+              ? "One action is not shown here: "
+              : `${UNPRICED.length} actions are not shown here: `}
+            {UNPRICED.map((a) => a.title).join(", ")}. The gap behind it is measured,
+            but this account&apos;s data cannot price the payoff, so it would move
+            nothing in the projection.
+          </p>
+        )}
       </div>
 
       {/* Right: what it adds up to. */}

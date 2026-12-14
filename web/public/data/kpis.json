@@ -1,5 +1,5 @@
 {
- "headline": "AED 38.6k of the last 30 days of spend went to ads that did not clear their own breakeven. 10 actions could be worth about AED 8.9k to AED 20.2k a month in contribution margin.",
+ "headline": "AED 38.6k of the last 30 days of spend went to ads that did not clear their own breakeven. 8 actions could be worth about AED 8.8k to AED 19.9k a month in contribution margin. One further action rests on measured evidence but carries no AED figure.",
  "period": {
   "start": "2026-11-14",
   "end": "2026-12-13",
@@ -1902,11 +1902,12 @@
    ],
    "min_delta": -0.144,
    "max_delta": 0.577,
+   "windows_tested": 5,
    "claimable": false,
    "claimed_delta": 0.0
   },
   "impact_claimable": false,
-  "no_claim_reason": "Whether occasion tagged creative beats untagged creative in this account depends on where the window is drawn: the advantage runs from -0.14x to +0.58x across 5 windows of its own peak season. An effect that changes sign with the window is noise, so no AED figure is attached to a season here. The readiness gap above is still real, and it is measured, not estimated."
+  "no_claim_reason": "Whether occasion tagged creative beats untagged creative in this account depends on where the window is drawn: the advantage runs from -0.14x to +0.58x across 5 windows of its own peak season. An effect that changes sign with the window is noise, so no AED figure is attached to a season here."
  },
  "waste_coverage": {
   "waste_30d_aed": 38575.74,

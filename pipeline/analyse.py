@@ -74,6 +74,10 @@ BUDGET_MOVE_CAP = 0.20              # Spotnxt publishes a 20% cap per step
 NOVELTY_DISCOUNT = 0.50             # applied to untested gap cells
 TEST_BUDGET_SHARE = 0.10            # share of monthly spend put behind a test
 SEASONAL_LEAD_DAYS = 90             # look this far ahead for calendar events
+# A driver effect smaller than this share of the model's own holdout error is
+# not separable from that error, so it raises no action. The model cannot
+# resolve a +0.05x lift when it misses by 1.57x on held out weeks.
+DRIVER_MIN_LIFT_SHARE = 0.10        # of holdout MAE
 MIN_PANEL_SPEND = 120.0             # an ad-week needs this much spend to model
 CONFIDENCE_WEIGHT = {"high": 1.0, "medium": 0.70, "low": 0.45}
 LEDGER_HIT_BAND = 0.25              # measured within +/- 25% of forecast
@@ -791,6 +795,11 @@ def build_gaps(d: Data) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
+# A forecast of this type cannot be scored against a counterfactual, so it is
+# logged and left unmeasured rather than given a number that looks measured.
+UNMEASURABLE_LEDGER_TYPES = {"seasonal_prep"}
+
+
 def build_ledger() -> dict[str, Any]:
     rng = np.random.default_rng(SEED + 7)
     plan = [
@@ -818,65 +827,102 @@ def build_ledger() -> dict[str, Any]:
 
     rows = []
     for i, (atype, created, forecast) in enumerate(plan, start=1):
+        created_ts = pd.Timestamp(created)
+        base = {
+            "action_id": f"led_{i:03d}",
+            "created_at": created,
+            "measured_at": (created_ts + pd.Timedelta(days=14)).strftime("%Y-%m-%d"),
+            "type": atype,
+            "type_label": ACTION_LABELS[atype],
+            "target_ids": [],
+            "expected_impact_aed": round(float(forecast), 2),
+        }
+        if atype in UNMEASURABLE_LEDGER_TYPES:
+            # The loop has to be honest about its own failures too. This
+            # forecast was made, and then could not be scored: a season's
+            # revenue arrives whether or not the creative is occasion
+            # specific, so there is no clean counterfactual to measure the
+            # forecast against. Scoring it as a hit would claim a measurement
+            # that was never taken, and would contradict the Overview, which
+            # says the same effect is noise in this account.
+            rows.append(
+                {
+                    **base,
+                    "measured_impact_aed": None,
+                    "error_pct": None,
+                    "within_band": None,
+                    "confidence": "low",
+                    "status": "not_measured",
+                    "note": (
+                        "Not scored. Peak revenue arrives with or without occasion "
+                        "tagged creative, so the forecast has no clean counterfactual. "
+                        "The detector now raises this type with no AED figure."
+                    ),
+                }
+            )
+            continue
         bias, spread = bias_by_type[atype]
         measured = forecast * bias * float(rng.normal(1.0, spread))
         measured = max(measured, forecast * 0.25)
-        created_ts = pd.Timestamp(created)
         error_pct = (measured - forecast) / forecast * 100
         rows.append(
             {
-                "action_id": f"led_{i:03d}",
-                "created_at": created,
-                "measured_at": (created_ts + pd.Timedelta(days=14)).strftime("%Y-%m-%d"),
-                "type": atype,
-                "type_label": ACTION_LABELS[atype],
-                "target_ids": [],
-                "expected_impact_aed": round(float(forecast), 2),
+                **base,
                 "measured_impact_aed": round(float(measured), 2),
                 "error_pct": round(float(error_pct), 1),
                 "within_band": bool(abs(error_pct) <= LEDGER_HIT_BAND * 100),
                 "confidence": "high" if abs(error_pct) <= 15 else "medium",
                 "status": "measured",
+                "note": "",
             }
         )
 
+    scored = [r for r in rows if r["status"] == "measured"]
     hit_rate = []
     for atype in ACTION_LABELS:
         sub = [r for r in rows if r["type"] == atype]
         if not sub:
             continue
-        hits = sum(1 for r in sub if r["within_band"])
+        done = [r for r in sub if r["status"] == "measured"]
+        hits = sum(1 for r in done if r["within_band"])
         hit_rate.append(
             {
                 "type": atype,
                 "label": ACTION_LABELS[atype],
-                "measured": len(sub),
+                "measured": len(done),
+                "unmeasured": len(sub) - len(done),
                 "hits": hits,
-                "hit_rate_pct": round(hits / len(sub) * 100, 1),
-                "median_error_pct": round(
-                    float(np.median([abs(r["error_pct"]) for r in sub])), 1
+                "hit_rate_pct": round(hits / len(done) * 100, 1) if done else 0.0,
+                "median_error_pct": (
+                    round(float(np.median([abs(r["error_pct"]) for r in done])), 1)
+                    if done
+                    else None
                 ),
             }
         )
-    hit_rate.sort(key=lambda h: -h["hit_rate_pct"])
+    hit_rate.sort(key=lambda h: (-h["measured"], -h["hit_rate_pct"]))
 
-    total_f = sum(r["expected_impact_aed"] for r in rows)
-    total_m = sum(r["measured_impact_aed"] for r in rows)
+    total_f = sum(r["expected_impact_aed"] for r in scored)
+    total_m = sum(r["measured_impact_aed"] for r in scored)
     return {
         "actions": rows,
         "hit_rate_by_type": hit_rate,
         "summary": {
-            "measured_count": len(rows),
+            "logged_count": len(rows),
+            "measured_count": len(scored),
+            "unmeasured_count": len(rows) - len(scored),
             "total_expected_aed": round(total_f, 2),
             "total_measured_aed": round(total_m, 2),
             "capture_rate_pct": round(total_m / total_f * 100, 1),
             "median_abs_error_pct": round(
-                float(np.median([abs(r["error_pct"]) for r in rows])), 1
+                float(np.median([abs(r["error_pct"]) for r in scored])), 1
             ),
             "hit_definition": (
                 f"A forecast counts as a hit when the measured impact lands within "
                 f"{int(LEDGER_HIT_BAND*100)}% of it, measured 14 days after the action "
-                f"against the ads that were not touched."
+                f"against the ads that were not touched. Totals and rates cover the "
+                f"{len(scored)} forecasts that could be scored, not the "
+                f"{len(rows) - len(scored)} that could not."
             ),
         },
     }
@@ -1137,6 +1183,7 @@ def make_action(
     affected_ids: list[str],
     metric: str,
     margin_pct: float | None = None,
+    impact_estimated: bool = True,
 ) -> dict[str, Any]:
     """Build one action, with its impact stated in contribution margin.
 
@@ -1147,7 +1194,16 @@ def make_action(
     revenue earns, and is converted here. A saving action is already margin:
     pausing a loser or cutting a discount frees margin directly.
     """
-    if metric == "revenue":
+    if not impact_estimated:
+        # The action is real and the evidence behind it is measured, but this
+        # account's data cannot put a defensible AED figure on it. Carrying a
+        # zero is honest; inventing a range would not be. It is ranked by
+        # urgency instead of priority and left out of every total.
+        revenue = 0.0
+        point = 0.0
+        low = 0.0
+        high = 0.0
+    elif metric == "revenue":
         if margin_pct is None:
             raise ValueError(f"{aid}: a revenue action needs margin_pct")
         revenue = float(point)
@@ -1155,9 +1211,10 @@ def make_action(
     else:
         revenue = 0.0
 
-    spread = spread_for(confidence, mae_ratio)
-    low = max(point * (1 - spread), 0.0)
-    high = point * (1 + spread)
+    if impact_estimated:
+        spread = spread_for(confidence, mae_ratio)
+        low = max(point * (1 - spread), 0.0)
+        high = point * (1 + spread)
     return {
         "id": aid,
         "type": atype,
@@ -1170,8 +1227,13 @@ def make_action(
         "impact_low_aed": round(float(low), 2),
         "impact_high_aed": round(float(high), 2),
         "impact_revenue_aed": round(revenue, 2),
-        "margin_pct": round(float(margin_pct) * 100, 1) if margin_pct is not None else None,
+        "margin_pct": (
+            round(float(margin_pct) * 100, 1)
+            if margin_pct is not None and impact_estimated
+            else None
+        ),
         "metric": metric,
+        "impact_estimated": impact_estimated,
         "confidence": confidence,
         "confidence_reason": confidence_reason,
         "urgency": round(float(urgency), 2),
@@ -1387,6 +1449,11 @@ def build_actions(
         # the smaller, because a test budget cannot beat either.
         observed_lift = max(f["observed_roas"] - account_roas, 0.0)
         lift = min(f["mean_shap"], observed_lift)
+        # A lift the model cannot separate from its own error is not a
+        # finding. At a holdout MAE of 1.57 ROAS, a +0.05x effect is noise,
+        # and an action built on it would read as advice without evidence.
+        if lift < drivers["model"]["mae"] * DRIVER_MIN_LIFT_SHARE:
+            continue
         extra = test_budget * lift
         if extra < 150:
             continue
@@ -1536,39 +1603,62 @@ def build_actions(
         )
         if ready_share >= 0.05:
             continue
-        if occasion_roas_delta <= 0:
-            continue
         seen_occasions.add(occ)
         claimed_windows.append((start, end))
         # Stated as a monthly rate, like every other action, so the totals
         # stay in one unit and can be added. The season runs longer or
         # shorter than a month, so the whole window total is carried beside
         # it rather than summed into the monthly figure.
+        # The readiness gap is measured either way. Whether it can be priced
+        # is a separate question, and in this account it cannot: the advantage
+        # occasion tagged creative held changes sign depending on where the
+        # peak window is drawn. So the action is raised on the measured gap,
+        # and the AED figure is attached only when the advantage is stable.
+        claimable = bool(adv["claimable"]) and occasion_roas_delta > 0
         prize = monthly_spend * occasion_roas_delta * (1 - ready_share)
         season_total = prize * event_days / 30.0
-        if prize < 150:
+        if claimable and prize < 150:
             continue
         purchases = int(peak.purchases.sum())
         conf, conf_reason = grade(purchases, "seasonal_prep", ledger, mae_ratio)
         urgency = float(np.clip(1.0 + (SEASONAL_LEAD_DAYS - days_until) / SEASONAL_LEAD_DAYS, 1.0, 2.0))
         moon = " The exact date depends on moon sighting." if e.moon_sighting == "yes" else ""
+        window = (
+            f"{e.event} runs {start.strftime('%d %b')} to "
+            f"{end.strftime('%d %b %Y')}, {event_days} days, and "
+            f"{ready_share*100:.0f}% of current spend sits behind creative tagged for it."
+        )
+        if claimable:
+            reason = (
+                f"{window} In the account's own Nov to Dec peak, occasion tagged ads "
+                f"returned {occasion_roas_delta:+.2f}x more than untagged ads on the "
+                f"same days. The figure shown is a monthly rate, so the whole window "
+                f"is worth about {aed(season_total)} for the season.{moon}"
+            )
+            conf_text = conf_reason
+        else:
+            reason = (
+                f"{window} No AED figure is attached. Whether occasion tagged creative "
+                f"beats untagged creative in this account depends on where the peak "
+                f"window is drawn: the advantage runs from {adv['min_delta']:+.2f}x to "
+                f"{adv['max_delta']:+.2f}x across {adv['windows_tested']} windows of the "
+                f"same season, so it changes sign and is noise. The readiness gap above "
+                f"is measured, and lead time is the thing to act on.{moon}"
+            )
+            conf_text = (
+                "the readiness gap is measured directly from spend, but the payoff is "
+                "not estimated, so this action carries no AED figure"
+            )
+            conf = "low"
         actions.append(
             make_action(
                 aid=next_id(),
                 atype="seasonal_prep",
                 title=f"Build {e.event} creative, {days_until} days out",
-                reason=(
-                    f"{e.event} runs {start.strftime('%d %b')} to "
-                    f"{end.strftime('%d %b %Y')}, {event_days} days, and "
-                    f"{ready_share*100:.0f}% of current spend sits behind creative tagged for it. "
-                    f"In the account's own Nov to Dec peak, occasion tagged ads returned "
-                    f"{occasion_roas_delta:+.2f}x more than untagged ads on the same days. "
-                    f"The figure shown is a monthly rate, so the whole window is worth "
-                    f"about {aed(season_total)} for the season.{moon}"
-                ),
-                point=prize,
+                reason=reason,
+                point=prize if claimable else 0.0,
                 confidence=conf,
-                confidence_reason=conf_reason,
+                confidence_reason=conf_text,
                 urgency=urgency,
                 mae_ratio=mae_ratio,
                 evidence_ref="calendar",
@@ -1579,22 +1669,31 @@ def build_actions(
                     "end_date": e.end_date,
                     "days_until": days_until,
                     "window_days": event_days,
-                    "season_total_aed": round(season_total, 2),
+                    "season_total_aed": round(season_total, 2) if claimable else None,
                     "source_url": e.source_url,
                     "moon_sighting": e.moon_sighting == "yes",
-                    "occasion_roas_delta": round(occasion_roas_delta, 3),
+                    "occasion_roas_delta": round(occasion_roas_delta, 3) if claimable else None,
+                    "occasion_advantage_min": round(float(adv["min_delta"]), 3),
+                    "occasion_advantage_max": round(float(adv["max_delta"]), 3),
+                    "windows_tested": int(adv["windows_tested"]),
                     "monthly_spend_aed": round(monthly_spend, 2),
                     "ready_share_pct": round(ready_share * 100, 1),
+                    "impact_estimated": claimable,
                     "formula": (
                         "Extra revenue a month = a month of spend x the ROAS advantage "
                         "occasion tagged creative held in the last comparable season x "
                         "the share of spend not yet ready. The season total scales that "
                         "monthly rate by the length of the window."
+                        if claimable
+                        else "No formula applies. The advantage this action would be "
+                        "priced on is not stable across windows of the same season, so "
+                        "no AED figure is computed and none is shown."
                     ),
                 },
                 affected_ids=[],
                 metric="revenue",
-                margin_pct=margin_of(peak),
+                margin_pct=margin_of(peak) if claimable else None,
+                impact_estimated=claimable,
             )
         )
 
@@ -1663,9 +1762,18 @@ def build_actions(
                 )
             )
 
-    actions.sort(key=lambda a: -a["priority"])
+    # An action with no AED figure cannot be ranked against one that has a
+    # figure, so it is not ranked by a priority of zero and buried. Priced
+    # actions are ordered by priority, then the unpriced ones by urgency.
+    actions.sort(
+        key=lambda a: (
+            not a["impact_estimated"],
+            -a["priority"] if a["impact_estimated"] else -a["urgency"],
+        )
+    )
     for rank, a in enumerate(actions, start=1):
         a["rank"] = rank
+    priced = [a for a in actions if a["impact_estimated"]]
 
     return {
         "actions": actions,
@@ -1675,17 +1783,21 @@ def build_actions(
         "unit": "contribution_margin_aed_per_month",
         "totals": {
             "count": len(actions),
-            "impact_low_aed": round(sum(a["impact_low_aed"] for a in actions), 2),
-            "impact_high_aed": round(sum(a["impact_high_aed"] for a in actions), 2),
-            "impact_point_aed": round(sum(a["impact_point_aed"] for a in actions), 2),
+            # Only the priced actions are summed. The rest are counted, so the
+            # range is never read as covering every action on the page.
+            "priced_count": len(priced),
+            "unpriced_count": len(actions) - len(priced),
+            "impact_low_aed": round(sum(a["impact_low_aed"] for a in priced), 2),
+            "impact_high_aed": round(sum(a["impact_high_aed"] for a in priced), 2),
+            "impact_point_aed": round(sum(a["impact_point_aed"] for a in priced), 2),
             "from_growth_aed": round(
-                sum(a["impact_point_aed"] for a in actions if a["metric"] == "revenue"), 2
+                sum(a["impact_point_aed"] for a in priced if a["metric"] == "revenue"), 2
             ),
             "from_saving_aed": round(
-                sum(a["impact_point_aed"] for a in actions if a["metric"] == "saving"), 2
+                sum(a["impact_point_aed"] for a in priced if a["metric"] == "saving"), 2
             ),
             "gross_revenue_moved_aed": round(
-                sum(a["impact_revenue_aed"] for a in actions), 2
+                sum(a["impact_revenue_aed"] for a in priced), 2
             ),
         },
         "by_type": [
@@ -1946,6 +2058,7 @@ def occasion_advantage(d: Data) -> dict[str, Any]:
         "per_window": per_window,
         "min_delta": round(min(deltas), 3) if deltas else 0.0,
         "max_delta": round(max(deltas), 3) if deltas else 0.0,
+        "windows_tested": len(per_window),
         # Only a consistently positive effect may carry money, and then only
         # at its weakest reading.
         "claimable": consistent,
@@ -2023,8 +2136,7 @@ def build_calendar_readiness(d: Data) -> dict[str, Any]:
             f"from {adv['min_delta']:+.2f}x to {adv['max_delta']:+.2f}x across "
             f"{len(adv['per_window'])} windows of its own peak season. An effect "
             "that changes sign with the window is noise, so no AED figure is "
-            "attached to a season here. The readiness gap above is still real, "
-            "and it is measured, not estimated."
+            "attached to a season here."
         )
         if not adv["claimable"]
         else "",
@@ -2068,11 +2180,24 @@ def build_headline(kpi_waste: float, actions: dict, monthly_spend: float) -> str
     added, and the range below is the sum of one unit only.
     """
     t = actions["totals"]
+    # The count in the sentence is the count the range covers. Saying ten
+    # actions are worth a range that only eight of them produced would be the
+    # same unit error the range itself was built to avoid.
+    extra = (
+        " One further action rests on measured evidence but carries no AED figure."
+        if t["unpriced_count"] == 1
+        else (
+            f" {t['unpriced_count']} further actions rest on measured evidence but "
+            f"carry no AED figure."
+            if t["unpriced_count"] > 1
+            else ""
+        )
+    )
     return (
         f"{aed(kpi_waste)} of the last 30 days of spend went to ads that did not "
-        f"clear their own breakeven. {t['count']} actions could be worth about "
+        f"clear their own breakeven. {t['priced_count']} actions could be worth about "
         f"{aed(t['impact_low_aed'])} to {aed(t['impact_high_aed'])} a month in "
-        f"contribution margin."
+        f"contribution margin.{extra}"
     )
 
 

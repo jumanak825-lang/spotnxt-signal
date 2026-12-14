@@ -32,9 +32,12 @@ export function ErrorChart({
   /** The hit band, in percent either side of the forecast. */
   band: number;
 }) {
-  const data = [...rows]
+  // A forecast that could not be scored has no error to plot, so it is left
+  // off the chart. The count sits in the caption instead.
+  const data = rows
+    .filter((r) => r.error_pct !== null)
     .sort((a, b) => a.measured_at.localeCompare(b.measured_at))
-    .map((r) => ({ ...r, t: new Date(r.measured_at).getTime() }));
+    .map((r) => ({ ...r, error_pct: r.error_pct as number, t: new Date(r.measured_at).getTime() }));
 
   // Round the axis out to a multiple of 20, so every tick is a whole number.
   const span =

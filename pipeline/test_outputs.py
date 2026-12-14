@@ -15,9 +15,12 @@ import json
 import math
 import os
 import sys
+from datetime import date
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(os.path.dirname(HERE), "web", "public", "data")
+ROOT = Path(HERE).parent
 
 FILES = {
     "kpis.json": ["headline", "period", "cards", "daily", "events", "secondary"],
@@ -143,7 +146,10 @@ def main() -> int:
         check(len(led["actions"]) == 10, f"expected 10 ledger rows, got {len(led['actions'])}")
         for r in led["actions"]:
             check(r["expected_impact_aed"] > 0, f"{r['action_id']} has no forecast")
-            check(r["measured_impact_aed"] >= 0, f"{r['action_id']} has a negative measurement")
+            check(
+                r["measured_impact_aed"] is None or r["measured_impact_aed"] >= 0,
+                f"{r['action_id']} has a negative measurement",
+            )
         for h in led["hit_rate_by_type"]:
             check(0 <= h["hit_rate_pct"] <= 100, f"{h['type']} hit rate out of range")
 
@@ -184,6 +190,10 @@ def main() -> int:
             "the total looks like it still sums revenue and margin together",
         )
         for a in act["actions"]:
+            if not a["impact_estimated"]:
+                # An unpriced action has no revenue and no margin to check.
+                # R3.2 below checks that every one of its figures is zero.
+                continue
             if a["metric"] == "revenue":
                 check(
                     a["margin_pct"] is not None and 0 < a["margin_pct"] <= 100,
@@ -385,8 +395,13 @@ def main() -> int:
         led = loaded["ledger.json"]
         for h in led["hit_rate_by_type"]:
             check(
-                "measured" in h and h["measured"] >= 1,
+                "measured" in h,
                 f"{h['type']} reports a hit rate with no measured count",
+            )
+            check(
+                h["measured"] >= 1 or h["hit_rate_pct"] == 0,
+                f"{h['type']} reports a hit rate of {h['hit_rate_pct']}% off "
+                f"nothing measured",
             )
         thin = {h["type"] for h in led["hit_rate_by_type"] if h["measured"] < 5}
         for a in loaded["actions.json"]["actions"]:
@@ -405,6 +420,221 @@ def main() -> int:
             len(heads) >= 3,
             f"the longest running table shows only {len(heads)} distinct "
             f"headlines across {len(longest)} ads",
+        )
+
+    # --- round 3 ----------------------------------------------------------
+
+    # R3.1 An event inside the seasonal lead window must raise an action, so
+    # the promise in meta.json and the README is kept.
+    if "kpis.json" in loaded and "actions.json" in loaded and "meta.json" in loaded:
+        lead = next(
+            (
+                int(a["value"].split()[0])
+                for a in loaded["meta.json"]["assumptions"]
+                if a["key"] == "seasonal_lead"
+            ),
+            90,
+        )
+        today = date.fromisoformat(loaded["kpis.json"]["period"]["end"])
+        seasonal_titles = " ".join(
+            a["title"] for a in loaded["actions.json"]["actions"] if a["type"] == "seasonal_prep"
+        )
+        claimed = [
+            (
+                date.fromisoformat(a["evidence"]["start_date"]),
+                date.fromisoformat(a["evidence"]["end_date"]),
+            )
+            for a in loaded["actions.json"]["actions"]
+            if a["type"] == "seasonal_prep"
+        ]
+        upcoming = loaded["kpis.json"].get("upcoming") or {}
+        unclaimed = []
+        for e in upcoming.get("events", []):
+            days = (date.fromisoformat(e["start_date"]) - today).days
+            ready = e.get("ready_spend_share_pct", 100)
+            if not (0 <= days <= lead and ready < 5):
+                continue
+            start = date.fromisoformat(e["start_date"])
+            end = date.fromisoformat(e["end_date"])
+            # Calendar windows nest: Eid Al Fitr sits inside Ramadan and Eid
+            # season. An action on the outer window already covers the inner
+            # one, so only an event covered by nothing is a miss.
+            covered = e["event"] in seasonal_titles or any(
+                start <= c_end and end >= c_start for c_start, c_end in claimed
+            )
+            if not covered:
+                unclaimed.append(f"{e['event']} ({days} days out, {ready}% ready)")
+        check(
+            not unclaimed,
+            f"inside the {lead} day lead window and raising no action: "
+            f"{', '.join(unclaimed)}",
+        )
+        # And the promise is only kept if something was raised at all.
+        near = [
+            e
+            for e in upcoming.get("events", [])
+            if 0 <= (date.fromisoformat(e["start_date"]) - today).days <= lead
+            and e.get("ready_spend_share_pct", 100) < 5
+        ]
+        if near:
+            check(
+                bool(claimed),
+                f"{len(near)} unready events sit inside the {lead} day lead window "
+                f"and the plan raises no seasonal action at all",
+            )
+
+    # R3.2 An action with no AED figure must carry zeros, sit outside every
+    # total, and say in its own words that nothing is estimated.
+    if "actions.json" in loaded:
+        acts = loaded["actions.json"]
+        t = acts["totals"]
+        priced = [a for a in acts["actions"] if a["impact_estimated"]]
+        unpriced = [a for a in acts["actions"] if not a["impact_estimated"]]
+        check(
+            t["priced_count"] == len(priced) and t["unpriced_count"] == len(unpriced),
+            f"totals say {t['priced_count']} priced and {t['unpriced_count']} unpriced, "
+            f"the list has {len(priced)} and {len(unpriced)}",
+        )
+        check(
+            t["count"] == len(acts["actions"]),
+            "totals.count does not match the number of actions",
+        )
+        for a in unpriced:
+            for k in ("impact_point_aed", "impact_low_aed", "impact_high_aed", "impact_revenue_aed"):
+                check(a[k] == 0, f"{a['id']} is unpriced but {k} is {a[k]}")
+            check(
+                a["margin_pct"] is None,
+                f"{a['id']} is unpriced but still reports a margin percentage",
+            )
+            check(
+                "No AED figure is attached" in a["reason"],
+                f"{a['id']} carries no estimate but does not say so: {a['reason']!r}",
+            )
+        for key, pick in (
+            ("impact_low_aed", "impact_low_aed"),
+            ("impact_high_aed", "impact_high_aed"),
+            ("impact_point_aed", "impact_point_aed"),
+        ):
+            want = round(sum(a[pick] for a in priced), 2)
+            check(
+                abs(t[key] - want) < 0.05,
+                f"totals.{key} is {t[key]}, the priced actions sum to {want}",
+            )
+        # Priced actions rank above unpriced ones, and each group is ordered.
+        ranks = [a["rank"] for a in acts["actions"]]
+        check(ranks == sorted(ranks), "actions are not listed in rank order")
+        first_unpriced = next(
+            (a["rank"] for a in acts["actions"] if not a["impact_estimated"]), None
+        )
+        if first_unpriced is not None:
+            check(
+                all(a["rank"] < first_unpriced for a in priced),
+                "a priced action is ranked below an unpriced one",
+            )
+
+    # R3.3 The headline must count the actions its range actually covers.
+    if "kpis.json" in loaded and "actions.json" in loaded:
+        head = loaded["kpis.json"]["headline"]
+        t = loaded["actions.json"]["totals"]
+        check(
+            f"{t['priced_count']} actions could be worth" in head,
+            f"headline does not quote the priced count {t['priced_count']}: {head!r}",
+        )
+        if t["unpriced_count"]:
+            check(
+                "no AED figure" in head,
+                f"headline hides {t['unpriced_count']} unpriced actions: {head!r}",
+            )
+
+    # R3.4 The ledger must not score a forecast it cannot measure.
+    if "ledger.json" in loaded:
+        led = loaded["ledger.json"]
+        rows = led["actions"]
+        scored = [r for r in rows if r["status"] == "measured"]
+        unscored = [r for r in rows if r["status"] != "measured"]
+        for r in unscored:
+            check(
+                r["measured_impact_aed"] is None
+                and r["error_pct"] is None
+                and r["within_band"] is None,
+                f"{r['action_id']} is not measured but still carries a score",
+            )
+            check(
+                bool(r.get("note")),
+                f"{r['action_id']} is unscored with no reason given",
+            )
+        for r in scored:
+            check(
+                r["measured_impact_aed"] is not None and r["within_band"] is not None,
+                f"{r['action_id']} is marked measured but has no measurement",
+            )
+        s = led["summary"]
+        check(
+            s["logged_count"] == len(rows)
+            and s["measured_count"] == len(scored)
+            and s["unmeasured_count"] == len(unscored),
+            "ledger summary counts do not match its rows",
+        )
+        check(
+            abs(s["total_measured_aed"] - round(sum(r["measured_impact_aed"] for r in scored), 2)) < 0.05,
+            "ledger total_measured_aed includes rows that were never measured",
+        )
+        for h in led["hit_rate_by_type"]:
+            done = [r for r in rows if r["type"] == h["type"] and r["status"] == "measured"]
+            check(
+                h["measured"] == len(done),
+                f"{h['type']} reports {h['measured']} measured, the ledger has {len(done)}",
+            )
+            if not done:
+                check(
+                    h["hits"] == 0 and h["median_error_pct"] is None,
+                    f"{h['type']} has nothing measured but still reports an error",
+                )
+
+    # R3.5 A seasonal forecast must not be scored as a hit while the rest of
+    # the site calls the same effect noise.
+    if "ledger.json" in loaded and "kpis.json" in loaded:
+        claimable = (loaded["kpis.json"].get("upcoming") or {}).get("impact_claimable")
+        if claimable is False:
+            for r in loaded["ledger.json"]["actions"]:
+                check(
+                    not (r["type"] == "seasonal_prep" and r["within_band"] is True),
+                    f"{r['action_id']} scores a seasonal forecast as a hit while the "
+                    f"occasion advantage is reported as noise",
+                )
+
+    # R3.6 A driver action must clear the model's own noise floor.
+    if "actions.json" in loaded and "drivers.json" in loaded:
+        mae = loaded["drivers.json"]["model"]["mae"]
+        floor = mae * 0.10
+        for a in loaded["actions.json"]["actions"]:
+            if a["type"] != "new_creative_from_driver":
+                continue
+            lift = a["evidence"].get("applied_lift")
+            check(
+                lift is not None and lift >= floor - 1e-9,
+                f"{a['id']} rests on a lift of {lift} against a holdout MAE of "
+                f"{mae}, which the model cannot resolve",
+            )
+
+    # R3.7 The README must not quote figures the pipeline no longer produces.
+    readme = ROOT / "README.md"
+    if readme.exists() and "actions.json" in loaded:
+        text = readme.read_text(encoding="utf-8")
+        acts = loaded["actions.json"]["actions"]
+        shift = next((a for a in acts if a["type"] == "shift_budget"), None)
+        if shift:
+            moved = int(round(shift["evidence"]["moved_aed"]))
+            check(
+                f"AED {moved:,}" in text or f"AED {moved}" in text,
+                f"README quotes a budget move the pipeline does not produce; "
+                f"the top shift moves AED {moved:,}",
+            )
+        for stale in ("eleven ranked actions", "AED 855"):
+            check(stale not in text, f"README still says {stale!r}")
+        check(
+            "UAE Astronomy Centre estimates" not in text,
+            "README still cites the old calendar source row",
         )
 
     print(f"{checks} checks run")

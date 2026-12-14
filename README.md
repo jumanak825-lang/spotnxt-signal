@@ -2,11 +2,11 @@
 
 **Live demo: https://jumanak825-lang.github.io/spotnxt-signal/**
 
-Spotnxt Signal is a data intelligence layer for a UAE D2C brand's paid social. It reads three things at once: the brand's own ad results, what competitors are running in the Meta Ad Library, and the UAE retail calendar. It turns them into one ranked action queue, where every action carries an expected AED impact, a confidence level, a one line reason, and the evidence behind it. The point is not another dashboard. A dashboard tells you ROAS fell; this tells you which four ads to pause, which AED 855 to move, what that is worth next month, and then measures whether it was right. The brand performance data in this prototype is **simulated**, labelled as such on every page and every chart that uses it. Every AED figure in the interface is computed from that data by code in `pipeline/analyse.py`. None of them are written by hand.
+Spotnxt Signal is a data intelligence layer for a UAE D2C brand's paid social. It reads three things at once: the brand's own ad results, what competitors are running in the Meta Ad Library, and the UAE retail calendar. It turns them into one ranked action queue, where every action carries an expected AED impact, a confidence level, a one line reason, and the evidence behind it. The point is not another dashboard. A dashboard tells you ROAS fell; this tells you which four ads to pause, which AED 832 to move, what that is worth next month, and then measures whether it was right. The brand performance data in this prototype is **simulated**, labelled as such on every page and every chart that uses it. Every AED figure in the interface is computed from that data by code in `pipeline/analyse.py`. None of them are written by hand.
 
 ## Screenshot: the Action Plan
 
-![The Action Plan page, with eleven ranked actions, each with an AED range, a confidence pill and a reason](screenshots/desktop/actions.png)
+![The Action Plan page, with nine ranked actions, eight carrying an AED range, each with a confidence pill and a reason](screenshots/desktop/actions.png)
 
 Screenshots of all seven pages, desktop at 1440px and phone at 390px, are in [`screenshots/`](screenshots/).
 
@@ -32,7 +32,7 @@ The pipeline is Python and runs offline. It writes eight JSON files into `web/pu
 | Competitor ads, Meta | Meta Ad Library website | **Simulated, real CSV supported** | Creative, copy, page, platforms, start date | No spend, reach or impressions for commercial ads. Outside the EU inactive commercial ads are not kept, so duration needs repeated snapshots. |
 | Competitor ads, TikTok | TikTok Creative Center, Top Ads | Roadmap | High performing ads by region, industry and objective | No spend. |
 | Competitor ads, Google | Google Ads Transparency Center | Roadmap | Advertiser, verified location, ads by date and location | No spend. |
-| Calendar | Dubai 2027 retail calendar, UAE Astronomy Centre estimates | **Real** | Festival, sale and religious dates with source links | Moon sighting can shift Ramadan and Eid by a day. |
+| Calendar | UAE government public holiday schedule, Khaleej Times and Gulf News date reports | **Real** | Festival, sale and religious dates with source links | Moon sighting can shift Ramadan and Eid by a day. White Friday is estimated and has no official date, so it carries no source. |
 | Commerce | Shopify or WooCommerce | **Simulated** | Orders, AOV, new against returning customers | Needs brand consent to connect. |
 
 The own performance columns are named to match the Marketing API, so a real export replaces the simulated one without a schema change. The competitor layer already loads a real CSV when one is present: see "Loading real competitor ads" below.
@@ -71,7 +71,8 @@ These are starting points set in one place in the pipeline, not industry facts, 
 | Budget move cap | 20% | Of the source ad set, per step. |
 | Novelty discount | 0.5 | Applied to market gap cells, which are thinly tested by definition. |
 | Test budget | 10% of monthly spend | The budget assumed behind a new creative or gap test. |
-| Seasonal lead time | 90 days | How far ahead a calendar event raises an action. |
+| Seasonal lead time | 90 days | How far ahead a calendar event raises an action. The action is raised on the measured readiness gap; it carries an AED figure only where the occasion advantage is stable. |
+| Driver materiality floor | 10% of holdout MAE | A driver effect smaller than this is not separable from the model's own error, so it raises no action. |
 | Minimum ad week spend | AED 120 | Below this an ad week is left out of the driver model, because its ROAS is too noisy to learn from. |
 
 The PRD sets the brand's starting budget at about AED 50,000 a month. The simulated account ramps across the period rather than holding flat, from about AED 11k in a partial June to AED 78k in November, averaging about AED 57k over the full months. That is why the Overview shows AED 70,350 for the last 30 days: it is a growing account at its seasonal peak, not a flat AED 50k one.

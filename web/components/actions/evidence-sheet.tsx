@@ -189,7 +189,8 @@ function GapEvidence({ action }: { action: Action }) {
 }
 
 function CalendarEvidence({ action }: { action: Action }) {
-  const e = action.evidence as Record<string, string | number | boolean>;
+  const e = action.evidence as Record<string, string | number | boolean | null>;
+  const signed = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}x`;
   return (
     <div className="space-y-4">
       <dl className="grid grid-cols-2 gap-2">
@@ -197,15 +198,32 @@ function CalendarEvidence({ action }: { action: Action }) {
         <Fact label="Days away" value={`${e.days_until} days`} />
         <Fact label="Starts" value={shortDate(String(e.start_date))} />
         <Fact label="Ends" value={shortDate(String(e.end_date))} />
+        <Fact label="Window" value={`${e.window_days} days`} />
         <Fact
           label="Spend already tagged for it"
           value={percent(Number(e.ready_share_pct), 0)}
         />
-        <Fact
-          label="ROAS advantage last season"
-          value={`${Number(e.occasion_roas_delta) > 0 ? "+" : ""}${Number(e.occasion_roas_delta).toFixed(2)}x`}
-        />
+        {action.impact_estimated ? (
+          <Fact
+            label="ROAS advantage last season"
+            value={signed(Number(e.occasion_roas_delta))}
+          />
+        ) : (
+          <Fact
+            label={`ROAS advantage across ${e.windows_tested} windows`}
+            value={`${signed(Number(e.occasion_advantage_min))} to ${signed(
+              Number(e.occasion_advantage_max),
+            )}`}
+          />
+        )}
       </dl>
+      {!action.impact_estimated ? (
+        <p className="rounded-md border bg-muted px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          No AED figure is attached to this action. The advantage it would be priced
+          on changes sign depending on where the peak window is drawn, so it is noise
+          in this account. The readiness gap above is measured directly from spend.
+        </p>
+      ) : null}
       {e.moon_sighting ? (
         <p className="rounded-md border border-warning/30 bg-warning-bg px-3 py-2 text-xs text-warning-fg">
           This date is expected and depends on moon sighting, so it can shift by a day.

@@ -44,8 +44,12 @@ export function ActionList({ data }: { data: Actions }) {
   // "At stake" counts the actions still on the table: anything dismissed is
   // off it, and anything accepted is already committed to.
   const openActions = visible.filter((a) => (status[a.id] ?? "open") === "open");
-  const atStakeLow = openActions.reduce((s, a) => s + a.impact_low_aed, 0);
-  const atStakeHigh = openActions.reduce((s, a) => s + a.impact_high_aed, 0);
+  // An action the data cannot price is still on the table, but it adds nothing
+  // to the range, so it is counted separately rather than summed as a zero.
+  const pricedOpen = openActions.filter((a) => a.impact_estimated);
+  const unpricedOpen = openActions.length - pricedOpen.length;
+  const atStakeLow = pricedOpen.reduce((s, a) => s + a.impact_low_aed, 0);
+  const atStakeHigh = pricedOpen.reduce((s, a) => s + a.impact_high_aed, 0);
   const acceptedCount = data.actions.filter((a) => status[a.id] === "accepted").length;
   const dismissedCount = data.actions.filter((a) => status[a.id] === "dismissed").length;
 
@@ -63,8 +67,13 @@ export function ActionList({ data }: { data: Actions }) {
               {rangeAed(atStakeLow, atStakeHigh)}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              a month across {openActions.length} open{" "}
-              {openActions.length === 1 ? "action" : "actions"}
+              a month across {pricedOpen.length} open{" "}
+              {pricedOpen.length === 1 ? "action" : "actions"}
+              {unpricedOpen === 1
+                ? ", plus one the data cannot price"
+                : unpricedOpen > 1
+                  ? `, plus ${unpricedOpen} the data cannot price`
+                  : ""}
               {acceptedCount > 0 ? `, ${acceptedCount} accepted` : ""}
               {dismissedCount > 0 ? `, ${dismissedCount} dismissed` : ""}
             </p>
@@ -206,15 +215,28 @@ export function ActionList({ data }: { data: Actions }) {
                       </div>
 
                       <div className="order-first w-full text-left sm:order-none sm:w-auto sm:shrink-0 sm:text-right">
-                        <p className="figure text-[15px]">
-                          {rangeAed(action.impact_low_aed, action.impact_high_aed)}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          a month in margin
-                        </p>
-                        <p className="num mt-1 text-xs text-muted-foreground">
-                          point {aed(action.impact_point_aed)}
-                        </p>
+                        {action.impact_estimated ? (
+                          <>
+                            <p className="figure text-[15px]">
+                              {rangeAed(action.impact_low_aed, action.impact_high_aed)}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              a month in margin
+                            </p>
+                            <p className="num mt-1 text-xs text-muted-foreground">
+                              point {aed(action.impact_point_aed)}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-[15px] font-semibold text-muted-foreground">
+                              No AED estimate
+                            </p>
+                            <p className="max-w-[30ch] text-xs text-muted-foreground sm:ml-auto">
+                              The gap is measured, the payoff is not
+                            </p>
+                          </>
+                        )}
                       </div>
                     </div>
                   </CardContent>

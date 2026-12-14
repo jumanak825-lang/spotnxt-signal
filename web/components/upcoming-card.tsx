@@ -84,7 +84,9 @@ export function UpcomingCard({ upcoming }: { upcoming: Upcoming }) {
 
         {!upcoming.impact_claimable ? (
           <p className="mt-3 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
-            No AED figure is attached to this window. {upcoming.no_claim_reason}
+            No AED figure is attached to this window. {upcoming.no_claim_reason} The
+            readiness gap above is measured, not estimated, and it is raised as an
+            action on the Action Plan, ranked by lead time rather than by money.
           </p>
         ) : null}
       </CardContent>

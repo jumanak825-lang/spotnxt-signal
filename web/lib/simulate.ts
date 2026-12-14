@@ -91,7 +91,11 @@ export function simulate(
   const base = baseline();
   const scale = moveCapPct / PIPELINE_MOVE_CAP_PCT;
 
-  const selected = actionsData.actions.filter((a) => selectedIds.has(a.id));
+  // An action with no AED estimate cannot move a projection, so it never
+  // enters the simulation, even if its id survives in saved selections.
+  const selected = actionsData.actions.filter(
+    (a) => selectedIds.has(a.id) && a.impact_estimated,
+  );
 
   const scaled = selected.map((action) => {
     const f = action.type === "shift_budget" ? scale : 1;

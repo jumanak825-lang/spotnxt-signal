@@ -84,7 +84,8 @@ export default function OverviewPage() {
             <h2 className="text-[15px] font-semibold">Top 3 actions</h2>
             <p className="mt-0.5 text-[13px] text-muted-foreground">
               Ranked by expected impact, weighted by confidence and urgency.{" "}
-              {actions.totals.count} in total, worth{" "}
+              {actions.totals.priced_count} of {actions.totals.count} carry an AED
+              figure, worth{" "}
               {rangeAed(
                 actions.totals.impact_low_aed,
                 actions.totals.impact_high_aed,
@@ -124,12 +125,20 @@ export default function OverviewPage() {
                   </p>
                 </div>
                 <div className="order-first w-full text-left sm:order-none sm:w-auto sm:shrink-0 sm:text-right">
-                  <p className="figure text-[15px]">
-                    {rangeAed(action.impact_low_aed, action.impact_high_aed)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    a month in margin
-                  </p>
+                  {action.impact_estimated ? (
+                    <>
+                      <p className="figure text-[15px]">
+                        {rangeAed(action.impact_low_aed, action.impact_high_aed)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        a month in margin
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-[15px] font-semibold text-muted-foreground">
+                      No AED estimate
+                    </p>
+                  )}
                 </div>
               </CardContent>
             </Card>

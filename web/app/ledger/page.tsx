@@ -40,11 +40,20 @@ export default function LedgerPage() {
         <Card className="border-l-2 border-l-primary py-0">
           <CardContent className="px-4 py-4">
             <p className="text-[15px] leading-relaxed">
-              {count(s.measured_count)} actions have been measured. Together they were
-              forecast to add {aed(s.total_expected_aed)} and delivered{" "}
-              {aed(s.total_measured_aed)}, so the forecasts captured{" "}
-              {percent(s.capture_rate_pct, 0)} of what they promised, with a median
-              error of {percent(s.median_abs_error_pct, 0)}.
+              {count(s.measured_count)} of {count(s.logged_count)} logged actions could
+              be measured. Together they were forecast to add{" "}
+              {aed(s.total_expected_aed)} and delivered {aed(s.total_measured_aed)}, so
+              the forecasts captured {percent(s.capture_rate_pct, 0)} of what they
+              promised, with a median error of {percent(s.median_abs_error_pct, 0)}.
+              {s.unmeasured_count > 0 && (
+                <>
+                  {" "}
+                  {s.unmeasured_count === 1 ? "The remaining one is" : `The remaining ${count(s.unmeasured_count)} are`}{" "}
+                  logged and left unscored, because a season&apos;s revenue arrives
+                  whether or not the creative is tagged for it, so there is nothing to
+                  measure the forecast against.
+                </>
+              )}
             </p>
             <p className="mt-2 text-[13px] text-muted-foreground">{s.hit_definition}</p>
           </CardContent>
@@ -53,7 +62,13 @@ export default function LedgerPage() {
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
           <ChartCard
             title="Forecast error over time"
-            conclusion={`Each point is one measured action, placed by how far the measured impact came in above or below its forecast. The shaded band is the ${HIT_BAND_PCT}% either side that counts as a hit.`}
+            conclusion={`Each point is one measured action, placed by how far the measured impact came in above or below its forecast. The shaded band is the ${HIT_BAND_PCT}% either side that counts as a hit. ${
+              s.unmeasured_count === 1
+                ? "One logged action is not plotted, because it could not be scored."
+                : s.unmeasured_count > 1
+                  ? `${s.unmeasured_count} logged actions are not plotted, because they could not be scored.`
+                  : ""
+            }`}
             simulated
             caveat="The ledger is simulated history for September to November 2026, so this shows how the loop reports itself, not a track record."
           >
@@ -71,7 +86,9 @@ export default function LedgerPage() {
                   <div className="flex items-baseline justify-between gap-3 text-[13px]">
                     <span className="truncate">{t.label}</span>
                     <span className="num shrink-0 text-muted-foreground">
-                      {count(t.hits)} of {count(t.measured)}
+                      {t.measured === 0
+                        ? "not measurable"
+                        : `${count(t.hits)} of ${count(t.measured)}`}
                     </span>
                   </div>
                   <div className="mt-1 flex items-center gap-2">
@@ -79,16 +96,20 @@ export default function LedgerPage() {
                       <div
                         className="h-1.5 rounded-full"
                         style={{
-                          width: `${Math.max(2, t.hit_rate_pct)}%`,
+                          width: t.measured === 0 ? "100%" : `${Math.max(2, t.hit_rate_pct)}%`,
                           background:
-                            t.hit_rate_pct >= 50
-                              ? "var(--chart-accent)"
-                              : "var(--chart-neutral)",
+                            t.measured === 0
+                              ? "repeating-linear-gradient(135deg, var(--chart-grid) 0 4px, transparent 4px 8px)"
+                              : t.hit_rate_pct >= 50
+                                ? "var(--chart-accent)"
+                                : "var(--chart-neutral)",
                         }}
                       />
                     </div>
                     <span className="num w-20 shrink-0 text-right text-xs text-muted-foreground">
-                      median {percent(t.median_error_pct, 0)}
+                      {t.median_error_pct === null
+                        ? "no error"
+                        : `median ${percent(t.median_error_pct, 0)}`}
                     </span>
                   </div>
                 </li>
@@ -125,8 +146,8 @@ export default function LedgerPage() {
         </ChartCard>
 
         <ChartCard
-          title="Measured actions"
-          conclusion="The full ledger, oldest first."
+          title="Logged actions"
+          conclusion="The full ledger, oldest first. A row marked not scored was forecast and then could not be measured, which is recorded rather than filled in."
           simulated
         >
           <div className="overflow-x-auto rounded-md border">
@@ -157,27 +178,35 @@ export default function LedgerPage() {
                     <TableCell className="num text-right text-[13px]">
                       {aed(row.expected_impact_aed)}
                     </TableCell>
-                    <TableCell className="num text-right text-[13px]">
-                      {aed(row.measured_impact_aed)}
+                    <TableCell className="num text-right text-[13px] text-muted-foreground">
+                      {row.measured_impact_aed === null
+                        ? "not measured"
+                        : aed(row.measured_impact_aed)}
                     </TableCell>
                     <TableCell
                       className={cn(
                         "num text-right text-[13px]",
-                        !row.within_band && "text-danger",
+                        row.within_band === false && "text-danger",
+                        row.error_pct === null && "text-muted-foreground",
                       )}
                     >
-                      {signedPercent(row.error_pct, 1)}
+                      {row.error_pct === null ? "n/a" : signedPercent(row.error_pct, 1)}
                     </TableCell>
                     <TableCell className="text-[13px]">
                       <span
+                        title={row.note || undefined}
                         className={cn(
                           "inline-flex items-center rounded-md border px-1.5 py-0.5 text-xs font-medium",
-                          row.within_band
+                          row.within_band === true
                             ? "border-success/30 bg-success-bg text-success-fg"
                             : "border-border bg-muted text-muted-foreground",
                         )}
                       >
-                        {row.within_band ? "Hit" : "Missed the band"}
+                        {row.within_band === null
+                          ? "Not scored"
+                          : row.within_band
+                            ? "Hit"
+                            : "Missed the band"}
                       </span>
                     </TableCell>
                   </TableRow>
