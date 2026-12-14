@@ -17,7 +17,7 @@ export function SimulatedBadge({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-md border border-warning/30 bg-warning-bg px-2 py-0.5 text-xs font-medium text-warning-fg",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-warning-bg px-2.5 py-1 text-[11px] font-semibold text-warning-fg",
         className,
       )}
       title="All brand performance figures in this prototype are simulated, not real results."
@@ -34,10 +34,8 @@ export function CompetitorSourceBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium",
-        isReal
-          ? "border-success/30 bg-success-bg text-success-fg"
-          : "border-border bg-muted text-muted-foreground",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+        isReal ? "bg-success-bg text-success-fg" : "bg-muted text-muted-foreground",
         className,
       )}
     >

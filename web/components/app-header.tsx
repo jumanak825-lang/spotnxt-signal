@@ -22,7 +22,7 @@ export function AppHeader() {
   const current = navItemFor(pathname);
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/85 px-3 backdrop-blur-sm sm:px-4">
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mr-1 !h-4" />
 
@@ -33,7 +33,7 @@ export function AppHeader() {
           </BreadcrumbItem>
           <BreadcrumbSeparator className="hidden sm:block" />
           <BreadcrumbItem className="min-w-0">
-            <BreadcrumbPage className="truncate font-medium">
+            <BreadcrumbPage className="truncate font-semibold">
               {current?.title ?? "Overview"}
             </BreadcrumbPage>
           </BreadcrumbItem>

@@ -47,7 +47,7 @@ function ModelCard() {
         {stats.map((s) => (
           <div key={s.label}>
             <p className="text-xs text-muted-foreground">{s.label}</p>
-            <p className="num mt-0.5 text-xl font-semibold">{s.value}</p>
+            <p className="figure mt-1 text-xl">{s.value}</p>
             <p className="mt-1 text-xs leading-snug text-muted-foreground">{s.note}</p>
           </div>
         ))}

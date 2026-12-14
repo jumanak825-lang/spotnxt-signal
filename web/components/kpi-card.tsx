@@ -3,13 +3,16 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Sparkline, type SparkPoint } from "@/components/sparkline";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { deltaTone, kpiValue, multiple, signedPercent } from "@/lib/format";
+import { deltaTone, kpiValue, signedPercent } from "@/lib/format";
 import type { KpiCard as KpiCardData } from "@/lib/types";
 
-const TONE_CLASS = {
-  good: "text-success",
-  bad: "text-danger",
-  neutral: "text-muted-foreground",
+/* The delta is a status, so it carries its sign and its arrow, never colour
+   alone. It sits in a tinted chip so the eye finds it without the figure and
+   the change competing at the same weight. */
+const TONE_CHIP = {
+  good: "bg-success-bg text-success-fg",
+  bad: "bg-danger-bg text-danger-fg",
+  neutral: "bg-muted text-muted-foreground",
 } as const;
 
 export function KpiCard({
@@ -22,12 +25,8 @@ export function KpiCard({
   note?: string;
 }) {
   const tone = deltaTone(card.delta_pct, card.good_when);
-  const Arrow =
-    card.delta_pct === null || Math.abs(card.delta_pct) < 0.05
-      ? ArrowRight
-      : card.delta_pct > 0
-        ? ArrowUpRight
-        : ArrowDownRight;
+  const flat = card.delta_pct === null || Math.abs(card.delta_pct) < 0.05;
+  const Arrow = flat ? ArrowRight : card.delta_pct! > 0 ? ArrowUpRight : ArrowDownRight;
 
   const points: SparkPoint[] = card.sparkline.map((value, i) => ({
     date: dates[i] ?? "",
@@ -35,24 +34,31 @@ export function KpiCard({
   }));
 
   return (
-    <Card className="gap-0 py-0">
-      <CardContent className="px-4 py-3.5">
-        <p className="text-[13px] text-muted-foreground">{card.label}</p>
-        <p className="num mt-1 text-2xl font-semibold tracking-[-0.01em]">
-          {kpiValue(card.value, card.unit)}
-        </p>
+    <Card className="group/kpi gap-0 py-0 transition-colors hover:border-foreground/15">
+      <CardContent className="flex h-full flex-col px-4 py-4">
+        <p className="text-[13px] font-medium text-muted-foreground">{card.label}</p>
 
-        <div className="mt-1 flex items-center gap-1.5 text-xs">
-          <Arrow className={cn("size-3.5 shrink-0", TONE_CLASS[tone])} aria-hidden />
-          <span className={cn("num font-medium", TONE_CLASS[tone])}>
-            {signedPercent(card.delta_pct)}
-          </span>
-          <span className="truncate text-muted-foreground">
-            vs {kpiValue(card.prior_value, card.unit)} prior 30 days
+        <div className="mt-2 flex items-baseline gap-2.5">
+          <p className="figure text-[28px] leading-none">
+            {kpiValue(card.value, card.unit)}
+          </p>
+          <span
+            className={cn(
+              "inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
+              TONE_CHIP[tone],
+            )}
+          >
+            <Arrow className="size-3 shrink-0" aria-hidden />
+            <span className="num">{signedPercent(card.delta_pct)}</span>
           </span>
         </div>
 
-        <div className="mt-2.5">
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          vs <span className="num">{kpiValue(card.prior_value, card.unit)}</span> prior
+          30 days
+        </p>
+
+        <div className="mt-3">
           <Sparkline
             data={points}
             unit={card.unit}
@@ -61,7 +67,9 @@ export function KpiCard({
         </div>
 
         {note ? (
-          <p className="mt-2 border-t pt-2 text-xs text-muted-foreground">{note}</p>
+          <p className="mt-3 border-t pt-2.5 text-xs leading-relaxed text-muted-foreground">
+            {note}
+          </p>
         ) : null}
       </CardContent>
     </Card>

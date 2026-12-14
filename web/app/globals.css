@@ -159,7 +159,7 @@
 :root {
   --radius: 0.5rem;
 
-  --background: #ffffff;
+  --background: #f7f7f8;
   --foreground: #09090b;
   --card: #ffffff;
   --card-foreground: #09090b;
@@ -167,15 +167,15 @@
   --popover-foreground: #09090b;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
+  --secondary: #f1f1f3;
   --secondary-foreground: #18181b;
-  --muted: #fafafa;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b6b75;
+  --accent: #f1f1f3;
   --accent-foreground: #18181b;
   --destructive: #b91c1c;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
+  --border: #e5e5e9;
+  --input: #e5e5e9;
   --ring: #0f766e;
 
   --chart-accent: #0f766e;
@@ -198,20 +198,20 @@
   --warning-bg: #fef3c7;
   --warning-fg: #92400e;
 
-  --sidebar: #fafafa;
+  --sidebar: #fbfbfc;
   --sidebar-foreground: #09090b;
   --sidebar-primary: #0f766e;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f0f0f1;
+  --sidebar-accent: #eceef0;
   --sidebar-accent-foreground: #0f766e;
-  --sidebar-border: #e4e4e7;
+  --sidebar-border: #e5e5e9;
   --sidebar-ring: #0f766e;
 }
 
 .dark {
-  --background: #09090b;
+  --background: #0a0a0c;
   --foreground: #fafafa;
-  --card: #121215;
+  --card: #141417;
   --card-foreground: #fafafa;
   --popover: #121215;
   --popover-foreground: #fafafa;
@@ -219,13 +219,13 @@
   --primary-foreground: #042f2e;
   --secondary: #1f1f23;
   --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
+  --muted: #1c1c20;
+  --muted-foreground: #a1a1ab;
   --accent: #1f1f23;
   --accent-foreground: #fafafa;
   --destructive: #f87171;
-  --border: #27272a;
-  --input: #27272a;
+  --border: #2a2a30;
+  --input: #2a2a30;
   --ring: #2dd4bf;
 
   --chart-accent: #2dd4bf;
@@ -248,13 +248,13 @@
   --warning-bg: #451a03;
   --warning-fg: #fcd34d;
 
-  --sidebar: #0c0c0f;
+  --sidebar: #0d0d10;
   --sidebar-foreground: #fafafa;
   --sidebar-primary: #2dd4bf;
   --sidebar-primary-foreground: #042f2e;
   --sidebar-accent: #1f1f23;
   --sidebar-accent-foreground: #2dd4bf;
-  --sidebar-border: #27272a;
+  --sidebar-border: #26262c;
   --sidebar-ring: #2dd4bf;
 }
 
@@ -263,20 +263,54 @@
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Headings from 20px up get a touch of negative tracking. */
-  h1, h2 {
-    letter-spacing: -0.01em;
+  /* Headings tighten as they grow, the way a type scale should. */
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+  h1 {
+    letter-spacing: -0.025em;
   }
 }
 
 @layer utilities {
   /* Every figure in a table or a KPI uses lining tabular digits, so columns of
-     numbers line up and a changing value does not shift its neighbours. */
+     numbers line up and a changing value does not shift its neighbours.
+
+     These are set in the sans face, not the mono one. Tabular sans aligns a
+     column just as well, and a monospaced figure at display size reads as a
+     terminal readout rather than as a number in a product. The mono face is
+     kept for what it is actually for, below. */
   .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "cv01" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Display figures: a KPI value, an AED impact, a hero stat. Tighter still,
+     because large tabular digits carry too much air at default tracking. */
+  .figure {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "cv01" 1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  /* Identifiers, file paths and code, where the monospace is the point. */
+  .mono {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums lining-nums;
-    font-feature-settings: "tnum" 1;
+    font-size: 0.925em;
+  }
+
+  /* A small all-caps section label. Used above a group, never as a heading. */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 }

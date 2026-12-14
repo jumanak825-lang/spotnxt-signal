@@ -26,23 +26,29 @@ export default function OverviewPage() {
 
   return (
     <>
-      {/* The "so what", before anyone has to ask for it. */}
+      {/* The "so what", before anyone has to ask for it. Held to a readable
+          measure: a headline that runs the full width of a 1280px page reads
+          as a landing page, not as the top of a report. */}
       <section className="mb-6">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {meta.brand_name}
-        </p>
-        <h1 className="mt-1.5 max-w-4xl text-2xl font-semibold leading-snug tracking-[-0.01em] sm:text-[30px] sm:leading-[1.25]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <p className="eyebrow">{meta.brand_name}</p>
+          <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
+            <span className="num">
+              {shortDate(kpis.period.start)} to {shortDate(kpis.period.end)}
+            </span>
+            <span aria-hidden className="hidden text-border sm:inline">|</span>
+            <span className="hidden sm:inline">
+              vs{" "}
+              <span className="num">
+                {shortDate(kpis.prior_period.start)} to{" "}
+                {shortDate(kpis.prior_period.end)}
+              </span>
+            </span>
+          </p>
+        </div>
+        <h1 className="mt-2.5 max-w-[64ch] text-[21px] font-semibold leading-[1.35] sm:text-[23px]">
           {kpis.headline}
         </h1>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
-          <span>
-            {shortDate(kpis.period.start)} to {shortDate(kpis.period.end)}
-          </span>
-          <span className="hidden sm:inline">
-            Compared with {shortDate(kpis.prior_period.start)} to{" "}
-            {shortDate(kpis.prior_period.end)}
-          </span>
-        </div>
       </section>
 
       <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -91,11 +97,11 @@ export default function OverviewPage() {
 
         <div className="grid gap-3">
           {top3.map((action) => (
-            <Card key={action.id} className="gap-0 py-0">
+            <Card key={action.id} className="gap-0 py-0 transition-colors hover:border-foreground/15">
               <CardContent className="flex flex-wrap items-start gap-x-4 gap-y-3 px-4 py-3.5">
                 <span
                   aria-hidden
-                  className="num mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border bg-muted text-xs font-semibold text-muted-foreground"
+                  className="figure mt-0.5 w-5 shrink-0 text-[15px] text-muted-foreground/70"
                 >
                   {action.rank}
                 </span>
@@ -112,8 +118,8 @@ export default function OverviewPage() {
                     {action.reason}
                   </p>
                 </div>
-                <div className="shrink-0 text-right">
-                  <p className="num text-base font-semibold">
+                <div className="order-first w-full text-left sm:order-none sm:w-auto sm:shrink-0 sm:text-right">
+                  <p className="figure text-[15px]">
                     {rangeAed(action.impact_low_aed, action.impact_high_aed)}
                   </p>
                   <p className="text-xs text-muted-foreground">

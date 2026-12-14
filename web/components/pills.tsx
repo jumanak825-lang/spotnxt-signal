@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import type { Confidence, FatigueFlag } from "@/lib/types";
 
 const CONFIDENCE_STYLE: Record<Confidence, string> = {
-  high: "border-success/30 bg-success-bg text-success-fg",
-  medium: "border-border bg-muted text-foreground",
-  low: "border-warning/30 bg-warning-bg text-warning-fg",
+  high: "bg-success-bg text-success-fg",
+  medium: "bg-muted text-muted-foreground",
+  low: "bg-warning-bg text-warning-fg",
 };
 
 /**
@@ -24,7 +24,7 @@ export function ConfidencePill({
     <span
       title={reason}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-xs font-medium capitalize",
+        "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold capitalize",
         CONFIDENCE_STYLE[confidence],
         className,
       )}
@@ -35,10 +35,10 @@ export function ConfidencePill({
 }
 
 const FLAG_STYLE: Record<FatigueFlag, string> = {
-  fatigued: "border-danger/30 bg-danger-bg text-danger-fg",
-  watch: "border-warning/30 bg-warning-bg text-warning-fg",
-  healthy: "border-border bg-muted text-muted-foreground",
-  learning: "border-border bg-muted text-muted-foreground",
+  fatigued: "bg-danger-bg text-danger-fg",
+  watch: "bg-warning-bg text-warning-fg",
+  healthy: "bg-muted text-muted-foreground",
+  learning: "bg-muted text-muted-foreground",
 };
 
 const FLAG_LABEL: Record<FatigueFlag, string> = {
@@ -52,7 +52,7 @@ export function FatiguePill({ flag }: { flag: FatigueFlag }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-xs font-medium",
+        "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold",
         FLAG_STYLE[flag],
       )}
     >
@@ -64,7 +64,7 @@ export function FatiguePill({ flag }: { flag: FatigueFlag }) {
 /** A quiet tag for the action type. */
 export function TypeTag({ label }: { label: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-md border bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
+    <span className="inline-flex shrink-0 items-center rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-secondary-foreground">
       {label}
     </span>
   );

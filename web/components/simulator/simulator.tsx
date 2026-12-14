@@ -202,7 +202,7 @@ export function Simulator() {
                     <div className="shrink-0 text-right">
                       <p
                         className={cn(
-                          "num text-sm font-semibold",
+                          "figure text-sm",
                           on ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
@@ -225,7 +225,7 @@ export function Simulator() {
         <Card className="py-0">
           <CardContent className="px-4 py-4">
             <p className="text-xs text-muted-foreground">Monthly impact</p>
-            <p className="num mt-1 text-[30px] leading-none font-semibold tracking-[-0.01em]">
+            <p className="figure mt-1 text-[30px] leading-none">
               {aed(sim.impactPoint)}
             </p>
             <p className="num mt-1.5 text-[13px] text-muted-foreground">

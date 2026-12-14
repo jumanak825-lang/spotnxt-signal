@@ -57,7 +57,7 @@ export function ActionList({ data }: { data: Actions }) {
         <CardContent className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5">
           <div>
             <p className="text-[13px] text-muted-foreground">AED at stake</p>
-            <p className="num mt-0.5 text-2xl font-semibold tracking-[-0.01em]">
+            <p className="figure mt-1 text-[26px] leading-none">
               {rangeAed(atStakeLow, atStakeHigh)}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -203,8 +203,8 @@ export function ActionList({ data }: { data: Actions }) {
                         </div>
                       </div>
 
-                      <div className="shrink-0 text-right">
-                        <p className="num text-base font-semibold">
+                      <div className="order-first w-full text-left sm:order-none sm:w-auto sm:shrink-0 sm:text-right">
+                        <p className="figure text-[15px]">
                           {rangeAed(action.impact_low_aed, action.impact_high_aed)}
                         </p>
                         <p className="text-xs text-muted-foreground">

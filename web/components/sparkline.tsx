@@ -11,7 +11,7 @@ export interface SparkPoint {
 }
 
 /**
- * A 36px trend strip for a KPI card. One series, so no legend. It carries a
+ * A 40px trend strip for a KPI card. One series, so no legend. It carries a
  * hover tooltip because it is a plot, not a bare number, and the reader should
  * be able to ask any point what it was.
  */
@@ -30,7 +30,7 @@ export function Sparkline({
 
   if (data.length === 0) {
     return (
-      <div className="flex h-9 items-center text-xs text-muted-foreground">
+      <div className="flex h-10 items-center text-xs text-muted-foreground">
         No trend yet
       </div>
     );
@@ -41,7 +41,7 @@ export function Sparkline({
   const max = Math.max(...values);
 
   return (
-    <ChartFrame height={36}>
+    <ChartFrame height={40}>
       <div className="size-full" role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
@@ -64,11 +64,11 @@ export function Sparkline({
             type="monotone"
             dataKey="value"
             stroke="var(--chart-accent)"
-            strokeWidth={1.5}
+            strokeWidth={1.75}
             fill="var(--chart-accent)"
-            fillOpacity={0.1}
+            fillOpacity={0.14}
             isAnimationActive={false}
-            activeDot={{ r: 3, strokeWidth: 0, fill: "var(--chart-accent)" }}
+            activeDot={{ r: 3.5, strokeWidth: 2, stroke: "var(--card)", fill: "var(--chart-accent)" }}
           />
         </AreaChart>
       </ResponsiveContainer>

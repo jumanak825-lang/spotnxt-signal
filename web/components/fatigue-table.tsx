@@ -186,7 +186,7 @@ export function FatigueTable({
               {rows.map((ad) => (
                 <TableRow key={ad.ad_id} className="h-10">
                   <TableCell className="whitespace-nowrap">
-                    <span className="num text-[13px] font-medium">{ad.ad_id}</span>
+                    <span className="mono text-[13px] font-medium">{ad.ad_id}</span>
                     <span className="ml-2 text-xs text-muted-foreground">
                       {taxonomyLabel(ad.language)} {taxonomyLabel(ad.format).toLowerCase()}
                     </span>
