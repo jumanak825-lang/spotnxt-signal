@@ -4,7 +4,6 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  Legend,
   ReferenceArea,
   ResponsiveContainer,
   Tooltip,
@@ -46,9 +45,24 @@ export function SpendRevenueChart({
 
   return (
     <>
+    <p className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+      {[
+        { name: "Revenue", colour: "var(--chart-accent)" },
+        { name: "Spend", colour: "var(--chart-neutral)" },
+      ].map((series) => (
+        <span key={series.name} className="inline-flex items-center gap-1.5">
+          <span
+            aria-hidden
+            className="inline-block size-2 rounded-xs"
+            style={{ background: series.colour }}
+          />
+          {series.name}
+        </span>
+      ))}
+    </p>
     <ChartFrame height={300}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={daily} margin={{ top: 8, right: 8, bottom: 0, left: 4 }}>
+        <AreaChart data={daily} margin={{ top: 4, right: 8, bottom: 0, left: 4 }}>
           <defs>
             <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-accent)" stopOpacity={0.18} />
@@ -151,17 +165,6 @@ export function SpendRevenueChart({
                 </div>
               );
             }}
-          />
-
-          <Legend
-            verticalAlign="top"
-            align="left"
-            height={28}
-            iconType="square"
-            iconSize={8}
-            formatter={(value) => (
-              <span className="text-xs text-muted-foreground">{value}</span>
-            )}
           />
 
           <Area

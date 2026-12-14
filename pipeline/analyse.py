@@ -37,6 +37,7 @@ BRAND_NAME = "Demo Brand (simulated)"
 # Assumptions. Every one of these is a starting assumption, not an industry
 # fact, and the app says so on the Architecture page.
 # ---------------------------------------------------------------------------
+MIN_LEDGER_SAMPLE = 5   # measured actions of a type before its hit rate counts
 GROSS_MARGIN = 0.50
 BREAKEVEN_ROAS = 1.0 / GROSS_MARGIN  # 2.0 at full price, before any discount
 
@@ -93,7 +94,7 @@ CREATIVE_FEATURES = [
 ]
 
 ACTION_LABELS = {
-    "pause_fatigued": "Pause fatigued ad",
+    "pause_fatigued": "Pause underperforming ads",
     "shift_budget": "Shift budget",
     "new_creative_from_driver": "New creative from driver",
     "close_market_gap": "Close a market gap",
@@ -221,6 +222,14 @@ class Data:
             os.path.join(SIM_DIR, "ads_daily.csv"), parse_dates=["date"]
         )
         self.creatives = pd.read_csv(os.path.join(SIM_DIR, "creatives.csv"))
+        # Readable ad set names, so an action can say what a media buyer would
+        # say rather than printing set_003_3.
+        plan = pd.read_csv(os.path.join(SIM_DIR, "ad_plan.csv"))
+        self.adset_names = (
+            plan.drop_duplicates("adset_id").set_index("adset_id")["adset_name"].to_dict()
+            if "adset_name" in plan.columns
+            else {}
+        )
         self.calendar = pd.read_csv(os.path.join(SIM_DIR, "calendar.csv"))
         self.competitors, self.comp_report = import_competitors.load_competitors()
 
@@ -234,6 +243,10 @@ class Data:
         live = self.ads.groupby("ad_id").date.agg(["min", "max", "nunique"])
         self.days_live = live["nunique"].rename("days_live")
         self.last_seen = live["max"].rename("last_seen")
+
+    def adset_label(self, adset_id: str) -> str:
+        """A readable ad set name, falling back to its id when unnamed."""
+        return self.adset_names.get(adset_id, adset_id)
 
     def window(self, days: int, offset: int = 0) -> pd.DataFrame:
         hi = self.end - pd.Timedelta(days=offset)
@@ -885,11 +898,16 @@ def margin_of(rows: pd.DataFrame, fallback: float = GROSS_MARGIN) -> float:
     return contribution_margin(avg_discount)
 
 
-def ledger_rate(ledger: dict[str, Any], atype: str) -> float:
+def ledger_rate(ledger: dict[str, Any], atype: str) -> tuple[float, int]:
+    """This action type's hit rate, and how many measurements it rests on.
+
+    The count travels with the rate because the rate alone is misleading at
+    this sample size: one measured action that landed reads as 100%.
+    """
     for h in ledger["hit_rate_by_type"]:
         if h["type"] == atype:
-            return h["hit_rate_pct"] / 100.0
-    return 0.5
+            return h["hit_rate_pct"] / 100.0, int(h["measured"])
+    return 0.5, 0
 
 
 # ---------------------------------------------------------------------------
@@ -1056,7 +1074,8 @@ def build_kpis(d: Data, waste: pd.DataFrame, headline: str) -> dict[str, Any]:
 
 def grade(purchases: int, atype: str, ledger: dict, mae_ratio: float) -> tuple[str, str]:
     """Confidence from data volume, the action type's hit rate and model error."""
-    rate = ledger_rate(ledger, atype)
+    rate, measured = ledger_rate(ledger, atype)
+    hits = int(round(rate * measured))
     reasons = []
     score = 0
     if purchases >= 30:
@@ -1067,12 +1086,27 @@ def grade(purchases: int, atype: str, ledger: dict, mae_ratio: float) -> tuple[s
         reasons.append(f"only {purchases} purchases behind the estimate")
     else:
         reasons.append(f"thin evidence, {purchases} purchases in the window")
-    if rate >= 0.60:
+    # A hit rate only moves confidence once enough actions of the type have
+    # been measured. Below that it is reported as a count and nothing else,
+    # because "100%" off a single measurement is not a track record.
+    if measured < MIN_LEDGER_SAMPLE:
+        reasons.append(
+            f"this action type has landed within band {hits} of {measured} "
+            f"{'time' if measured == 1 else 'times'}, too few to count toward "
+            f"confidence"
+            if measured
+            else "this action type has never been measured"
+        )
+    elif rate >= 0.60:
         score += 1
-        reasons.append(f"this action type has landed within band {rate*100:.0f}% of the time")
+        reasons.append(
+            f"this action type has landed within band {hits} of {measured} times"
+        )
     elif rate < 0.40:
         score -= 1
-        reasons.append(f"this action type has landed within band only {rate*100:.0f}% of the time")
+        reasons.append(
+            f"this action type has landed within band only {hits} of {measured} times"
+        )
     if mae_ratio <= 0.25:
         score += 1
     elif mae_ratio > 0.45:
@@ -1203,7 +1237,9 @@ def build_actions(
         conf, conf_reason = grade(purchases, "pause_fatigued", ledger, mae_ratio)
         daily_waste = saving / 30
         urgency = float(np.clip(1.0 + daily_waste / 150.0, 1.0, 2.0))
-        label = f"{label_for('language', lang).lower()} {label_for('format', fmt).lower()}"
+        # The language is a proper noun, so it keeps its capital even though
+        # the format beside it is lower case: "English copy studio image".
+        label = f"{label_for('language', lang)} {label_for('format', fmt).lower()}"
         # The Creative page labels these ads Fatigued or Watch. Say the same
         # words here, rather than calling every ad in the cohort fatigued.
         n_fatigued = sum(1 for a in group if a["flag"] == "fatigued")
@@ -1293,11 +1329,11 @@ def build_actions(
                 aid=next_id(),
                 atype="shift_budget",
                 title=(
-                    f"Move {aed(moved)} a month from {source_id} to {target_id}"
+                    f"Move {aed(moved)} a month to {d.adset_label(target_id)}"
                 ),
                 reason=(
-                    f"{target_id} ({target.audience}) returns {target.roas:.2f}x while "
-                    f"{source_id} ({source.audience}) returns {source.roas:.2f}x, a gap of "
+                    f"{d.adset_label(target_id)} returns {target.roas:.2f}x while "
+                    f"{d.adset_label(source_id)} returns {source.roas:.2f}x, a gap of "
                     f"{gap:.2f}x. The move is capped at {int(BUDGET_MOVE_CAP*100)}% of the "
                     f"source budget per step."
                 ),
@@ -1311,12 +1347,14 @@ def build_actions(
                     "kind": "adset_pair",
                     "source": {
                         "adset_id": source_id,
+                        "adset_name": d.adset_label(source_id),
                         "roas": round(float(source.roas), 2),
                         "spend_aed": round(float(source.spend), 2),
                         "audience_type": source.audience,
                     },
                     "target": {
                         "adset_id": target_id,
+                        "adset_name": d.adset_label(target_id),
                         "roas": round(float(target.roas), 2),
                         "spend_aed": round(float(target.spend), 2),
                         "audience_type": target.audience,
@@ -1417,7 +1455,7 @@ def build_actions(
         )
         name = (
             f"{label_for('offer_type', cell['offer_type']).lower()} in "
-            f"{label_for('language', cell['language']).lower()}{fmt_label}"
+            f"{label_for('language', cell['language'])}{fmt_label}"
         )
         purchases = int(cell["brand_purchases"])
         conf, conf_reason = grade(purchases, "close_market_gap", ledger, mae_ratio)
@@ -1476,15 +1514,22 @@ def build_actions(
     peak = d.df[(d.df.date >= "2026-11-26") & (d.df.date <= "2026-12-03")]
 
     seen_occasions: set[str] = set()
+    claimed_windows: list[tuple[pd.Timestamp, pd.Timestamp]] = []
     for _, e in d.calendar.iterrows():
         occ = occasion_for_event.get(e.event)
         if occ is None or occ in seen_occasions:
             continue
         start = pd.Timestamp(e.start_date)
+        end = pd.Timestamp(e.end_date)
         days_until = int((start - d.today).days)
         if not (0 <= days_until <= SEASONAL_LEAD_DAYS):
             continue
-        event_days = max((pd.Timestamp(e.end_date) - start).days + 1, 1)
+        # Calendar windows nest: Eid Al Fitr, 9 to 10 Mar 2027, sits inside
+        # the Ramadan and Eid season, 8 Feb to 14 Mar. Raising an action for
+        # both would count the same days, and the same spend, twice.
+        if any(start <= w_end and end >= w_start for w_start, w_end in claimed_windows):
+            continue
+        event_days = max((end - start).days + 1, 1)
         ready = d.window(30)
         ready_share = float(
             ready[ready.occasion == occ].spend_aed.sum() / max(ready.spend_aed.sum(), 1)
@@ -1494,9 +1539,13 @@ def build_actions(
         if occasion_roas_delta <= 0:
             continue
         seen_occasions.add(occ)
-        # Spend that will run inside the event, capped at a month.
-        event_spend = monthly_spend * min(event_days, 30) / 30.0
-        prize = event_spend * occasion_roas_delta * (1 - ready_share)
+        claimed_windows.append((start, end))
+        # Stated as a monthly rate, like every other action, so the totals
+        # stay in one unit and can be added. The season runs longer or
+        # shorter than a month, so the whole window total is carried beside
+        # it rather than summed into the monthly figure.
+        prize = monthly_spend * occasion_roas_delta * (1 - ready_share)
+        season_total = prize * event_days / 30.0
         if prize < 150:
             continue
         purchases = int(peak.purchases.sum())
@@ -1509,10 +1558,13 @@ def build_actions(
                 atype="seasonal_prep",
                 title=f"Build {e.event} creative, {days_until} days out",
                 reason=(
-                    f"{e.event} starts {start.strftime('%d %b %Y')} and "
+                    f"{e.event} runs {start.strftime('%d %b')} to "
+                    f"{end.strftime('%d %b %Y')}, {event_days} days, and "
                     f"{ready_share*100:.0f}% of current spend sits behind creative tagged for it. "
                     f"In the account's own Nov to Dec peak, occasion tagged ads returned "
-                    f"{occasion_roas_delta:+.2f}x more than untagged ads on the same days.{moon}"
+                    f"{occasion_roas_delta:+.2f}x more than untagged ads on the same days. "
+                    f"The figure shown is a monthly rate, so the whole window is worth "
+                    f"about {aed(season_total)} for the season.{moon}"
                 ),
                 point=prize,
                 confidence=conf,
@@ -1526,15 +1578,18 @@ def build_actions(
                     "start_date": e.start_date,
                     "end_date": e.end_date,
                     "days_until": days_until,
+                    "window_days": event_days,
+                    "season_total_aed": round(season_total, 2),
                     "source_url": e.source_url,
                     "moon_sighting": e.moon_sighting == "yes",
                     "occasion_roas_delta": round(occasion_roas_delta, 3),
-                    "event_spend_aed": round(event_spend, 2),
+                    "monthly_spend_aed": round(monthly_spend, 2),
                     "ready_share_pct": round(ready_share * 100, 1),
                     "formula": (
-                        "Extra revenue = spend running during the event x the ROAS advantage "
-                        "occasion tagged creative held in the last comparable season x the "
-                        "share of spend not yet ready"
+                        "Extra revenue a month = a month of spend x the ROAS advantage "
+                        "occasion tagged creative held in the last comparable season x "
+                        "the share of spend not yet ready. The season total scales that "
+                        "monthly rate by the length of the window."
                     ),
                 },
                 affected_ids=[],
@@ -1560,18 +1615,23 @@ def build_actions(
             saving = monthly_rev * discount_gap
             # Contribution margin collapses faster than the headline discount:
             # cost is half of the full price whatever the discount.
-            margin_deep = contribution_margin(avg_deep)
-            be_deep = breakeven_for(avg_deep)
+            # The sentence below rounds the discount to a whole number, so the
+            # margin and breakeven it quotes are computed at that same rounded
+            # figure. Quoting 40% off beside a breakeven worked out at 39.6%
+            # printed 5.9x where every other surface showed 6.0x.
+            shown_deep = round(avg_deep)
+            margin_deep = contribution_margin(shown_deep)
+            be_deep = breakeven_for(shown_deep)
             purchases = int(deep.purchases.sum())
             conf, conf_reason = grade(purchases, "offer_correction", ledger, mae_ratio)
             actions.append(
                 make_action(
                     aid=next_id(),
                     atype="offer_correction",
-                    title=f"Cut the {avg_deep:.0f}% discount back to {avg_modest:.0f}% plus a gift",
+                    title=f"Cut the {shown_deep:.0f}% discount back to {avg_modest:.0f}% plus a gift",
                     reason=(
                         f"Ads above 30% off return {deep_roas:.2f}x while {avg_modest:.0f}% off with a "
-                        f"gift returns {modest_roas:.2f}x. At {avg_deep:.0f}% off the contribution "
+                        f"gift returns {modest_roas:.2f}x. At {shown_deep:.0f}% off the contribution "
                         f"margin falls to {margin_deep*100:.0f}%, so breakeven rises to "
                         f"{be_deep:.1f}x and the deep discount does not clear it."
                     ),
@@ -1585,6 +1645,7 @@ def build_actions(
                         "kind": "offer_comparison",
                         "deep": {
                             "avg_discount_pct": round(avg_deep, 1),
+                            "shown_discount_pct": int(shown_deep),
                             "roas": round(deep_roas, 2),
                             "spend_aed": round(float(deep.spend_aed.sum()), 2),
                             "margin_pct": round(margin_deep * 100, 1),
@@ -1710,11 +1771,20 @@ def build_meta(d: Data, drivers: dict) -> dict[str, Any]:
             },
             {
                 "layer": "Calendar",
-                "source": "Dubai 2027 retail calendar, UAE Astronomy Centre estimates",
+                "source": (
+                    "UAE government public holiday schedule, Khaleej Times and "
+                    "Gulf News date reports"
+                ),
                 "status": "real",
                 "gives": "Festival, sale and religious dates with source links",
-                "limit": "Moon sighting can shift Ramadan and Eid by a day.",
-                "note": "Dates are real and each row carries its source URL.",
+                "limit": (
+                    "Moon sighting can shift Ramadan and Eid by a day. White Friday "
+                    "is estimated and has no official date, so it carries no source."
+                ),
+                "note": (
+                    "Dates are real. Each row records how its date is known: fixed, "
+                    "announced, moon sighting or estimated."
+                ),
             },
             {
                 "layer": "Commerce",
@@ -1838,7 +1908,7 @@ def build_meta(d: Data, drivers: dict) -> dict[str, Any]:
 # effect or an artefact of where the window was drawn.
 OCCASION_TEST_WINDOWS = [
     ("2026-11-26", "2026-11-30"),  # White Friday
-    ("2026-12-01", "2026-12-03"),  # Eid Al Etihad
+    ("2026-12-02", "2026-12-03"),  # Eid Al Etihad
     ("2026-11-24", "2026-12-04"),  # both, loosely bracketed
     ("2026-11-20", "2026-12-10"),  # both, widely bracketed
     ("2026-11-01", "2026-12-13"),  # the whole peak season
@@ -1961,6 +2031,35 @@ def build_calendar_readiness(d: Data) -> dict[str, Any]:
     }
 
 
+def waste_coverage(actions: dict, waste_30d: float) -> dict[str, Any]:
+    """How much of the wasted spend the plan actually reaches.
+
+    Pausing and offer correction act directly on spend that is not clearing
+    its own breakeven. Everything else grows or moves budget and does not
+    touch the existing waste. Reporting the total without this split invites
+    the reader to assume the plan addresses all of it.
+    """
+    direct = [a for a in actions["actions"] if a["type"] in ("pause_fatigued", "offer_correction")]
+    addressed = sum(
+        float(a["evidence"].get("next_30_day_spend_aed", 0.0))
+        for a in direct
+        if a["type"] == "pause_fatigued"
+    )
+    addressed += sum(
+        float(a["evidence"].get("deep", {}).get("spend_aed", 0.0)) / 3.0
+        for a in direct
+        if a["type"] == "offer_correction"
+    )
+    addressed = min(addressed, waste_30d)
+    return {
+        "waste_30d_aed": round(waste_30d, 2),
+        "addressed_aed": round(addressed, 2),
+        "addressed_pct": round(addressed / waste_30d * 100, 1) if waste_30d else 0.0,
+        "remaining_aed": round(max(waste_30d - addressed, 0.0), 2),
+        "action_count": len(direct),
+    }
+
+
 def build_headline(kpi_waste: float, actions: dict, monthly_spend: float) -> str:
     """The one line that has to survive being read first.
 
@@ -2013,6 +2112,7 @@ def main() -> None:
     waste30 = float(waste[(waste.date >= lo) & (waste.date <= hi)].wasted_aed.sum())
     kpis = build_kpis(d, waste, build_headline(waste30, actions, monthly_spend))
     kpis["upcoming"] = build_calendar_readiness(d)
+    kpis["waste_coverage"] = waste_coverage(actions, waste30)
     meta = build_meta(d, drivers)
 
     print("writing json")

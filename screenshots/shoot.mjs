@@ -22,10 +22,10 @@ const PAGES = [
 const VIEWPORTS = [
   ["desktop", 1440, 1000],
   ["phone", 390, 844],
+  ["narrow", 500, 900],
 ];
 
-mkdirSync(join(OUT, "desktop"), { recursive: true });
-mkdirSync(join(OUT, "phone"), { recursive: true });
+for (const [vpName] of VIEWPORTS) mkdirSync(join(OUT, vpName), { recursive: true });
 
 const browser = await chromium.launch();
 let problems = 0;

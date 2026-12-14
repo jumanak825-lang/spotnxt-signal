@@ -5,7 +5,7 @@ import { useState } from "react";
 import { taxonomyLabel } from "@/lib/data";
 import { aed, count, multiple, signedMultiple } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { GapLabel, Gaps } from "@/lib/types";
+import type { GapGridCell, GapLabel, Gaps } from "@/lib/types";
 
 const LABEL_TEXT: Record<GapLabel, string> = {
   gap: "Gap",
@@ -38,9 +38,71 @@ export function GapMatrix({ gaps }: { gaps: Gaps }) {
   const cell = (offer: string, language: string) =>
     gaps.grid.find((g) => g.offer_type === offer && g.language === language);
 
+  const CellButton = ({
+    c,
+    id,
+    label,
+  }: {
+    c: GapGridCell;
+    id: string;
+    label?: string;
+  }) => {
+    const isOpen = open === id;
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(isOpen ? null : id)}
+        aria-expanded={isOpen}
+        className={cn(
+          "w-full rounded-md border px-2 py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+          LABEL_STYLE[c.label],
+          isOpen && "ring-2 ring-ring",
+        )}
+      >
+        {label ? (
+          <span className="mb-0.5 block text-[13px] font-medium">{label}</span>
+        ) : null}
+        <span className="block text-[11px] font-medium">{LABEL_TEXT[c.label]}</span>
+        <span className="num mt-0.5 block text-[13px]">
+          {count(c.competitor_ads)} ads
+        </span>
+        <span className="num block text-[11px] opacity-80">
+          {c.brand_has_data && c.brand_roas !== null
+            ? `${multiple(c.brand_roas)} brand`
+            : "no brand data"}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div>
-      <div className="overflow-x-auto">
+      {/* Phones get the grid stacked by language. The matrix needs 560px to
+          hold three columns, and the third column carries the headline gap,
+          so on a narrow screen it was reachable only by scrolling sideways. */}
+      <div className="space-y-4 sm:hidden">
+        {gaps.languages.map((lang) => (
+          <section key={lang}>
+            <h3 className="eyebrow mb-1.5">{taxonomyLabel(lang)}</h3>
+            <div className="grid grid-cols-2 gap-1.5">
+              {gaps.offer_types.map((offer) => {
+                const c = cell(offer, lang);
+                if (!c) return null;
+                return (
+                  <CellButton
+                    key={offer}
+                    c={c}
+                    id={`${offer}:${lang}`}
+                    label={taxonomyLabel(offer)}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[560px] border-separate border-spacing-1">
           <thead>
             <tr>
@@ -66,32 +128,9 @@ export function GapMatrix({ gaps }: { gaps: Gaps }) {
                 {gaps.languages.map((lang) => {
                   const c = cell(offer, lang);
                   if (!c) return <td key={lang} />;
-                  const id = `${offer}:${lang}`;
-                  const isOpen = open === id;
                   return (
                     <td key={lang} className="align-top">
-                      <button
-                        type="button"
-                        onClick={() => setOpen(isOpen ? null : id)}
-                        aria-expanded={isOpen}
-                        className={cn(
-                          "w-full rounded-md border px-2 py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                          LABEL_STYLE[c.label],
-                          isOpen && "ring-2 ring-ring",
-                        )}
-                      >
-                        <span className="block text-[11px] font-medium">
-                          {LABEL_TEXT[c.label]}
-                        </span>
-                        <span className="num mt-0.5 block text-[13px]">
-                          {count(c.competitor_ads)} ads
-                        </span>
-                        <span className="num block text-[11px] opacity-80">
-                          {c.brand_has_data && c.brand_roas !== null
-                            ? `${multiple(c.brand_roas)} brand`
-                            : "no brand data"}
-                        </span>
-                      </button>
+                      <CellButton c={c} id={`${offer}:${lang}`} />
                     </td>
                   );
                 })}

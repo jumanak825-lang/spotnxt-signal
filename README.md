@@ -39,7 +39,7 @@ The own performance columns are named to match the Marketing API, so a real expo
 
 ### Models
 
-The creative driver model is an XGBoost regressor on ad level 7 day ROAS, one row per ad per week, spend weighted, with a time based split: it trains on everything up to 15 Nov 2026 and is tested on the four weeks after that, which it never saw. Holdout **R squared 0.29, MAE 1.47 ROAS**, against 1.78 for predicting the account average every time. That is a modest model and the app says so on the Creative Intelligence page rather than burying it. SHAP splits each prediction into the contribution of each attribute, which is what the driver chart shows.
+The creative driver model is an XGBoost regressor on ad level 7 day ROAS, one row per ad per week, spend weighted, with a time based split: it trains on everything up to 15 Nov 2026 and is tested on the four weeks after that, which it never saw. Holdout **R squared 0.37, MAE 1.57 ROAS**, against 2.04 for predicting the account average every time. That is a modest model and the app says so on the Creative Intelligence page rather than burying it. SHAP splits each prediction into the contribution of each attribute, which is what the driver chart shows.
 
 ## How calendar dates are known
 
@@ -47,7 +47,7 @@ The calendar is real data, and each row records how its date is known, because t
 
 | Basis | Meaning | Rows |
 |---|---|---|
-| `fixed` | Set in the UAE public holiday schedule, same dates each year | Eid Al Etihad: Commemoration Day 1 Dec, National Day 2 and 3 Dec |
+| `fixed` | Set in the UAE public holiday schedule, same dates each year | Eid Al Etihad, UAE National Day: 2 and 3 December |
 | `announced` | Published by the organiser for that edition | Dubai Shopping Festival, Dubai Summer Surprises |
 | `moon_sighting` | Expected, confirmed only on sighting | Ramadan, Eid Al Fitr, Eid Al Adha |
 | `estimated` | No official date exists, derived from a known anchor | White Friday, estimated from Black Friday, 27 Nov 2026 |
@@ -74,7 +74,9 @@ These are starting points set in one place in the pipeline, not industry facts, 
 | Seasonal lead time | 90 days | How far ahead a calendar event raises an action. |
 | Minimum ad week spend | AED 120 | Below this an ad week is left out of the driver model, because its ROAS is too noisy to learn from. |
 
-The simulated account sits inside these ranges, which are plausible for UAE modest fashion but are not measurements of any real brand: CPM AED 15 to 45, link CTR 0.6% to 2.5%, conversion rate from link click 1% to 4%, AOV AED 250 to 450. The generated account comes out at about 3.2x ROAS, CPM AED 29, link CTR 1.24%, CVR 2.38%, AOV about AED 310.
+The PRD sets the brand's starting budget at about AED 50,000 a month. The simulated account ramps across the period rather than holding flat, from about AED 11k in a partial June to AED 78k in November, averaging about AED 57k over the full months. That is why the Overview shows AED 70,350 for the last 30 days: it is a growing account at its seasonal peak, not a flat AED 50k one.
+
+The simulated account sits inside these ranges, which are plausible for UAE modest fashion but are not measurements of any real brand: CPM AED 15 to 45, link CTR 0.6% to 2.5%, conversion rate from link click 1% to 4%, AOV AED 250 to 450. The generated account comes out at about 3.3x ROAS, CPM AED 29, link CTR 1.24%, CVR 2.46%, AOV about AED 310.
 
 Everything is seeded (seed 42), so the same numbers appear on every run.
 
@@ -99,7 +101,7 @@ npm run dev        # http://localhost:3000
 Other useful commands:
 
 ```bash
-python pipeline/test_outputs.py   # 262 checks over the eight JSON files
+python pipeline/test_outputs.py   # 465 checks over the eight JSON files
 cd web && npm run build           # production build, no type errors expected
 node screenshots/shoot.mjs        # every page at 1440px and 390px, fails on console errors or horizontal overflow
 ```
@@ -165,7 +167,7 @@ spotnxt-signal/
     tag_creatives.py       rule based tagger for English and Arabic, optional Claude tagger
     import_competitors.py  validates and normalises the real competitor CSV
     analyse.py             detectors, recommendation engine, writes the eight JSON files
-    test_outputs.py        262 checks over those files
+    test_outputs.py        465 checks over those files
     verify_patterns.py     checks the planted patterns actually landed in the generated data
     run_all.sh             generate, tag, analyse, test
   data/

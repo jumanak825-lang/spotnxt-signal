@@ -3,120 +3,109 @@
  "snapshot_date": "2026-12-14",
  "total_ads": 150,
  "brand_count": 8,
- "long_running_count": 73,
- "median_days_live": 28,
+ "long_running_count": 82,
+ "median_days_live": 32,
  "brands": [
   {
    "brand": "Brand C (simulated)",
-   "ads": 24,
-   "median_days_live": 26,
+   "ads": 23,
+   "median_days_live": 29,
+   "long_running": 10,
+   "top_offer": "percent_off"
+  },
+  {
+   "brand": "Brand B (simulated)",
+   "ads": 22,
+   "median_days_live": 27,
    "long_running": 10,
    "top_offer": "percent_off"
   },
   {
    "brand": "Brand D (simulated)",
-   "ads": 21,
-   "median_days_live": 21,
-   "long_running": 10,
+   "ads": 20,
+   "median_days_live": 40,
+   "long_running": 14,
    "top_offer": "free_shipping"
   },
   {
-   "brand": "Brand H (simulated)",
-   "ads": 21,
+   "brand": "Brand G (simulated)",
+   "ads": 20,
+   "median_days_live": 31,
+   "long_running": 11,
+   "top_offer": "percent_off"
+  },
+  {
+   "brand": "Brand A (simulated)",
+   "ads": 19,
    "median_days_live": 25,
    "long_running": 8,
    "top_offer": "percent_off"
   },
   {
-   "brand": "Brand B (simulated)",
-   "ads": 19,
-   "median_days_live": 26,
-   "long_running": 7,
-   "top_offer": "percent_off"
-  },
-  {
    "brand": "Brand E (simulated)",
    "ads": 19,
-   "median_days_live": 32,
+   "median_days_live": 39,
    "long_running": 12,
    "top_offer": "free_shipping"
   },
   {
-   "brand": "Brand F (simulated)",
-   "ads": 18,
-   "median_days_live": 28,
-   "long_running": 9,
-   "top_offer": "percent_off"
-  },
-  {
-   "brand": "Brand A (simulated)",
-   "ads": 15,
-   "median_days_live": 38,
+   "brand": "Brand H (simulated)",
+   "ads": 14,
+   "median_days_live": 31,
    "long_running": 8,
    "top_offer": "free_shipping"
   },
   {
-   "brand": "Brand G (simulated)",
+   "brand": "Brand F (simulated)",
    "ads": 13,
-   "median_days_live": 38,
+   "median_days_live": 37,
    "long_running": 9,
-   "top_offer": "free_shipping"
+   "top_offer": "bundle"
   }
  ],
  "days_live_distribution": [
   {
    "bucket": "0 to 7",
-   "ads": 4
+   "ads": 6
   },
   {
    "bucket": "8 to 14",
-   "ads": 22
+   "ads": 18
   },
   {
    "bucket": "15 to 29",
-   "ads": 51
+   "ads": 44
   },
   {
    "bucket": "30 to 59",
-   "ads": 49
+   "ads": 51
   },
   {
    "bucket": "60 or more",
-   "ads": 24
+   "ads": 31
   }
  ],
  "long_running": [
   {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 120,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000014",
-   "is_active": true
-  },
-  {
-   "brand": "Brand B (simulated)",
+   "brand": "Brand D (simulated)",
    "format": "image",
    "language": "en",
    "offer_type": "free_shipping",
    "occasion": "none",
    "days_live": 117,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000004",
+   "headline": "No delivery fee on any order",
+   "ad_library_id": "SIM900000006",
    "is_active": true
   },
   {
-   "brand": "Brand A (simulated)",
+   "brand": "Brand G (simulated)",
    "format": "image",
    "language": "en",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 116,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000011",
+   "days_live": 107,
+   "headline": "Free shipping, every emirate",
+   "ad_library_id": "SIM900000004",
    "is_active": true
   },
   {
@@ -125,151 +114,30 @@
    "language": "en",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 116,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000015",
-   "is_active": true
-  },
-  {
-   "brand": "Brand D (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 111,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000009",
-   "is_active": true
-  },
-  {
-   "brand": "Brand G (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 109,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000017",
-   "is_active": true
-  },
-  {
-   "brand": "Brand D (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 107,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000003",
-   "is_active": true
-  },
-  {
-   "brand": "Brand D (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 99,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000005",
+   "days_live": 105,
+   "headline": "No delivery fee on any order",
+   "ad_library_id": "SIM900000011",
    "is_active": true
   },
   {
    "brand": "Brand B (simulated)",
    "format": "image",
-   "language": "bilingual",
+   "language": "en",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 88,
-   "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000029",
+   "days_live": 100,
+   "headline": "Free delivery across the UAE",
+   "ad_library_id": "SIM900000014",
    "is_active": true
   },
   {
-   "brand": "Brand B (simulated)",
-   "format": "image",
-   "language": "ar",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 79,
-   "headline": "توصيل مجاني لجميع إمارات الدولة",
-   "ad_library_id": "SIM900000032",
-   "is_active": true
-  },
-  {
-   "brand": "Brand F (simulated)",
+   "brand": "Brand H (simulated)",
    "format": "image",
    "language": "en",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 77,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000001",
-   "is_active": true
-  },
-  {
-   "brand": "Brand G (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 76,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000013",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "bilingual",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 76,
-   "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000027",
-   "is_active": true
-  },
-  {
-   "brand": "Brand F (simulated)",
-   "format": "image",
-   "language": "ar",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 75,
-   "headline": "توصيل مجاني لجميع إمارات الدولة",
-   "ad_library_id": "SIM900000035",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "ar",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 72,
-   "headline": "توصيل مجاني لجميع إمارات الدولة",
-   "ad_library_id": "SIM900000039",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "bilingual",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 70,
-   "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000026",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 68,
-   "headline": "Free delivery across the UAE",
+   "days_live": 94,
+   "headline": "No delivery fee on any order",
    "ad_library_id": "SIM900000012",
    "is_active": true
   },
@@ -279,53 +147,9 @@
    "language": "bilingual",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 68,
+   "days_live": 89,
    "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000024",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "image",
-   "language": "bilingual",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 68,
-   "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000021",
-   "is_active": true
-  },
-  {
-   "brand": "Brand E (simulated)",
-   "format": "carousel",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 67,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000042",
-   "is_active": true
-  },
-  {
-   "brand": "Brand A (simulated)",
-   "format": "carousel",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 67,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000043",
-   "is_active": true
-  },
-  {
-   "brand": "Brand H (simulated)",
-   "format": "carousel",
-   "language": "en",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 65,
-   "headline": "Free delivery across the UAE",
-   "ad_library_id": "SIM900000040",
+   "ad_library_id": "SIM900000029",
    "is_active": true
   },
   {
@@ -334,31 +158,207 @@
    "language": "bilingual",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 64,
-   "headline": "Free UAE delivery | توصيل مجاني",
-   "ad_library_id": "SIM900000023",
-   "is_active": true
-  },
-  {
-   "brand": "Brand C (simulated)",
-   "format": "image",
-   "language": "bilingual",
-   "offer_type": "free_shipping",
-   "occasion": "none",
-   "days_live": 64,
+   "days_live": 85,
    "headline": "Free UAE delivery | توصيل مجاني",
    "ad_library_id": "SIM900000022",
    "is_active": true
   },
   {
-   "brand": "Brand C (simulated)",
+   "brand": "Brand F (simulated)",
    "format": "image",
    "language": "bilingual",
    "offer_type": "free_shipping",
    "occasion": "none",
-   "days_live": 58,
-   "headline": "Free UAE delivery | توصيل مجاني",
+   "days_live": 85,
+   "headline": "No delivery fee | بدون رسوم توصيل",
+   "ad_library_id": "SIM900000028",
+   "is_active": true
+  },
+  {
+   "brand": "Brand A (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 84,
+   "headline": "Free shipping, every emirate",
+   "ad_library_id": "SIM900000002",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 83,
+   "headline": "توصيل مجاني بدون حد أدنى",
+   "ad_library_id": "SIM900000034",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 83,
+   "headline": "توصيل مجاني بدون حد أدنى",
+   "ad_library_id": "SIM900000031",
+   "is_active": true
+  },
+  {
+   "brand": "Brand H (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 81,
+   "headline": "Free delivery across the UAE",
+   "ad_library_id": "SIM900000009",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 81,
+   "headline": "Free delivery across the UAE",
+   "ad_library_id": "SIM900000016",
+   "is_active": true
+  },
+  {
+   "brand": "Brand H (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 79,
+   "headline": "توصيل مجاني لجميع إمارات الدولة",
+   "ad_library_id": "SIM900000039",
+   "is_active": true
+  },
+  {
+   "brand": "Brand F (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 77,
+   "headline": "Free shipping, every emirate",
+   "ad_library_id": "SIM900000001",
+   "is_active": true
+  },
+  {
+   "brand": "Brand H (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 75,
+   "headline": "توصيل مجاني بدون حد أدنى",
+   "ad_library_id": "SIM900000032",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "bilingual",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 74,
+   "headline": "No delivery fee | بدون رسوم توصيل",
    "ad_library_id": "SIM900000025",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 74,
+   "headline": "No delivery fee on any order",
+   "ad_library_id": "SIM900000003",
+   "is_active": true
+  },
+  {
+   "brand": "Brand A (simulated)",
+   "format": "image",
+   "language": "bilingual",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 74,
+   "headline": "Free UAE delivery | توصيل مجاني",
+   "ad_library_id": "SIM900000026",
+   "is_active": true
+  },
+  {
+   "brand": "Brand B (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 73,
+   "headline": "Delivery on us, UAE wide",
+   "ad_library_id": "SIM900000017",
+   "is_active": true
+  },
+  {
+   "brand": "Brand A (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 73,
+   "headline": "Free shipping, every emirate",
+   "ad_library_id": "SIM900000008",
+   "is_active": true
+  },
+  {
+   "brand": "Brand C (simulated)",
+   "format": "carousel",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 70,
+   "headline": "Delivery on us, UAE wide",
+   "ad_library_id": "SIM900000045",
+   "is_active": true
+  },
+  {
+   "brand": "Brand D (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 68,
+   "headline": "شحن مجاني على كل الطلبات",
+   "ad_library_id": "SIM900000037",
+   "is_active": true
+  },
+  {
+   "brand": "Brand E (simulated)",
+   "format": "image",
+   "language": "en",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 68,
+   "headline": "Free shipping, every emirate",
+   "ad_library_id": "SIM900000010",
+   "is_active": true
+  },
+  {
+   "brand": "Brand D (simulated)",
+   "format": "image",
+   "language": "ar",
+   "offer_type": "free_shipping",
+   "occasion": "none",
+   "days_live": 68,
+   "headline": "توصيل مجاني لجميع إمارات الدولة",
+   "ad_library_id": "SIM900000033",
    "is_active": true
   }
  ],
@@ -451,26 +451,26 @@
    {
     "key": "none",
     "label": "No occasion",
-    "ads": 74,
-    "pct": 49.3
-   },
-   {
-    "key": "dsf",
-    "label": "Dubai Shopping Festival",
-    "ads": 27,
-    "pct": 18.0
+    "ads": 80,
+    "pct": 53.3
    },
    {
     "key": "white_friday",
     "label": "White Friday",
-    "ads": 25,
-    "pct": 16.7
+    "ads": 22,
+    "pct": 14.7
+   },
+   {
+    "key": "dsf",
+    "label": "Dubai Shopping Festival",
+    "ads": 22,
+    "pct": 14.7
    },
    {
     "key": "national_day",
     "label": "Eid Al Etihad",
-    "ads": 19,
-    "pct": 12.7
+    "ads": 21,
+    "pct": 14.0
    },
    {
     "key": "ramadan",

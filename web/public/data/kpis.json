@@ -1,5 +1,5 @@
 {
- "headline": "AED 36.5k of the last 30 days of spend went to ads that did not clear their own breakeven. 11 actions could be worth about AED 15.0k to AED 34.5k a month in contribution margin.",
+ "headline": "AED 38.6k of the last 30 days of spend went to ads that did not clear their own breakeven. 10 actions could be worth about AED 8.9k to AED 20.2k a month in contribution margin.",
  "period": {
   "start": "2026-11-14",
   "end": "2026-12-13",
@@ -17,228 +17,228 @@
   {
    "key": "spend",
    "label": "Spend",
-   "value": 70651.22,
-   "prior_value": 75336.96,
-   "delta_pct": -6.2,
+   "value": 70350.45,
+   "prior_value": 75426.91,
+   "delta_pct": -6.7,
    "unit": "aed",
    "good_when": "neutral",
    "sparkline": [
-    2542.74,
-    2545.53,
-    2642.61,
-    2730.1,
-    2843.91,
-    2689.68,
-    2460.52,
-    2379.55,
-    2403.86,
-    2592.31,
-    2600.4,
-    2645.2,
-    3392.2,
-    3133.86,
-    2174.34,
-    2167.86,
-    2266.46,
-    2134.07,
-    2217.2,
-    2119.61,
-    1963.58,
-    1875.99,
-    1907.26,
-    2026.8,
-    2210.62,
-    2220.23,
-    2041.27,
-    1934.7,
-    1841.27,
-    1947.49
+    2545.81,
+    2548.65,
+    2645.81,
+    2733.39,
+    2847.28,
+    2692.88,
+    2463.48,
+    2382.44,
+    2406.71,
+    2595.4,
+    2603.52,
+    2648.32,
+    3396.27,
+    3137.65,
+    2176.96,
+    2170.4,
+    2269.16,
+    1751.33,
+    2219.87,
+    2122.16,
+    1965.91,
+    1878.23,
+    1909.53,
+    2029.22,
+    2213.25,
+    2222.89,
+    2043.67,
+    1936.99,
+    1843.47,
+    1949.8
    ]
   },
   {
    "key": "roas",
    "label": "ROAS",
-   "value": 3.36,
-   "prior_value": 3.41,
-   "delta_pct": -1.2,
+   "value": 3.35,
+   "prior_value": 3.38,
+   "delta_pct": -1.1,
    "unit": "x",
    "good_when": "up",
    "sparkline": [
-    3.533,
-    3.558,
-    3.883,
-    2.505,
-    3.49,
-    3.322,
-    3.209,
-    2.88,
-    4.21,
-    2.946,
-    3.167,
-    3.91,
-    3.753,
-    2.231,
-    3.575,
-    4.017,
-    3.72,
-    2.213,
-    3.912,
-    4.023,
-    3.094,
-    4.243,
-    1.916,
-    2.987,
-    4.776,
-    4.652,
-    3.502,
-    1.61,
-    3.769,
-    2.115
+    3.674,
+    3.943,
+    3.854,
+    4.195,
+    3.993,
+    3.644,
+    3.378,
+    2.497,
+    3.886,
+    3.113,
+    2.639,
+    4.182,
+    2.07,
+    3.43,
+    2.844,
+    4.868,
+    2.487,
+    3.238,
+    3.401,
+    3.047,
+    2.673,
+    3.379,
+    3.971,
+    3.015,
+    1.497,
+    4.302,
+    2.892,
+    4.05,
+    2.819,
+    3.384
    ]
   },
   {
    "key": "cpa",
    "label": "Cost per purchase",
-   "value": 90.23,
-   "prior_value": 90.01,
-   "delta_pct": 0.2,
+   "value": 91.48,
+   "prior_value": 91.76,
+   "delta_pct": -0.3,
    "unit": "aed",
    "good_when": "down",
    "sparkline": [
-    77.05,
-    84.85,
-    80.08,
-    124.1,
-    88.87,
-    84.05,
-    91.13,
-    108.16,
-    70.7,
-    99.7,
-    92.87,
-    85.33,
-    80.77,
-    125.35,
-    90.6,
-    77.42,
-    83.94,
-    142.27,
-    79.19,
-    73.09,
-    103.35,
-    78.17,
-    158.94,
-    101.34,
-    66.99,
-    63.44,
-    81.65,
-    193.47,
-    80.06,
-    139.11
+    84.86,
+    77.23,
+    82.68,
+    70.09,
+    71.18,
+    89.76,
+    94.75,
+    119.12,
+    72.93,
+    108.14,
+    113.2,
+    82.76,
+    147.66,
+    84.8,
+    108.85,
+    60.29,
+    119.43,
+    97.3,
+    96.52,
+    101.06,
+    122.87,
+    89.44,
+    70.72,
+    96.63,
+    201.2,
+    69.47,
+    97.32,
+    74.5,
+    108.44,
+    108.32
    ]
   },
   {
    "key": "wasted_spend",
    "label": "Wasted spend",
-   "value": 36459.0,
-   "prior_value": 32530.99,
-   "delta_pct": 12.1,
+   "value": 38575.74,
+   "prior_value": 29611.83,
+   "delta_pct": 30.3,
    "unit": "aed",
    "good_when": "down",
    "sparkline": [
-    1061.91,
-    1187.54,
-    1080.29,
-    1428.9,
-    1407.42,
-    1423.98,
-    1162.68,
-    1091.34,
-    1068.98,
-    1303.08,
-    1158.1,
-    1324.01,
-    1587.35,
-    1353.72,
-    1261.24,
-    1236.06,
-    1249.59,
-    1182.71,
-    975.3,
-    1039.96,
-    1080.92,
-    1021.3,
-    1085.57,
-    1294.0,
-    1323.23,
-    1449.76,
-    1325.13,
-    1226.14,
-    1034.81,
-    1033.98
+    1112.06,
+    1123.4,
+    1240.6,
+    1386.6,
+    1498.95,
+    1289.63,
+    1265.84,
+    1055.03,
+    1122.22,
+    1386.43,
+    1419.92,
+    1275.3,
+    1838.28,
+    1728.86,
+    1394.99,
+    1285.01,
+    1422.55,
+    1070.35,
+    1260.36,
+    946.66,
+    1049.84,
+    1011.83,
+    1128.52,
+    1181.93,
+    1578.84,
+    1464.95,
+    1343.88,
+    1305.33,
+    1137.46,
+    1250.12
    ]
   }
  ],
  "secondary": {
-  "revenue_aed": 237594.23,
-  "purchases": 783,
-  "new_customers": 620,
-  "prior_new_customers": 631,
+  "revenue_aed": 235502.9,
+  "purchases": 769,
+  "new_customers": 568,
+  "prior_new_customers": 632,
   "breakeven_roas": 2.0,
-  "wasted_share_pct": 51.6
+  "wasted_share_pct": 54.8
  },
  "daily": [
   {
    "date": "2026-06-03",
-   "spend_aed": 68.95,
-   "revenue_aed": 0.0,
-   "purchases": 0,
+   "spend_aed": 69.03,
+   "revenue_aed": 366.75,
+   "purchases": 1,
    "new_customers": 0,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-04",
-   "spend_aed": 92.79,
-   "revenue_aed": 465.89,
+   "spend_aed": 92.91,
+   "revenue_aed": 371.37,
    "purchases": 1,
    "new_customers": 1,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-05",
-   "spend_aed": 119.69,
-   "revenue_aed": 438.62,
-   "purchases": 1,
-   "new_customers": 1,
+   "spend_aed": 119.84,
+   "revenue_aed": 0.0,
+   "purchases": 0,
+   "new_customers": 0,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-06",
-   "spend_aed": 207.31,
-   "revenue_aed": 1082.97,
-   "purchases": 3,
-   "new_customers": 2,
+   "spend_aed": 207.55,
+   "revenue_aed": 290.72,
+   "purchases": 1,
+   "new_customers": 1,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-07",
-   "spend_aed": 192.71,
-   "revenue_aed": 199.67,
-   "purchases": 1,
-   "new_customers": 1,
+   "spend_aed": 192.94,
+   "revenue_aed": 0.0,
+   "purchases": 0,
+   "new_customers": 0,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-08",
-   "spend_aed": 209.93,
-   "revenue_aed": 263.46,
-   "purchases": 1,
-   "new_customers": 1,
+   "spend_aed": 210.19,
+   "revenue_aed": 0.0,
+   "purchases": 0,
+   "new_customers": 0,
    "wasted_aed": 0.0
   },
   {
    "date": "2026-06-09",
-   "spend_aed": 221.81,
+   "spend_aed": 222.07,
    "revenue_aed": 0.0,
    "purchases": 0,
    "new_customers": 0,
@@ -246,1499 +246,1499 @@
   },
   {
    "date": "2026-06-10",
-   "spend_aed": 241.88,
-   "revenue_aed": 456.05,
+   "spend_aed": 242.17,
+   "revenue_aed": 244.04,
    "purchases": 1,
-   "new_customers": 1,
-   "wasted_aed": 50.31
+   "new_customers": 0,
+   "wasted_aed": 111.16
   },
   {
    "date": "2026-06-11",
-   "spend_aed": 277.45,
-   "revenue_aed": 0.0,
-   "purchases": 0,
-   "new_customers": 0,
-   "wasted_aed": 46.34
+   "spend_aed": 277.79,
+   "revenue_aed": 1347.52,
+   "purchases": 3,
+   "new_customers": 3,
+   "wasted_aed": 104.65
   },
   {
    "date": "2026-06-12",
-   "spend_aed": 277.78,
-   "revenue_aed": 626.17,
-   "purchases": 2,
-   "new_customers": 1,
-   "wasted_aed": 107.49
+   "spend_aed": 278.1,
+   "revenue_aed": 385.32,
+   "purchases": 1,
+   "new_customers": 0,
+   "wasted_aed": 180.37
   },
   {
    "date": "2026-06-13",
-   "spend_aed": 268.96,
-   "revenue_aed": 2049.66,
-   "purchases": 6,
+   "spend_aed": 269.28,
+   "revenue_aed": 1862.69,
+   "purchases": 5,
    "new_customers": 2,
-   "wasted_aed": 31.24
+   "wasted_aed": 31.28
   },
   {
    "date": "2026-06-14",
-   "spend_aed": 264.01,
-   "revenue_aed": 0.0,
-   "purchases": 0,
-   "new_customers": 0,
-   "wasted_aed": 98.41
+   "spend_aed": 264.33,
+   "revenue_aed": 266.38,
+   "purchases": 1,
+   "new_customers": 1,
+   "wasted_aed": 33.79
   },
   {
    "date": "2026-06-15",
-   "spend_aed": 295.71,
-   "revenue_aed": 2546.56,
-   "purchases": 7,
-   "new_customers": 6,
-   "wasted_aed": 33.67
+   "spend_aed": 296.06,
+   "revenue_aed": 1093.2,
+   "purchases": 3,
+   "new_customers": 3,
+   "wasted_aed": 41.75
   },
   {
    "date": "2026-06-16",
-   "spend_aed": 349.73,
-   "revenue_aed": 549.25,
-   "purchases": 2,
-   "new_customers": 1,
-   "wasted_aed": 28.6
+   "spend_aed": 350.17,
+   "revenue_aed": 1987.44,
+   "purchases": 6,
+   "new_customers": 5,
+   "wasted_aed": 39.06
   },
   {
    "date": "2026-06-17",
-   "spend_aed": 398.33,
-   "revenue_aed": 755.24,
-   "purchases": 2,
-   "new_customers": 2,
-   "wasted_aed": 35.98
+   "spend_aed": 398.81,
+   "revenue_aed": 902.4,
+   "purchases": 3,
+   "new_customers": 1,
+   "wasted_aed": 73.42
   },
   {
    "date": "2026-06-18",
-   "spend_aed": 478.8,
-   "revenue_aed": 2161.22,
-   "purchases": 7,
-   "new_customers": 6,
-   "wasted_aed": 0.0
+   "spend_aed": 479.38,
+   "revenue_aed": 2336.44,
+   "purchases": 8,
+   "new_customers": 5,
+   "wasted_aed": 65.44
   },
   {
    "date": "2026-06-19",
-   "spend_aed": 502.5,
-   "revenue_aed": 591.29,
-   "purchases": 2,
-   "new_customers": 2,
-   "wasted_aed": 0.0
+   "spend_aed": 503.11,
+   "revenue_aed": 1252.55,
+   "purchases": 4,
+   "new_customers": 4,
+   "wasted_aed": 71.93
   },
   {
    "date": "2026-06-20",
-   "spend_aed": 546.43,
-   "revenue_aed": 2901.39,
-   "purchases": 9,
-   "new_customers": 7,
-   "wasted_aed": 56.63
+   "spend_aed": 547.1,
+   "revenue_aed": 1522.84,
+   "purchases": 5,
+   "new_customers": 4,
+   "wasted_aed": 200.07
   },
   {
    "date": "2026-06-21",
-   "spend_aed": 567.32,
-   "revenue_aed": 2142.01,
-   "purchases": 6,
-   "new_customers": 5,
-   "wasted_aed": 73.8
+   "spend_aed": 567.99,
+   "revenue_aed": 624.66,
+   "purchases": 2,
+   "new_customers": 1,
+   "wasted_aed": 200.3
   },
   {
    "date": "2026-06-22",
-   "spend_aed": 613.87,
-   "revenue_aed": 1782.61,
-   "purchases": 5,
+   "spend_aed": 614.62,
+   "revenue_aed": 2035.68,
+   "purchases": 6,
    "new_customers": 4,
-   "wasted_aed": 102.38
+   "wasted_aed": 129.44
   },
   {
    "date": "2026-06-23",
-   "spend_aed": 688.11,
-   "revenue_aed": 742.39,
-   "purchases": 2,
+   "spend_aed": 688.94,
+   "revenue_aed": 1362.19,
+   "purchases": 4,
    "new_customers": 2,
-   "wasted_aed": 212.39
+   "wasted_aed": 271.76
   },
   {
    "date": "2026-06-24",
-   "spend_aed": 661.89,
-   "revenue_aed": 2621.54,
-   "purchases": 8,
-   "new_customers": 7,
-   "wasted_aed": 291.19
+   "spend_aed": 662.69,
+   "revenue_aed": 3021.72,
+   "purchases": 11,
+   "new_customers": 6,
+   "wasted_aed": 310.07
   },
   {
    "date": "2026-06-25",
-   "spend_aed": 623.74,
-   "revenue_aed": 2851.48,
-   "purchases": 8,
-   "new_customers": 6,
-   "wasted_aed": 287.99
+   "spend_aed": 624.48,
+   "revenue_aed": 1688.46,
+   "purchases": 6,
+   "new_customers": 3,
+   "wasted_aed": 350.03
   },
   {
    "date": "2026-06-26",
-   "spend_aed": 586.12,
-   "revenue_aed": 1246.53,
+   "spend_aed": 586.82,
+   "revenue_aed": 1271.89,
    "purchases": 4,
-   "new_customers": 3,
-   "wasted_aed": 242.42
+   "new_customers": 4,
+   "wasted_aed": 297.4
   },
   {
    "date": "2026-06-27",
-   "spend_aed": 612.57,
-   "revenue_aed": 1035.04,
+   "spend_aed": 613.3,
+   "revenue_aed": 1192.2,
    "purchases": 4,
    "new_customers": 3,
-   "wasted_aed": 330.62
+   "wasted_aed": 406.53
   },
   {
    "date": "2026-06-28",
-   "spend_aed": 589.1,
-   "revenue_aed": 2577.97,
-   "purchases": 7,
-   "new_customers": 4,
-   "wasted_aed": 422.81
+   "spend_aed": 589.79,
+   "revenue_aed": 1830.23,
+   "purchases": 6,
+   "new_customers": 3,
+   "wasted_aed": 309.61
   },
   {
    "date": "2026-06-29",
-   "spend_aed": 653.3,
-   "revenue_aed": 1697.91,
-   "purchases": 6,
-   "new_customers": 5,
-   "wasted_aed": 299.48
+   "spend_aed": 654.06,
+   "revenue_aed": 1992.96,
+   "purchases": 7,
+   "new_customers": 4,
+   "wasted_aed": 304.8
   },
   {
    "date": "2026-06-30",
-   "spend_aed": 753.22,
-   "revenue_aed": 2012.62,
+   "spend_aed": 754.11,
+   "revenue_aed": 1852.41,
    "purchases": 6,
-   "new_customers": 5,
-   "wasted_aed": 405.0
+   "new_customers": 4,
+   "wasted_aed": 395.16
   },
   {
    "date": "2026-07-01",
-   "spend_aed": 648.9,
-   "revenue_aed": 1666.5,
-   "purchases": 5,
-   "new_customers": 4,
-   "wasted_aed": 351.65
+   "spend_aed": 649.68,
+   "revenue_aed": 1153.73,
+   "purchases": 4,
+   "new_customers": 3,
+   "wasted_aed": 317.62
   },
   {
    "date": "2026-07-02",
-   "spend_aed": 695.29,
-   "revenue_aed": 2451.52,
-   "purchases": 7,
-   "new_customers": 6,
-   "wasted_aed": 273.3
+   "spend_aed": 696.12,
+   "revenue_aed": 3345.37,
+   "purchases": 9,
+   "new_customers": 9,
+   "wasted_aed": 236.29
   },
   {
    "date": "2026-07-03",
-   "spend_aed": 726.36,
-   "revenue_aed": 4279.58,
-   "purchases": 13,
-   "new_customers": 11,
-   "wasted_aed": 218.62
+   "spend_aed": 727.23,
+   "revenue_aed": 4471.68,
+   "purchases": 12,
+   "new_customers": 8,
+   "wasted_aed": 147.42
   },
   {
    "date": "2026-07-04",
-   "spend_aed": 705.79,
-   "revenue_aed": 1793.02,
-   "purchases": 6,
-   "new_customers": 3,
-   "wasted_aed": 232.99
+   "spend_aed": 706.66,
+   "revenue_aed": 4085.07,
+   "purchases": 12,
+   "new_customers": 8,
+   "wasted_aed": 96.08
   },
   {
    "date": "2026-07-05",
-   "spend_aed": 703.73,
-   "revenue_aed": 1745.0,
-   "purchases": 6,
-   "new_customers": 5,
-   "wasted_aed": 154.24
+   "spend_aed": 704.58,
+   "revenue_aed": 2527.49,
+   "purchases": 7,
+   "new_customers": 6,
+   "wasted_aed": 96.98
   },
   {
    "date": "2026-07-06",
-   "spend_aed": 760.12,
-   "revenue_aed": 2071.67,
-   "purchases": 6,
-   "new_customers": 5,
-   "wasted_aed": 201.25
+   "spend_aed": 761.03,
+   "revenue_aed": 3590.77,
+   "purchases": 11,
+   "new_customers": 7,
+   "wasted_aed": 99.08
   },
   {
    "date": "2026-07-07",
-   "spend_aed": 908.12,
-   "revenue_aed": 2567.68,
-   "purchases": 8,
-   "new_customers": 8,
-   "wasted_aed": 201.54
+   "spend_aed": 909.23,
+   "revenue_aed": 4027.5,
+   "purchases": 14,
+   "new_customers": 10,
+   "wasted_aed": 34.81
   },
   {
    "date": "2026-07-08",
-   "spend_aed": 917.05,
-   "revenue_aed": 1845.59,
-   "purchases": 6,
-   "new_customers": 4,
-   "wasted_aed": 276.25
+   "spend_aed": 918.13,
+   "revenue_aed": 4388.04,
+   "purchases": 12,
+   "new_customers": 10,
+   "wasted_aed": 108.61
   },
   {
    "date": "2026-07-09",
-   "spend_aed": 844.68,
-   "revenue_aed": 2706.06,
-   "purchases": 8,
-   "new_customers": 7,
-   "wasted_aed": 261.99
+   "spend_aed": 845.67,
+   "revenue_aed": 3894.11,
+   "purchases": 13,
+   "new_customers": 11,
+   "wasted_aed": 71.19
   },
   {
    "date": "2026-07-10",
-   "spend_aed": 896.96,
-   "revenue_aed": 1500.65,
-   "purchases": 5,
-   "new_customers": 4,
-   "wasted_aed": 386.8
+   "spend_aed": 898.04,
+   "revenue_aed": 3689.42,
+   "purchases": 11,
+   "new_customers": 5,
+   "wasted_aed": 185.33
   },
   {
    "date": "2026-07-11",
-   "spend_aed": 860.43,
-   "revenue_aed": 4022.8,
-   "purchases": 12,
-   "new_customers": 10,
-   "wasted_aed": 275.35
+   "spend_aed": 861.44,
+   "revenue_aed": 3257.84,
+   "purchases": 11,
+   "new_customers": 9,
+   "wasted_aed": 147.26
   },
   {
    "date": "2026-07-12",
-   "spend_aed": 869.56,
-   "revenue_aed": 3550.7,
-   "purchases": 9,
-   "new_customers": 6,
-   "wasted_aed": 264.48
+   "spend_aed": 870.57,
+   "revenue_aed": 5017.55,
+   "purchases": 14,
+   "new_customers": 14,
+   "wasted_aed": 90.38
   },
   {
    "date": "2026-07-13",
-   "spend_aed": 1019.79,
-   "revenue_aed": 2321.58,
-   "purchases": 8,
-   "new_customers": 6,
-   "wasted_aed": 406.06
+   "spend_aed": 1021.0,
+   "revenue_aed": 3044.41,
+   "purchases": 10,
+   "new_customers": 8,
+   "wasted_aed": 254.45
   },
   {
    "date": "2026-07-14",
-   "spend_aed": 1051.57,
-   "revenue_aed": 3255.64,
-   "purchases": 9,
-   "new_customers": 6,
-   "wasted_aed": 502.78
+   "spend_aed": 1052.83,
+   "revenue_aed": 3790.72,
+   "purchases": 13,
+   "new_customers": 10,
+   "wasted_aed": 230.13
   },
   {
    "date": "2026-07-15",
-   "spend_aed": 1061.49,
-   "revenue_aed": 5186.16,
-   "purchases": 17,
-   "new_customers": 12,
-   "wasted_aed": 392.73
+   "spend_aed": 1062.74,
+   "revenue_aed": 2028.66,
+   "purchases": 7,
+   "new_customers": 5,
+   "wasted_aed": 345.43
   },
   {
    "date": "2026-07-16",
-   "spend_aed": 1021.1,
-   "revenue_aed": 3361.34,
-   "purchases": 11,
+   "spend_aed": 1022.32,
+   "revenue_aed": 3718.19,
+   "purchases": 13,
    "new_customers": 7,
-   "wasted_aed": 292.08
+   "wasted_aed": 373.13
   },
   {
    "date": "2026-07-17",
-   "spend_aed": 1014.36,
-   "revenue_aed": 3210.02,
-   "purchases": 10,
-   "new_customers": 8,
-   "wasted_aed": 236.96
+   "spend_aed": 1015.55,
+   "revenue_aed": 2581.95,
+   "purchases": 8,
+   "new_customers": 6,
+   "wasted_aed": 369.27
   },
   {
    "date": "2026-07-18",
-   "spend_aed": 945.74,
-   "revenue_aed": 3336.21,
+   "spend_aed": 946.88,
+   "revenue_aed": 2849.46,
    "purchases": 10,
-   "new_customers": 6,
-   "wasted_aed": 268.69
+   "new_customers": 5,
+   "wasted_aed": 338.8
   },
   {
    "date": "2026-07-19",
-   "spend_aed": 972.35,
-   "revenue_aed": 2642.51,
-   "purchases": 9,
-   "new_customers": 7,
-   "wasted_aed": 336.99
+   "spend_aed": 973.51,
+   "revenue_aed": 1626.67,
+   "purchases": 6,
+   "new_customers": 5,
+   "wasted_aed": 517.13
   },
   {
    "date": "2026-07-20",
-   "spend_aed": 999.25,
-   "revenue_aed": 3034.01,
-   "purchases": 9,
-   "new_customers": 7,
-   "wasted_aed": 468.34
+   "spend_aed": 1000.46,
+   "revenue_aed": 3194.85,
+   "purchases": 10,
+   "new_customers": 8,
+   "wasted_aed": 558.65
   },
   {
    "date": "2026-07-21",
-   "spend_aed": 1054.15,
-   "revenue_aed": 4012.72,
-   "purchases": 12,
-   "new_customers": 6,
-   "wasted_aed": 410.87
+   "spend_aed": 1055.41,
+   "revenue_aed": 1548.11,
+   "purchases": 5,
+   "new_customers": 2,
+   "wasted_aed": 663.64
   },
   {
    "date": "2026-07-22",
-   "spend_aed": 1068.01,
-   "revenue_aed": 3766.57,
-   "purchases": 13,
-   "new_customers": 9,
-   "wasted_aed": 409.84
+   "spend_aed": 1069.32,
+   "revenue_aed": 3455.56,
+   "purchases": 10,
+   "new_customers": 7,
+   "wasted_aed": 578.82
   },
   {
    "date": "2026-07-23",
-   "spend_aed": 1131.8,
-   "revenue_aed": 5091.27,
-   "purchases": 17,
-   "new_customers": 10,
-   "wasted_aed": 480.43
+   "spend_aed": 1133.17,
+   "revenue_aed": 5075.92,
+   "purchases": 16,
+   "new_customers": 9,
+   "wasted_aed": 601.96
   },
   {
    "date": "2026-07-24",
-   "spend_aed": 1042.37,
-   "revenue_aed": 2574.17,
-   "purchases": 9,
-   "new_customers": 6,
-   "wasted_aed": 467.76
+   "spend_aed": 1043.6,
+   "revenue_aed": 1843.15,
+   "purchases": 6,
+   "new_customers": 5,
+   "wasted_aed": 593.38
   },
   {
    "date": "2026-07-25",
-   "spend_aed": 992.4,
-   "revenue_aed": 3322.15,
-   "purchases": 10,
-   "new_customers": 6,
-   "wasted_aed": 416.46
+   "spend_aed": 993.6,
+   "revenue_aed": 2388.64,
+   "purchases": 9,
+   "new_customers": 8,
+   "wasted_aed": 482.09
   },
   {
    "date": "2026-07-26",
-   "spend_aed": 1057.46,
-   "revenue_aed": 2476.8,
-   "purchases": 8,
-   "new_customers": 4,
-   "wasted_aed": 413.53
+   "spend_aed": 1058.7,
+   "revenue_aed": 4237.66,
+   "purchases": 12,
+   "new_customers": 8,
+   "wasted_aed": 467.04
   },
   {
    "date": "2026-07-27",
-   "spend_aed": 1216.47,
-   "revenue_aed": 3436.24,
-   "purchases": 12,
-   "new_customers": 9,
-   "wasted_aed": 431.11
+   "spend_aed": 1217.93,
+   "revenue_aed": 2673.26,
+   "purchases": 9,
+   "new_customers": 8,
+   "wasted_aed": 473.29
   },
   {
    "date": "2026-07-28",
-   "spend_aed": 1163.74,
-   "revenue_aed": 1091.7,
-   "purchases": 4,
-   "new_customers": 4,
-   "wasted_aed": 504.71
+   "spend_aed": 1165.14,
+   "revenue_aed": 3785.89,
+   "purchases": 11,
+   "new_customers": 5,
+   "wasted_aed": 574.15
   },
   {
    "date": "2026-07-29",
-   "spend_aed": 1262.63,
-   "revenue_aed": 3233.45,
-   "purchases": 10,
+   "spend_aed": 1264.16,
+   "revenue_aed": 3872.39,
+   "purchases": 11,
    "new_customers": 7,
-   "wasted_aed": 460.35
+   "wasted_aed": 643.05
   },
   {
    "date": "2026-07-30",
-   "spend_aed": 1206.41,
-   "revenue_aed": 3072.84,
-   "purchases": 11,
-   "new_customers": 9,
-   "wasted_aed": 641.23
+   "spend_aed": 1207.84,
+   "revenue_aed": 4746.14,
+   "purchases": 16,
+   "new_customers": 13,
+   "wasted_aed": 506.26
   },
   {
    "date": "2026-07-31",
-   "spend_aed": 1149.54,
-   "revenue_aed": 5120.09,
-   "purchases": 16,
-   "new_customers": 11,
-   "wasted_aed": 491.88
+   "spend_aed": 1150.9,
+   "revenue_aed": 2116.15,
+   "purchases": 6,
+   "new_customers": 5,
+   "wasted_aed": 518.29
   },
   {
    "date": "2026-08-01",
-   "spend_aed": 1076.54,
-   "revenue_aed": 4412.47,
+   "spend_aed": 1077.83,
+   "revenue_aed": 4496.3,
    "purchases": 14,
-   "new_customers": 12,
-   "wasted_aed": 534.26
+   "new_customers": 10,
+   "wasted_aed": 337.14
   },
   {
    "date": "2026-08-02",
-   "spend_aed": 1208.93,
-   "revenue_aed": 5705.42,
-   "purchases": 17,
-   "new_customers": 13,
-   "wasted_aed": 431.83
+   "spend_aed": 1210.37,
+   "revenue_aed": 4195.05,
+   "purchases": 13,
+   "new_customers": 11,
+   "wasted_aed": 435.23
   },
   {
    "date": "2026-08-03",
-   "spend_aed": 1214.73,
-   "revenue_aed": 4220.17,
-   "purchases": 14,
+   "spend_aed": 1216.16,
+   "revenue_aed": 4397.48,
+   "purchases": 15,
    "new_customers": 11,
-   "wasted_aed": 489.13
+   "wasted_aed": 374.85
   },
   {
    "date": "2026-08-04",
-   "spend_aed": 1330.68,
-   "revenue_aed": 3979.68,
-   "purchases": 13,
-   "new_customers": 9,
-   "wasted_aed": 362.44
+   "spend_aed": 1332.27,
+   "revenue_aed": 3691.05,
+   "purchases": 12,
+   "new_customers": 10,
+   "wasted_aed": 466.58
   },
   {
    "date": "2026-08-05",
-   "spend_aed": 1434.66,
-   "revenue_aed": 4393.31,
-   "purchases": 15,
-   "new_customers": 9,
-   "wasted_aed": 331.75
+   "spend_aed": 1436.39,
+   "revenue_aed": 5191.06,
+   "purchases": 17,
+   "new_customers": 12,
+   "wasted_aed": 381.61
   },
   {
    "date": "2026-08-06",
-   "spend_aed": 1349.29,
-   "revenue_aed": 2916.88,
-   "purchases": 9,
-   "new_customers": 5,
-   "wasted_aed": 339.99
+   "spend_aed": 1350.96,
+   "revenue_aed": 3050.43,
+   "purchases": 10,
+   "new_customers": 6,
+   "wasted_aed": 347.69
   },
   {
    "date": "2026-08-07",
-   "spend_aed": 1259.81,
-   "revenue_aed": 4326.73,
-   "purchases": 13,
-   "new_customers": 12,
-   "wasted_aed": 279.56
+   "spend_aed": 1261.36,
+   "revenue_aed": 4540.12,
+   "purchases": 15,
+   "new_customers": 11,
+   "wasted_aed": 354.83
   },
   {
    "date": "2026-08-08",
-   "spend_aed": 1276.31,
-   "revenue_aed": 2463.27,
-   "purchases": 8,
-   "new_customers": 5,
-   "wasted_aed": 403.6
+   "spend_aed": 1277.85,
+   "revenue_aed": 3533.97,
+   "purchases": 11,
+   "new_customers": 8,
+   "wasted_aed": 475.05
   },
   {
    "date": "2026-08-09",
-   "spend_aed": 1288.4,
-   "revenue_aed": 5389.16,
-   "purchases": 17,
-   "new_customers": 13,
-   "wasted_aed": 624.76
+   "spend_aed": 1289.92,
+   "revenue_aed": 3932.41,
+   "purchases": 11,
+   "new_customers": 5,
+   "wasted_aed": 530.02
   },
   {
    "date": "2026-08-10",
-   "spend_aed": 1392.05,
-   "revenue_aed": 3162.62,
-   "purchases": 11,
-   "new_customers": 8,
-   "wasted_aed": 657.45
+   "spend_aed": 1393.7,
+   "revenue_aed": 4469.79,
+   "purchases": 15,
+   "new_customers": 13,
+   "wasted_aed": 517.73
   },
   {
    "date": "2026-08-11",
-   "spend_aed": 1437.78,
-   "revenue_aed": 4529.49,
-   "purchases": 15,
-   "new_customers": 10,
-   "wasted_aed": 623.32
+   "spend_aed": 1439.5,
+   "revenue_aed": 4357.53,
+   "purchases": 14,
+   "new_customers": 9,
+   "wasted_aed": 669.41
   },
   {
    "date": "2026-08-12",
-   "spend_aed": 1513.07,
-   "revenue_aed": 4584.0,
-   "purchases": 15,
-   "new_customers": 14,
-   "wasted_aed": 500.35
+   "spend_aed": 1514.84,
+   "revenue_aed": 4033.05,
+   "purchases": 13,
+   "new_customers": 10,
+   "wasted_aed": 555.93
   },
   {
    "date": "2026-08-13",
-   "spend_aed": 1452.6,
-   "revenue_aed": 2687.82,
-   "purchases": 8,
-   "new_customers": 6,
-   "wasted_aed": 497.63
+   "spend_aed": 1454.36,
+   "revenue_aed": 3302.54,
+   "purchases": 10,
+   "new_customers": 8,
+   "wasted_aed": 523.1
   },
   {
    "date": "2026-08-14",
-   "spend_aed": 1392.52,
-   "revenue_aed": 3879.68,
-   "purchases": 13,
-   "new_customers": 7,
-   "wasted_aed": 598.96
+   "spend_aed": 1394.18,
+   "revenue_aed": 2238.97,
+   "purchases": 7,
+   "new_customers": 5,
+   "wasted_aed": 605.48
   },
   {
    "date": "2026-08-15",
-   "spend_aed": 1371.41,
-   "revenue_aed": 2743.36,
-   "purchases": 10,
-   "new_customers": 9,
-   "wasted_aed": 495.6
+   "spend_aed": 1373.01,
+   "revenue_aed": 4845.53,
+   "purchases": 15,
+   "new_customers": 11,
+   "wasted_aed": 595.37
   },
   {
    "date": "2026-08-16",
-   "spend_aed": 1374.04,
-   "revenue_aed": 4547.42,
-   "purchases": 15,
-   "new_customers": 14,
-   "wasted_aed": 709.88
+   "spend_aed": 1375.68,
+   "revenue_aed": 2688.06,
+   "purchases": 9,
+   "new_customers": 6,
+   "wasted_aed": 634.73
   },
   {
    "date": "2026-08-17",
-   "spend_aed": 1473.58,
-   "revenue_aed": 3903.62,
+   "spend_aed": 1475.32,
+   "revenue_aed": 4142.67,
    "purchases": 13,
-   "new_customers": 8,
-   "wasted_aed": 820.16
+   "new_customers": 10,
+   "wasted_aed": 781.48
   },
   {
    "date": "2026-08-18",
-   "spend_aed": 1509.18,
-   "revenue_aed": 5635.81,
-   "purchases": 17,
-   "new_customers": 12,
-   "wasted_aed": 695.68
+   "spend_aed": 1510.97,
+   "revenue_aed": 6351.1,
+   "purchases": 19,
+   "new_customers": 11,
+   "wasted_aed": 706.0
   },
   {
    "date": "2026-08-19",
-   "spend_aed": 1480.11,
-   "revenue_aed": 4754.88,
-   "purchases": 16,
-   "new_customers": 11,
-   "wasted_aed": 751.17
+   "spend_aed": 1481.84,
+   "revenue_aed": 4023.8,
+   "purchases": 14,
+   "new_customers": 9,
+   "wasted_aed": 752.41
   },
   {
    "date": "2026-08-20",
-   "spend_aed": 1519.02,
-   "revenue_aed": 3787.46,
-   "purchases": 14,
+   "spend_aed": 1520.82,
+   "revenue_aed": 4371.55,
+   "purchases": 15,
    "new_customers": 12,
-   "wasted_aed": 693.88
+   "wasted_aed": 860.13
   },
   {
    "date": "2026-08-21",
-   "spend_aed": 1487.76,
-   "revenue_aed": 5924.59,
-   "purchases": 19,
-   "new_customers": 15,
-   "wasted_aed": 566.4
+   "spend_aed": 1489.53,
+   "revenue_aed": 4210.08,
+   "purchases": 14,
+   "new_customers": 12,
+   "wasted_aed": 720.36
   },
   {
    "date": "2026-08-22",
-   "spend_aed": 1450.18,
-   "revenue_aed": 4228.35,
-   "purchases": 14,
-   "new_customers": 9,
-   "wasted_aed": 533.27
+   "spend_aed": 1451.89,
+   "revenue_aed": 6808.92,
+   "purchases": 23,
+   "new_customers": 11,
+   "wasted_aed": 591.73
   },
   {
    "date": "2026-08-23",
-   "spend_aed": 1615.61,
-   "revenue_aed": 4871.08,
-   "purchases": 15,
-   "new_customers": 9,
-   "wasted_aed": 695.66
+   "spend_aed": 1617.53,
+   "revenue_aed": 5704.74,
+   "purchases": 19,
+   "new_customers": 12,
+   "wasted_aed": 598.46
   },
   {
    "date": "2026-08-24",
-   "spend_aed": 1729.55,
-   "revenue_aed": 4814.27,
+   "spend_aed": 1731.64,
+   "revenue_aed": 4459.32,
    "purchases": 16,
-   "new_customers": 11,
-   "wasted_aed": 751.8
+   "new_customers": 14,
+   "wasted_aed": 603.24
   },
   {
    "date": "2026-08-25",
-   "spend_aed": 1755.69,
-   "revenue_aed": 5720.71,
-   "purchases": 18,
-   "new_customers": 12,
-   "wasted_aed": 546.88
+   "spend_aed": 1757.78,
+   "revenue_aed": 5863.04,
+   "purchases": 19,
+   "new_customers": 15,
+   "wasted_aed": 523.37
   },
   {
    "date": "2026-08-26",
-   "spend_aed": 1821.55,
-   "revenue_aed": 4856.53,
-   "purchases": 16,
-   "new_customers": 13,
-   "wasted_aed": 681.95
+   "spend_aed": 1823.79,
+   "revenue_aed": 6266.92,
+   "purchases": 20,
+   "new_customers": 19,
+   "wasted_aed": 730.0
   },
   {
    "date": "2026-08-27",
-   "spend_aed": 1750.95,
-   "revenue_aed": 5581.22,
-   "purchases": 18,
-   "new_customers": 15,
-   "wasted_aed": 676.92
+   "spend_aed": 1753.05,
+   "revenue_aed": 4683.13,
+   "purchases": 17,
+   "new_customers": 12,
+   "wasted_aed": 527.6
   },
   {
    "date": "2026-08-28",
-   "spend_aed": 1616.74,
-   "revenue_aed": 5951.07,
-   "purchases": 20,
-   "new_customers": 17,
-   "wasted_aed": 629.1
+   "spend_aed": 1618.69,
+   "revenue_aed": 5250.9,
+   "purchases": 17,
+   "new_customers": 14,
+   "wasted_aed": 526.65
   },
   {
    "date": "2026-08-29",
-   "spend_aed": 1601.55,
-   "revenue_aed": 3096.1,
+   "spend_aed": 1603.47,
+   "revenue_aed": 3315.56,
    "purchases": 11,
-   "new_customers": 7,
-   "wasted_aed": 724.35
+   "new_customers": 8,
+   "wasted_aed": 648.85
   },
   {
    "date": "2026-08-30",
-   "spend_aed": 1592.9,
-   "revenue_aed": 4492.49,
+   "spend_aed": 1594.81,
+   "revenue_aed": 4832.39,
    "purchases": 16,
    "new_customers": 12,
-   "wasted_aed": 777.82
+   "wasted_aed": 769.68
   },
   {
    "date": "2026-08-31",
-   "spend_aed": 1656.28,
-   "revenue_aed": 8464.25,
-   "purchases": 29,
-   "new_customers": 23,
-   "wasted_aed": 682.4
+   "spend_aed": 1658.24,
+   "revenue_aed": 5356.11,
+   "purchases": 18,
+   "new_customers": 13,
+   "wasted_aed": 852.5
   },
   {
    "date": "2026-09-01",
-   "spend_aed": 1870.8,
-   "revenue_aed": 6790.47,
-   "purchases": 21,
-   "new_customers": 16,
-   "wasted_aed": 610.26
+   "spend_aed": 1873.08,
+   "revenue_aed": 3789.32,
+   "purchases": 12,
+   "new_customers": 11,
+   "wasted_aed": 1017.21
   },
   {
    "date": "2026-09-02",
-   "spend_aed": 1838.35,
-   "revenue_aed": 4078.1,
-   "purchases": 14,
-   "new_customers": 11,
-   "wasted_aed": 770.85
+   "spend_aed": 1840.55,
+   "revenue_aed": 5950.7,
+   "purchases": 19,
+   "new_customers": 15,
+   "wasted_aed": 781.64
   },
   {
    "date": "2026-09-03",
-   "spend_aed": 1782.82,
-   "revenue_aed": 5570.99,
-   "purchases": 18,
-   "new_customers": 10,
-   "wasted_aed": 897.12
+   "spend_aed": 1784.96,
+   "revenue_aed": 3435.66,
+   "purchases": 11,
+   "new_customers": 9,
+   "wasted_aed": 867.15
   },
   {
    "date": "2026-09-04",
-   "spend_aed": 1544.75,
-   "revenue_aed": 3972.37,
-   "purchases": 13,
-   "new_customers": 7,
-   "wasted_aed": 746.02
+   "spend_aed": 1546.6,
+   "revenue_aed": 5656.65,
+   "purchases": 19,
+   "new_customers": 14,
+   "wasted_aed": 731.15
   },
   {
    "date": "2026-09-05",
-   "spend_aed": 1529.66,
-   "revenue_aed": 6141.27,
-   "purchases": 20,
-   "new_customers": 16,
-   "wasted_aed": 420.6
+   "spend_aed": 1531.46,
+   "revenue_aed": 2345.6,
+   "purchases": 8,
+   "new_customers": 6,
+   "wasted_aed": 697.39
   },
   {
    "date": "2026-09-06",
-   "spend_aed": 1582.42,
-   "revenue_aed": 3110.55,
-   "purchases": 10,
-   "new_customers": 7,
-   "wasted_aed": 589.06
+   "spend_aed": 1584.29,
+   "revenue_aed": 6915.65,
+   "purchases": 22,
+   "new_customers": 17,
+   "wasted_aed": 610.18
   },
   {
    "date": "2026-09-07",
-   "spend_aed": 1734.76,
-   "revenue_aed": 8963.93,
-   "purchases": 28,
-   "new_customers": 18,
-   "wasted_aed": 849.72
+   "spend_aed": 1736.81,
+   "revenue_aed": 5649.72,
+   "purchases": 19,
+   "new_customers": 12,
+   "wasted_aed": 881.92
   },
   {
    "date": "2026-09-08",
-   "spend_aed": 2015.75,
-   "revenue_aed": 4871.73,
-   "purchases": 18,
-   "new_customers": 13,
-   "wasted_aed": 957.98
+   "spend_aed": 2018.2,
+   "revenue_aed": 7339.69,
+   "purchases": 26,
+   "new_customers": 18,
+   "wasted_aed": 622.75
   },
   {
    "date": "2026-09-09",
-   "spend_aed": 2000.15,
-   "revenue_aed": 3711.37,
-   "purchases": 13,
-   "new_customers": 8,
-   "wasted_aed": 924.08
+   "spend_aed": 2002.52,
+   "revenue_aed": 4638.14,
+   "purchases": 17,
+   "new_customers": 11,
+   "wasted_aed": 840.77
   },
   {
    "date": "2026-09-10",
-   "spend_aed": 1989.9,
-   "revenue_aed": 7942.34,
-   "purchases": 26,
-   "new_customers": 21,
-   "wasted_aed": 539.66
+   "spend_aed": 1992.29,
+   "revenue_aed": 6922.08,
+   "purchases": 23,
+   "new_customers": 17,
+   "wasted_aed": 595.66
   },
   {
    "date": "2026-09-11",
-   "spend_aed": 1932.6,
-   "revenue_aed": 7533.93,
-   "purchases": 23,
-   "new_customers": 19,
-   "wasted_aed": 530.11
+   "spend_aed": 1934.91,
+   "revenue_aed": 8174.9,
+   "purchases": 26,
+   "new_customers": 20,
+   "wasted_aed": 560.86
   },
   {
    "date": "2026-09-12",
-   "spend_aed": 1849.33,
-   "revenue_aed": 6691.15,
-   "purchases": 23,
-   "new_customers": 21,
-   "wasted_aed": 503.98
+   "spend_aed": 1851.54,
+   "revenue_aed": 4019.88,
+   "purchases": 13,
+   "new_customers": 9,
+   "wasted_aed": 536.44
   },
   {
    "date": "2026-09-13",
-   "spend_aed": 1840.18,
-   "revenue_aed": 6478.82,
-   "purchases": 21,
-   "new_customers": 14,
-   "wasted_aed": 458.9
+   "spend_aed": 1842.37,
+   "revenue_aed": 5144.23,
+   "purchases": 17,
+   "new_customers": 11,
+   "wasted_aed": 658.83
   },
   {
    "date": "2026-09-14",
-   "spend_aed": 1907.91,
-   "revenue_aed": 4261.99,
-   "purchases": 15,
-   "new_customers": 10,
-   "wasted_aed": 821.48
+   "spend_aed": 1910.18,
+   "revenue_aed": 5944.49,
+   "purchases": 18,
+   "new_customers": 16,
+   "wasted_aed": 849.3
   },
   {
    "date": "2026-09-15",
-   "spend_aed": 1954.72,
-   "revenue_aed": 5054.71,
-   "purchases": 16,
+   "spend_aed": 1957.04,
+   "revenue_aed": 5015.11,
+   "purchases": 15,
    "new_customers": 12,
-   "wasted_aed": 817.15
+   "wasted_aed": 951.09
   },
   {
    "date": "2026-09-16",
-   "spend_aed": 2067.29,
-   "revenue_aed": 5484.91,
-   "purchases": 20,
-   "new_customers": 16,
-   "wasted_aed": 848.4
+   "spend_aed": 2069.8,
+   "revenue_aed": 6510.13,
+   "purchases": 21,
+   "new_customers": 17,
+   "wasted_aed": 848.09
   },
   {
    "date": "2026-09-17",
-   "spend_aed": 2005.54,
-   "revenue_aed": 6937.27,
-   "purchases": 23,
-   "new_customers": 21,
-   "wasted_aed": 970.01
+   "spend_aed": 2007.98,
+   "revenue_aed": 7722.48,
+   "purchases": 25,
+   "new_customers": 19,
+   "wasted_aed": 885.87
   },
   {
    "date": "2026-09-18",
-   "spend_aed": 1937.46,
-   "revenue_aed": 5414.37,
-   "purchases": 18,
-   "new_customers": 13,
-   "wasted_aed": 954.58
+   "spend_aed": 1939.81,
+   "revenue_aed": 5506.61,
+   "purchases": 20,
+   "new_customers": 16,
+   "wasted_aed": 917.64
   },
   {
    "date": "2026-09-19",
-   "spend_aed": 1917.79,
-   "revenue_aed": 3682.75,
-   "purchases": 12,
-   "new_customers": 10,
-   "wasted_aed": 1077.29
+   "spend_aed": 1920.06,
+   "revenue_aed": 5718.29,
+   "purchases": 19,
+   "new_customers": 12,
+   "wasted_aed": 801.91
   },
   {
    "date": "2026-09-20",
-   "spend_aed": 1801.76,
-   "revenue_aed": 6945.9,
-   "purchases": 23,
-   "new_customers": 20,
-   "wasted_aed": 1010.36
+   "spend_aed": 1803.92,
+   "revenue_aed": 10317.91,
+   "purchases": 32,
+   "new_customers": 28,
+   "wasted_aed": 630.33
   },
   {
    "date": "2026-09-21",
-   "spend_aed": 1962.25,
-   "revenue_aed": 7045.23,
-   "purchases": 23,
-   "new_customers": 19,
-   "wasted_aed": 805.55
+   "spend_aed": 1964.62,
+   "revenue_aed": 8322.78,
+   "purchases": 25,
+   "new_customers": 21,
+   "wasted_aed": 513.18
   },
   {
    "date": "2026-09-22",
-   "spend_aed": 2046.43,
-   "revenue_aed": 8138.78,
-   "purchases": 25,
-   "new_customers": 18,
-   "wasted_aed": 743.26
+   "spend_aed": 2048.87,
+   "revenue_aed": 5370.99,
+   "purchases": 16,
+   "new_customers": 11,
+   "wasted_aed": 404.49
   },
   {
    "date": "2026-09-23",
-   "spend_aed": 2104.74,
-   "revenue_aed": 7208.96,
-   "purchases": 23,
-   "new_customers": 18,
-   "wasted_aed": 530.22
+   "spend_aed": 2107.27,
+   "revenue_aed": 3683.06,
+   "purchases": 13,
+   "new_customers": 10,
+   "wasted_aed": 829.94
   },
   {
    "date": "2026-09-24",
-   "spend_aed": 2120.36,
-   "revenue_aed": 4964.04,
-   "purchases": 15,
-   "new_customers": 8,
-   "wasted_aed": 727.01
+   "spend_aed": 2122.87,
+   "revenue_aed": 7638.54,
+   "purchases": 24,
+   "new_customers": 20,
+   "wasted_aed": 846.88
   },
   {
    "date": "2026-09-25",
-   "spend_aed": 1989.93,
-   "revenue_aed": 9210.59,
-   "purchases": 28,
-   "new_customers": 21,
-   "wasted_aed": 456.68
+   "spend_aed": 1992.28,
+   "revenue_aed": 7638.2,
+   "purchases": 23,
+   "new_customers": 16,
+   "wasted_aed": 616.48
   },
   {
    "date": "2026-09-26",
-   "spend_aed": 1906.9,
-   "revenue_aed": 4454.85,
-   "purchases": 14,
-   "new_customers": 10,
-   "wasted_aed": 416.3
+   "spend_aed": 1909.16,
+   "revenue_aed": 6497.1,
+   "purchases": 20,
+   "new_customers": 17,
+   "wasted_aed": 590.03
   },
   {
    "date": "2026-09-27",
-   "spend_aed": 2022.22,
-   "revenue_aed": 5369.34,
-   "purchases": 20,
-   "new_customers": 12,
-   "wasted_aed": 628.14
+   "spend_aed": 2024.62,
+   "revenue_aed": 7991.08,
+   "purchases": 25,
+   "new_customers": 18,
+   "wasted_aed": 818.6
   },
   {
    "date": "2026-09-28",
-   "spend_aed": 2108.45,
-   "revenue_aed": 4657.94,
-   "purchases": 16,
-   "new_customers": 12,
-   "wasted_aed": 830.41
+   "spend_aed": 2110.94,
+   "revenue_aed": 8459.15,
+   "purchases": 26,
+   "new_customers": 22,
+   "wasted_aed": 780.8
   },
   {
    "date": "2026-09-29",
-   "spend_aed": 2165.67,
-   "revenue_aed": 8574.23,
-   "purchases": 27,
-   "new_customers": 23,
-   "wasted_aed": 857.89
+   "spend_aed": 2168.25,
+   "revenue_aed": 8127.37,
+   "purchases": 25,
+   "new_customers": 19,
+   "wasted_aed": 1101.17
   },
   {
    "date": "2026-09-30",
-   "spend_aed": 2348.33,
-   "revenue_aed": 4826.48,
-   "purchases": 18,
-   "new_customers": 16,
-   "wasted_aed": 1199.07
+   "spend_aed": 2351.14,
+   "revenue_aed": 7911.37,
+   "purchases": 26,
+   "new_customers": 18,
+   "wasted_aed": 896.02
   },
   {
    "date": "2026-10-01",
-   "spend_aed": 2252.83,
-   "revenue_aed": 7353.56,
-   "purchases": 23,
-   "new_customers": 17,
-   "wasted_aed": 1014.93
+   "spend_aed": 2255.52,
+   "revenue_aed": 6324.47,
+   "purchases": 21,
+   "new_customers": 15,
+   "wasted_aed": 816.47
   },
   {
    "date": "2026-10-02",
-   "spend_aed": 2029.55,
-   "revenue_aed": 5823.33,
-   "purchases": 20,
-   "new_customers": 12,
-   "wasted_aed": 1193.54
+   "spend_aed": 2031.96,
+   "revenue_aed": 7805.45,
+   "purchases": 26,
+   "new_customers": 21,
+   "wasted_aed": 818.82
   },
   {
    "date": "2026-10-03",
-   "spend_aed": 1942.56,
-   "revenue_aed": 6685.62,
-   "purchases": 21,
-   "new_customers": 16,
-   "wasted_aed": 824.38
+   "spend_aed": 1944.87,
+   "revenue_aed": 9514.7,
+   "purchases": 31,
+   "new_customers": 23,
+   "wasted_aed": 753.42
   },
   {
    "date": "2026-10-04",
-   "spend_aed": 1970.79,
-   "revenue_aed": 5430.59,
-   "purchases": 19,
-   "new_customers": 15,
-   "wasted_aed": 732.08
+   "spend_aed": 1973.13,
+   "revenue_aed": 5511.94,
+   "purchases": 18,
+   "new_customers": 12,
+   "wasted_aed": 770.97
   },
   {
    "date": "2026-10-05",
-   "spend_aed": 2205.5,
-   "revenue_aed": 5252.78,
-   "purchases": 19,
-   "new_customers": 13,
-   "wasted_aed": 674.72
+   "spend_aed": 2208.13,
+   "revenue_aed": 9903.42,
+   "purchases": 30,
+   "new_customers": 23,
+   "wasted_aed": 654.93
   },
   {
    "date": "2026-10-06",
-   "spend_aed": 2293.98,
-   "revenue_aed": 6910.77,
-   "purchases": 22,
-   "new_customers": 15,
-   "wasted_aed": 1057.25
+   "spend_aed": 2296.73,
+   "revenue_aed": 5233.93,
+   "purchases": 18,
+   "new_customers": 14,
+   "wasted_aed": 879.63
   },
   {
    "date": "2026-10-07",
-   "spend_aed": 2338.3,
-   "revenue_aed": 6479.42,
-   "purchases": 20,
+   "spend_aed": 2341.09,
+   "revenue_aed": 7921.37,
+   "purchases": 25,
    "new_customers": 19,
-   "wasted_aed": 1002.96
+   "wasted_aed": 950.56
   },
   {
    "date": "2026-10-08",
-   "spend_aed": 2266.88,
-   "revenue_aed": 6022.01,
+   "spend_aed": 2269.57,
+   "revenue_aed": 6566.4,
    "purchases": 21,
-   "new_customers": 16,
-   "wasted_aed": 933.09
+   "new_customers": 13,
+   "wasted_aed": 906.98
   },
   {
    "date": "2026-10-09",
-   "spend_aed": 2191.91,
-   "revenue_aed": 6490.67,
-   "purchases": 22,
-   "new_customers": 14,
-   "wasted_aed": 821.73
+   "spend_aed": 2194.5,
+   "revenue_aed": 8423.72,
+   "purchases": 28,
+   "new_customers": 17,
+   "wasted_aed": 885.55
   },
   {
    "date": "2026-10-10",
-   "spend_aed": 2187.53,
-   "revenue_aed": 8039.08,
-   "purchases": 25,
-   "new_customers": 16,
-   "wasted_aed": 868.5
+   "spend_aed": 2190.15,
+   "revenue_aed": 6648.44,
+   "purchases": 22,
+   "new_customers": 19,
+   "wasted_aed": 957.81
   },
   {
    "date": "2026-10-11",
-   "spend_aed": 2230.3,
-   "revenue_aed": 6608.95,
-   "purchases": 22,
-   "new_customers": 19,
-   "wasted_aed": 874.7
+   "spend_aed": 2233.0,
+   "revenue_aed": 8171.93,
+   "purchases": 26,
+   "new_customers": 22,
+   "wasted_aed": 910.71
   },
   {
    "date": "2026-10-12",
-   "spend_aed": 2377.54,
-   "revenue_aed": 6953.41,
-   "purchases": 22,
-   "new_customers": 17,
-   "wasted_aed": 896.32
+   "spend_aed": 2380.44,
+   "revenue_aed": 7623.26,
+   "purchases": 24,
+   "new_customers": 18,
+   "wasted_aed": 1029.2
   },
   {
    "date": "2026-10-13",
-   "spend_aed": 2501.44,
-   "revenue_aed": 6881.95,
-   "purchases": 23,
-   "new_customers": 17,
-   "wasted_aed": 1151.81
+   "spend_aed": 2504.43,
+   "revenue_aed": 5762.81,
+   "purchases": 19,
+   "new_customers": 15,
+   "wasted_aed": 1064.83
   },
   {
    "date": "2026-10-14",
-   "spend_aed": 2523.27,
-   "revenue_aed": 8724.22,
-   "purchases": 28,
-   "new_customers": 21,
-   "wasted_aed": 1146.55
+   "spend_aed": 2526.33,
+   "revenue_aed": 9968.72,
+   "purchases": 31,
+   "new_customers": 25,
+   "wasted_aed": 980.17
   },
   {
    "date": "2026-10-15",
-   "spend_aed": 2361.0,
-   "revenue_aed": 8447.55,
-   "purchases": 27,
-   "new_customers": 22,
-   "wasted_aed": 1167.34
+   "spend_aed": 2363.83,
+   "revenue_aed": 11255.46,
+   "purchases": 36,
+   "new_customers": 31,
+   "wasted_aed": 778.25
   },
   {
    "date": "2026-10-16",
-   "spend_aed": 2352.38,
-   "revenue_aed": 6515.02,
-   "purchases": 21,
-   "new_customers": 14,
-   "wasted_aed": 1033.44
+   "spend_aed": 2355.2,
+   "revenue_aed": 6630.09,
+   "purchases": 20,
+   "new_customers": 17,
+   "wasted_aed": 882.86
   },
   {
    "date": "2026-10-17",
-   "spend_aed": 2283.98,
-   "revenue_aed": 9400.41,
-   "purchases": 28,
-   "new_customers": 20,
-   "wasted_aed": 1068.92
+   "spend_aed": 2286.63,
+   "revenue_aed": 10317.69,
+   "purchases": 35,
+   "new_customers": 26,
+   "wasted_aed": 925.04
   },
   {
    "date": "2026-10-18",
-   "spend_aed": 2280.49,
-   "revenue_aed": 6704.48,
-   "purchases": 23,
-   "new_customers": 17,
-   "wasted_aed": 1107.7
+   "spend_aed": 2283.16,
+   "revenue_aed": 6424.66,
+   "purchases": 21,
+   "new_customers": 20,
+   "wasted_aed": 960.98
   },
   {
    "date": "2026-10-19",
-   "spend_aed": 2347.24,
-   "revenue_aed": 7380.38,
-   "purchases": 23,
-   "new_customers": 11,
-   "wasted_aed": 1173.57
+   "spend_aed": 2350.02,
+   "revenue_aed": 8129.77,
+   "purchases": 26,
+   "new_customers": 17,
+   "wasted_aed": 1073.58
   },
   {
    "date": "2026-10-20",
-   "spend_aed": 2506.95,
-   "revenue_aed": 8311.34,
+   "spend_aed": 2509.97,
+   "revenue_aed": 7655.5,
    "purchases": 25,
-   "new_customers": 19,
-   "wasted_aed": 1016.81
+   "new_customers": 20,
+   "wasted_aed": 960.11
   },
   {
    "date": "2026-10-21",
-   "spend_aed": 2460.6,
-   "revenue_aed": 9528.84,
-   "purchases": 30,
-   "new_customers": 24,
-   "wasted_aed": 1092.46
+   "spend_aed": 2463.54,
+   "revenue_aed": 8450.63,
+   "purchases": 26,
+   "new_customers": 17,
+   "wasted_aed": 1042.78
   },
   {
    "date": "2026-10-22",
-   "spend_aed": 2584.24,
-   "revenue_aed": 10821.41,
-   "purchases": 36,
-   "new_customers": 30,
-   "wasted_aed": 1037.26
+   "spend_aed": 2587.35,
+   "revenue_aed": 10544.27,
+   "purchases": 34,
+   "new_customers": 26,
+   "wasted_aed": 1005.61
   },
   {
    "date": "2026-10-23",
-   "spend_aed": 2437.95,
-   "revenue_aed": 3419.08,
-   "purchases": 12,
-   "new_customers": 9,
-   "wasted_aed": 934.75
+   "spend_aed": 2440.84,
+   "revenue_aed": 5631.3,
+   "purchases": 19,
+   "new_customers": 16,
+   "wasted_aed": 827.81
   },
   {
    "date": "2026-10-24",
-   "spend_aed": 2374.7,
-   "revenue_aed": 6681.92,
-   "purchases": 24,
-   "new_customers": 17,
-   "wasted_aed": 1032.17
+   "spend_aed": 2377.52,
+   "revenue_aed": 10421.08,
+   "purchases": 33,
+   "new_customers": 21,
+   "wasted_aed": 888.81
   },
   {
    "date": "2026-10-25",
-   "spend_aed": 2310.03,
-   "revenue_aed": 7465.02,
-   "purchases": 24,
-   "new_customers": 16,
-   "wasted_aed": 976.74
+   "spend_aed": 2312.76,
+   "revenue_aed": 8417.18,
+   "purchases": 28,
+   "new_customers": 20,
+   "wasted_aed": 717.3
   },
   {
    "date": "2026-10-26",
-   "spend_aed": 2457.61,
-   "revenue_aed": 10900.41,
-   "purchases": 36,
-   "new_customers": 28,
-   "wasted_aed": 1001.83
+   "spend_aed": 2460.64,
+   "revenue_aed": 7392.77,
+   "purchases": 23,
+   "new_customers": 17,
+   "wasted_aed": 879.96
   },
   {
    "date": "2026-10-27",
-   "spend_aed": 2623.05,
-   "revenue_aed": 11233.33,
-   "purchases": 36,
-   "new_customers": 28,
-   "wasted_aed": 895.49
+   "spend_aed": 2626.22,
+   "revenue_aed": 8239.14,
+   "purchases": 26,
+   "new_customers": 20,
+   "wasted_aed": 1120.3
   },
   {
    "date": "2026-10-28",
-   "spend_aed": 2747.24,
-   "revenue_aed": 8462.96,
-   "purchases": 28,
-   "new_customers": 20,
-   "wasted_aed": 1143.37
+   "spend_aed": 2750.43,
+   "revenue_aed": 7365.79,
+   "purchases": 23,
+   "new_customers": 15,
+   "wasted_aed": 1250.87
   },
   {
    "date": "2026-10-29",
-   "spend_aed": 2488.94,
-   "revenue_aed": 10964.75,
-   "purchases": 38,
-   "new_customers": 29,
-   "wasted_aed": 1081.83
+   "spend_aed": 2491.89,
+   "revenue_aed": 7568.47,
+   "purchases": 24,
+   "new_customers": 22,
+   "wasted_aed": 1098.68
   },
   {
    "date": "2026-10-30",
-   "spend_aed": 2404.84,
-   "revenue_aed": 10835.26,
-   "purchases": 35,
-   "new_customers": 26,
-   "wasted_aed": 1033.12
+   "spend_aed": 2407.7,
+   "revenue_aed": 7516.19,
+   "purchases": 25,
+   "new_customers": 21,
+   "wasted_aed": 1096.93
   },
   {
    "date": "2026-10-31",
-   "spend_aed": 2358.58,
-   "revenue_aed": 6493.75,
-   "purchases": 20,
-   "new_customers": 13,
-   "wasted_aed": 962.82
+   "spend_aed": 2361.4,
+   "revenue_aed": 5408.22,
+   "purchases": 19,
+   "new_customers": 17,
+   "wasted_aed": 1007.97
   },
   {
    "date": "2026-11-01",
-   "spend_aed": 2298.63,
-   "revenue_aed": 7544.15,
-   "purchases": 26,
-   "new_customers": 21,
-   "wasted_aed": 993.93
+   "spend_aed": 2301.39,
+   "revenue_aed": 4833.31,
+   "purchases": 18,
+   "new_customers": 15,
+   "wasted_aed": 1194.1
   },
   {
    "date": "2026-11-02",
-   "spend_aed": 2503.37,
-   "revenue_aed": 8014.37,
-   "purchases": 26,
-   "new_customers": 23,
-   "wasted_aed": 1106.02
+   "spend_aed": 2506.37,
+   "revenue_aed": 11349.82,
+   "purchases": 35,
+   "new_customers": 28,
+   "wasted_aed": 1142.04
   },
   {
    "date": "2026-11-03",
-   "spend_aed": 2592.6,
-   "revenue_aed": 8684.89,
-   "purchases": 28,
-   "new_customers": 21,
-   "wasted_aed": 1169.83
+   "spend_aed": 2595.68,
+   "revenue_aed": 11944.58,
+   "purchases": 38,
+   "new_customers": 25,
+   "wasted_aed": 1167.75
   },
   {
    "date": "2026-11-04",
-   "spend_aed": 2613.19,
-   "revenue_aed": 7843.57,
-   "purchases": 27,
+   "spend_aed": 2616.32,
+   "revenue_aed": 9292.46,
+   "purchases": 32,
    "new_customers": 24,
-   "wasted_aed": 1234.03
+   "wasted_aed": 967.07
   },
   {
    "date": "2026-11-05",
-   "spend_aed": 2526.65,
-   "revenue_aed": 9543.23,
-   "purchases": 31,
-   "new_customers": 23,
-   "wasted_aed": 1032.54
+   "spend_aed": 2529.68,
+   "revenue_aed": 8701.85,
+   "purchases": 28,
+   "new_customers": 16,
+   "wasted_aed": 858.07
   },
   {
    "date": "2026-11-06",
-   "spend_aed": 2467.39,
-   "revenue_aed": 7257.8,
-   "purchases": 22,
-   "new_customers": 17,
-   "wasted_aed": 1165.61
+   "spend_aed": 2470.37,
+   "revenue_aed": 8322.16,
+   "purchases": 25,
+   "new_customers": 18,
+   "wasted_aed": 985.57
   },
   {
    "date": "2026-11-07",
-   "spend_aed": 2466.82,
-   "revenue_aed": 8429.24,
-   "purchases": 27,
-   "new_customers": 19,
-   "wasted_aed": 1104.81
+   "spend_aed": 2469.82,
+   "revenue_aed": 9095.2,
+   "purchases": 28,
+   "new_customers": 24,
+   "wasted_aed": 895.91
   },
   {
    "date": "2026-11-08",
-   "spend_aed": 2570.18,
-   "revenue_aed": 6787.41,
-   "purchases": 20,
-   "new_customers": 17,
-   "wasted_aed": 1115.17
+   "spend_aed": 2573.26,
+   "revenue_aed": 10450.47,
+   "purchases": 33,
+   "new_customers": 26,
+   "wasted_aed": 898.93
   },
   {
    "date": "2026-11-09",
-   "spend_aed": 2659.57,
-   "revenue_aed": 6981.44,
-   "purchases": 22,
-   "new_customers": 17,
-   "wasted_aed": 1216.24
+   "spend_aed": 2662.74,
+   "revenue_aed": 9909.19,
+   "purchases": 31,
+   "new_customers": 22,
+   "wasted_aed": 870.02
   },
   {
    "date": "2026-11-10",
-   "spend_aed": 2902.05,
-   "revenue_aed": 10591.65,
-   "purchases": 36,
-   "new_customers": 26,
-   "wasted_aed": 1391.74
+   "spend_aed": 2905.52,
+   "revenue_aed": 10832.34,
+   "purchases": 35,
+   "new_customers": 30,
+   "wasted_aed": 1037.0
   },
   {
    "date": "2026-11-11",
-   "spend_aed": 2977.27,
-   "revenue_aed": 13513.94,
-   "purchases": 45,
-   "new_customers": 34,
-   "wasted_aed": 1103.21
+   "spend_aed": 2980.83,
+   "revenue_aed": 7848.4,
+   "purchases": 25,
+   "new_customers": 18,
+   "wasted_aed": 1084.84
   },
   {
    "date": "2026-11-12",
-   "spend_aed": 2730.54,
-   "revenue_aed": 10191.34,
-   "purchases": 33,
-   "new_customers": 29,
-   "wasted_aed": 1165.26
+   "spend_aed": 2733.76,
+   "revenue_aed": 8345.87,
+   "purchases": 28,
+   "new_customers": 21,
+   "wasted_aed": 1144.39
   },
   {
    "date": "2026-11-13",
-   "spend_aed": 2648.88,
-   "revenue_aed": 7605.15,
-   "purchases": 28,
-   "new_customers": 17,
-   "wasted_aed": 972.98
+   "spend_aed": 2652.07,
+   "revenue_aed": 6954.57,
+   "purchases": 23,
+   "new_customers": 22,
+   "wasted_aed": 848.3
   },
   {
    "date": "2026-11-14",
-   "spend_aed": 2542.74,
-   "revenue_aed": 8982.75,
-   "purchases": 33,
-   "new_customers": 28,
-   "wasted_aed": 1061.91
+   "spend_aed": 2545.81,
+   "revenue_aed": 9352.49,
+   "purchases": 30,
+   "new_customers": 24,
+   "wasted_aed": 1112.06
   },
   {
    "date": "2026-11-15",
-   "spend_aed": 2545.53,
-   "revenue_aed": 9058.07,
-   "purchases": 30,
+   "spend_aed": 2548.65,
+   "revenue_aed": 10049.49,
+   "purchases": 33,
    "new_customers": 24,
-   "wasted_aed": 1187.54
+   "wasted_aed": 1123.4
   },
   {
    "date": "2026-11-16",
-   "spend_aed": 2642.61,
-   "revenue_aed": 10260.02,
-   "purchases": 33,
-   "new_customers": 23,
-   "wasted_aed": 1080.29
+   "spend_aed": 2645.81,
+   "revenue_aed": 10196.11,
+   "purchases": 32,
+   "new_customers": 25,
+   "wasted_aed": 1240.6
   },
   {
    "date": "2026-11-17",
-   "spend_aed": 2730.1,
-   "revenue_aed": 6839.85,
-   "purchases": 22,
-   "new_customers": 15,
-   "wasted_aed": 1428.9
+   "spend_aed": 2733.39,
+   "revenue_aed": 11466.99,
+   "purchases": 39,
+   "new_customers": 25,
+   "wasted_aed": 1386.6
   },
   {
    "date": "2026-11-18",
-   "spend_aed": 2843.91,
-   "revenue_aed": 9925.84,
-   "purchases": 32,
-   "new_customers": 25,
-   "wasted_aed": 1407.42
+   "spend_aed": 2847.28,
+   "revenue_aed": 11368.14,
+   "purchases": 40,
+   "new_customers": 32,
+   "wasted_aed": 1498.95
   },
   {
    "date": "2026-11-19",
-   "spend_aed": 2689.68,
-   "revenue_aed": 8935.33,
-   "purchases": 32,
-   "new_customers": 28,
-   "wasted_aed": 1423.98
+   "spend_aed": 2692.88,
+   "revenue_aed": 9812.31,
+   "purchases": 30,
+   "new_customers": 22,
+   "wasted_aed": 1289.63
   },
   {
    "date": "2026-11-20",
-   "spend_aed": 2460.52,
-   "revenue_aed": 7895.01,
-   "purchases": 27,
-   "new_customers": 21,
-   "wasted_aed": 1162.68
+   "spend_aed": 2463.48,
+   "revenue_aed": 8320.91,
+   "purchases": 26,
+   "new_customers": 19,
+   "wasted_aed": 1265.84
   },
   {
    "date": "2026-11-21",
-   "spend_aed": 2379.55,
-   "revenue_aed": 6852.92,
-   "purchases": 22,
-   "new_customers": 17,
-   "wasted_aed": 1091.34
+   "spend_aed": 2382.44,
+   "revenue_aed": 5949.46,
+   "purchases": 20,
+   "new_customers": 13,
+   "wasted_aed": 1055.03
   },
   {
    "date": "2026-11-22",
-   "spend_aed": 2403.86,
-   "revenue_aed": 10119.07,
-   "purchases": 34,
-   "new_customers": 29,
-   "wasted_aed": 1068.98
+   "spend_aed": 2406.71,
+   "revenue_aed": 9353.37,
+   "purchases": 33,
+   "new_customers": 25,
+   "wasted_aed": 1122.22
   },
   {
    "date": "2026-11-23",
-   "spend_aed": 2592.31,
-   "revenue_aed": 7637.28,
-   "purchases": 26,
-   "new_customers": 21,
-   "wasted_aed": 1303.08
+   "spend_aed": 2595.4,
+   "revenue_aed": 8078.32,
+   "purchases": 24,
+   "new_customers": 17,
+   "wasted_aed": 1386.43
   },
   {
    "date": "2026-11-24",
-   "spend_aed": 2600.4,
-   "revenue_aed": 8236.1,
-   "purchases": 28,
-   "new_customers": 24,
-   "wasted_aed": 1158.1
+   "spend_aed": 2603.52,
+   "revenue_aed": 6871.73,
+   "purchases": 23,
+   "new_customers": 18,
+   "wasted_aed": 1419.92
   },
   {
    "date": "2026-11-25",
-   "spend_aed": 2645.2,
-   "revenue_aed": 10341.72,
-   "purchases": 31,
-   "new_customers": 24,
-   "wasted_aed": 1324.01
+   "spend_aed": 2648.32,
+   "revenue_aed": 11074.5,
+   "purchases": 32,
+   "new_customers": 21,
+   "wasted_aed": 1275.3
   },
   {
    "date": "2026-11-26",
-   "spend_aed": 3392.2,
-   "revenue_aed": 12730.06,
-   "purchases": 42,
-   "new_customers": 34,
-   "wasted_aed": 1587.35
+   "spend_aed": 3396.27,
+   "revenue_aed": 7028.76,
+   "purchases": 23,
+   "new_customers": 17,
+   "wasted_aed": 1838.28
   },
   {
    "date": "2026-11-27",
-   "spend_aed": 3133.86,
-   "revenue_aed": 6992.95,
-   "purchases": 25,
-   "new_customers": 24,
-   "wasted_aed": 1353.72
+   "spend_aed": 3137.65,
+   "revenue_aed": 10763.18,
+   "purchases": 37,
+   "new_customers": 31,
+   "wasted_aed": 1728.86
   },
   {
    "date": "2026-11-28",
-   "spend_aed": 2174.34,
-   "revenue_aed": 7773.68,
-   "purchases": 24,
-   "new_customers": 18,
-   "wasted_aed": 1261.24
+   "spend_aed": 2176.96,
+   "revenue_aed": 6190.73,
+   "purchases": 20,
+   "new_customers": 19,
+   "wasted_aed": 1394.99
   },
   {
    "date": "2026-11-29",
-   "spend_aed": 2167.86,
-   "revenue_aed": 8707.71,
-   "purchases": 28,
+   "spend_aed": 2170.4,
+   "revenue_aed": 10566.49,
+   "purchases": 36,
    "new_customers": 24,
-   "wasted_aed": 1236.06
+   "wasted_aed": 1285.01
   },
   {
    "date": "2026-11-30",
-   "spend_aed": 2266.46,
-   "revenue_aed": 8431.28,
-   "purchases": 27,
-   "new_customers": 24,
-   "wasted_aed": 1249.59
+   "spend_aed": 2269.16,
+   "revenue_aed": 5643.53,
+   "purchases": 19,
+   "new_customers": 14,
+   "wasted_aed": 1422.55
   },
   {
    "date": "2026-12-01",
-   "spend_aed": 2134.07,
-   "revenue_aed": 4723.18,
-   "purchases": 15,
-   "new_customers": 12,
-   "wasted_aed": 1182.71
+   "spend_aed": 1751.33,
+   "revenue_aed": 5670.15,
+   "purchases": 18,
+   "new_customers": 13,
+   "wasted_aed": 1070.35
   },
   {
    "date": "2026-12-02",
-   "spend_aed": 2217.2,
-   "revenue_aed": 8673.8,
-   "purchases": 28,
-   "new_customers": 19,
-   "wasted_aed": 975.3
+   "spend_aed": 2219.87,
+   "revenue_aed": 7550.24,
+   "purchases": 23,
+   "new_customers": 17,
+   "wasted_aed": 1260.36
   },
   {
    "date": "2026-12-03",
-   "spend_aed": 2119.61,
-   "revenue_aed": 8526.18,
-   "purchases": 29,
-   "new_customers": 20,
-   "wasted_aed": 1039.96
+   "spend_aed": 2122.16,
+   "revenue_aed": 6467.0,
+   "purchases": 21,
+   "new_customers": 13,
+   "wasted_aed": 946.66
   },
   {
    "date": "2026-12-04",
-   "spend_aed": 1963.58,
-   "revenue_aed": 6075.12,
-   "purchases": 19,
-   "new_customers": 12,
-   "wasted_aed": 1080.92
+   "spend_aed": 1965.91,
+   "revenue_aed": 5255.66,
+   "purchases": 16,
+   "new_customers": 10,
+   "wasted_aed": 1049.84
   },
   {
    "date": "2026-12-05",
-   "spend_aed": 1875.99,
-   "revenue_aed": 7959.66,
-   "purchases": 24,
-   "new_customers": 14,
-   "wasted_aed": 1021.3
+   "spend_aed": 1878.23,
+   "revenue_aed": 6347.39,
+   "purchases": 21,
+   "new_customers": 16,
+   "wasted_aed": 1011.83
   },
   {
    "date": "2026-12-06",
-   "spend_aed": 1907.26,
-   "revenue_aed": 3653.6,
-   "purchases": 12,
-   "new_customers": 8,
-   "wasted_aed": 1085.57
+   "spend_aed": 1909.53,
+   "revenue_aed": 7582.0,
+   "purchases": 27,
+   "new_customers": 20,
+   "wasted_aed": 1128.52
   },
   {
    "date": "2026-12-07",
-   "spend_aed": 2026.8,
-   "revenue_aed": 6054.25,
-   "purchases": 20,
-   "new_customers": 16,
-   "wasted_aed": 1294.0
+   "spend_aed": 2029.22,
+   "revenue_aed": 6117.24,
+   "purchases": 21,
+   "new_customers": 15,
+   "wasted_aed": 1181.93
   },
   {
    "date": "2026-12-08",
-   "spend_aed": 2210.62,
-   "revenue_aed": 10558.86,
-   "purchases": 33,
-   "new_customers": 28,
-   "wasted_aed": 1323.23
+   "spend_aed": 2213.25,
+   "revenue_aed": 3313.49,
+   "purchases": 11,
+   "new_customers": 9,
+   "wasted_aed": 1578.84
   },
   {
    "date": "2026-12-09",
-   "spend_aed": 2220.23,
-   "revenue_aed": 10328.36,
-   "purchases": 35,
-   "new_customers": 24,
-   "wasted_aed": 1449.76
+   "spend_aed": 2222.89,
+   "revenue_aed": 9562.91,
+   "purchases": 32,
+   "new_customers": 26,
+   "wasted_aed": 1464.95
   },
   {
    "date": "2026-12-10",
-   "spend_aed": 2041.27,
-   "revenue_aed": 7148.74,
-   "purchases": 25,
-   "new_customers": 22,
-   "wasted_aed": 1325.13
+   "spend_aed": 2043.67,
+   "revenue_aed": 5911.22,
+   "purchases": 21,
+   "new_customers": 13,
+   "wasted_aed": 1343.88
   },
   {
    "date": "2026-12-11",
-   "spend_aed": 1934.7,
-   "revenue_aed": 3114.48,
-   "purchases": 10,
-   "new_customers": 8,
-   "wasted_aed": 1226.14
+   "spend_aed": 1936.99,
+   "revenue_aed": 7843.99,
+   "purchases": 26,
+   "new_customers": 16,
+   "wasted_aed": 1305.33
   },
   {
    "date": "2026-12-12",
-   "spend_aed": 1841.27,
-   "revenue_aed": 6939.52,
-   "purchases": 23,
-   "new_customers": 20,
-   "wasted_aed": 1034.81
+   "spend_aed": 1843.47,
+   "revenue_aed": 5197.14,
+   "purchases": 17,
+   "new_customers": 14,
+   "wasted_aed": 1137.46
   },
   {
    "date": "2026-12-13",
-   "spend_aed": 1947.49,
-   "revenue_aed": 4118.84,
-   "purchases": 14,
-   "new_customers": 14,
-   "wasted_aed": 1033.98
+   "spend_aed": 1949.8,
+   "revenue_aed": 6597.96,
+   "purchases": 18,
+   "new_customers": 16,
+   "wasted_aed": 1250.12
   }
  ],
  "events": [
@@ -1814,13 +1814,13 @@
   },
   {
    "event": "Eid Al Etihad",
-   "start_date": "2026-12-01",
+   "start_date": "2026-12-02",
    "end_date": "2026-12-03",
    "type": "festival",
    "source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
    "moon_sighting": false,
    "date_basis": "fixed",
-   "basis_note": "Commemoration Day 1 Dec, National Day 2 and 3 Dec, fixed in the UAE public holiday schedule."
+   "basis_note": "National Day, 2 and 3 December, fixed in the UAE public holiday schedule."
   }
  ],
  "upcoming": {
@@ -1871,41 +1871,48 @@
    "per_window": [
     {
      "window": "2026-11-26 to 2026-11-30",
-     "delta": 0.691,
+     "delta": 0.472,
      "tagged_rows": 37,
      "plain_rows": 150
     },
     {
-     "window": "2026-12-01 to 2026-12-03",
-     "delta": 1.363,
-     "tagged_rows": 21,
-     "plain_rows": 78
+     "window": "2026-12-02 to 2026-12-03",
+     "delta": 0.577,
+     "tagged_rows": 14,
+     "plain_rows": 52
     },
     {
      "window": "2026-11-24 to 2026-12-04",
-     "delta": 0.666,
+     "delta": 0.045,
      "tagged_rows": 81,
      "plain_rows": 328
     },
     {
      "window": "2026-11-20 to 2026-12-10",
-     "delta": 0.267,
+     "delta": -0.144,
      "tagged_rows": 155,
      "plain_rows": 636
     },
     {
      "window": "2026-11-01 to 2026-12-13",
-     "delta": 0.632,
+     "delta": -0.092,
      "tagged_rows": 308,
      "plain_rows": 1485
     }
    ],
-   "min_delta": 0.267,
-   "max_delta": 1.363,
-   "claimable": true,
-   "claimed_delta": 0.267
+   "min_delta": -0.144,
+   "max_delta": 0.577,
+   "claimable": false,
+   "claimed_delta": 0.0
   },
-  "impact_claimable": true,
-  "no_claim_reason": ""
+  "impact_claimable": false,
+  "no_claim_reason": "Whether occasion tagged creative beats untagged creative in this account depends on where the window is drawn: the advantage runs from -0.14x to +0.58x across 5 windows of its own peak season. An effect that changes sign with the window is noise, so no AED figure is attached to a season here. The readiness gap above is still real, and it is measured, not estimated."
+ },
+ "waste_coverage": {
+  "waste_30d_aed": 38575.74,
+  "addressed_aed": 12126.61,
+  "addressed_pct": 31.4,
+  "remaining_aed": 26449.13,
+  "action_count": 2
  }
 }

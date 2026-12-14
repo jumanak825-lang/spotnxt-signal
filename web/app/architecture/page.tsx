@@ -51,7 +51,7 @@ export default function ArchitecturePage() {
 
         <ChartCard
           title="Data sources"
-          conclusion="Two layers are real: the UAE retail and religious calendar, and the competitor ads when a collected CSV is present. Everything from the brand's own account is simulated, because that needs an ad account, and it is labelled wherever it appears."
+          conclusion="One layer is real in this build: the UAE retail and religious calendar. Competitor ads become real when a collected Ad Library CSV is uploaded. Everything from the brand's own account is simulated and labelled."
         >
           <div className="overflow-x-auto rounded-md border">
             <Table className="min-w-[1000px]">

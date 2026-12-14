@@ -100,7 +100,7 @@ export default function CreativePage() {
 
         <ChartCard
           title="Ad fatigue"
-          conclusion={`${fatigue.counts.fatigued} ads are fatigued and ${fatigue.counts.watch} are worth watching, out of ${fatigue.ads.length} that ran in the last 14 days.`}
+          conclusion={`${fatigue.counts.fatigued} ${fatigue.counts.fatigued === 1 ? "ad is" : "ads are"} fatigued and ${fatigue.counts.watch} ${fatigue.counts.watch === 1 ? "is" : "are"} worth watching, out of ${fatigue.ads.length} that ran in the last 14 days.`}
           simulated
         >
           <FatigueTable ads={fatigue.ads} thresholds={fatigue.thresholds} />

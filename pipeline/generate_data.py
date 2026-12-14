@@ -101,8 +101,8 @@ def seasonality(d: date) -> float:
     # White Friday, the retailer led window around Black Friday 27 Nov 2026.
     if date(2026, 11, 26) <= d <= date(2026, 11, 30):
         lift *= 1.34
-    # Eid Al Etihad: Commemoration Day 1 Dec, National Day 2 and 3 Dec 2026.
-    if date(2026, 12, 1) <= d <= date(2026, 12, 3):
+    # Eid Al Etihad, UAE National Day: 2 and 3 December 2026.
+    if date(2026, 12, 2) <= d <= date(2026, 12, 3):
         lift *= 1.22
     # Dubai Shopping Festival opens 4 Dec 2026.
     if d >= date(2026, 12, 4):
@@ -160,12 +160,16 @@ def build_ad_plan(rng: np.random.Generator) -> pd.DataFrame:
     }
 
     adsets = []
-    for cid, _, obj in campaigns:
+    for cid, cname, obj in campaigns:
         for i, (aud, age, plc) in enumerate(adset_plan[cid], start=1):
             adsets.append(
                 {
                     "campaign_id": cid,
+                    # Carried through so the app can name an ad set the way a
+                    # media buyer would, rather than printing set_003_3.
+                    "campaign_name": cname,
                     "adset_id": f"{cid.replace('cmp', 'set')}_{i}",
+                    "adset_name": f"{aud.replace('_', ' ').title()} {age}, {cname}",
                     "objective": obj,
                     "audience_type": aud,
                     "age_band": age,
@@ -390,10 +394,10 @@ def build_ad_plan(rng: np.random.Generator) -> pd.DataFrame:
     plan["aov_base"] = rng.uniform(285, 415, len(plan))
 
     return plan.merge(
-        adsets[["adset_id", "campaign_id", "objective", "audience_type", "age_band", "placement"]].drop_duplicates(
+        adsets[["adset_id", "campaign_id", "campaign_name", "adset_name", "objective", "audience_type", "age_band", "placement"]].drop_duplicates(
             "adset_id"
         ),
-        on=["adset_id", "campaign_id", "objective", "audience_type", "age_band", "placement"],
+        on=["adset_id", "campaign_id", "campaign_name", "adset_name", "objective", "audience_type", "age_band", "placement"],
         how="left",
     )
 
@@ -637,25 +641,94 @@ def build_creatives(plan: pd.DataFrame, rng: np.random.Generator) -> pd.DataFram
 # crowded and long running.
 # ---------------------------------------------------------------------------
 
+# Several wordings per offer and language, so a table of long running ads
+# does not print the same sentence a dozen times. Picked with the seeded rng.
 COMP_HEADLINES = {
-    ("free_shipping", "en"): "Free delivery across the UAE",
-    ("free_shipping", "ar"): "توصيل مجاني لجميع إمارات الدولة",
-    ("free_shipping", "bilingual"): "Free UAE delivery | توصيل مجاني",
-    ("percent_off", "en"): "Up to 50% off the season edit",
-    ("percent_off", "ar"): "خصم يصل إلى ٥٠٪ على تشكيلة الموسم",
-    ("percent_off", "bilingual"): "Season sale | تخفيضات الموسم",
-    ("bundle", "en"): "Three piece abaya bundle",
-    ("bundle", "ar"): "باقة ثلاث قطع من العبايات",
-    ("bundle", "bilingual"): "Abaya bundle | باقة العبايات",
-    ("gift", "en"): "Free scarf with every order",
-    ("gift", "ar"): "شال مجاني مع كل طلب",
-    ("gift", "bilingual"): "Free gift | هدية مجانية",
-    ("bnpl", "en"): "Pay in 4, no interest",
-    ("bnpl", "ar"): "ادفع على ٤ دفعات بدون فوائد",
-    ("bnpl", "bilingual"): "Pay in 4 | قسّمها على ٤ دفعات",
-    ("none", "en"): "New season modest edit",
-    ("none", "ar"): "تشكيلة محتشمة لموسم جديد",
-    ("none", "bilingual"): "New edit | تشكيلة جديدة",
+    ("free_shipping", "en"): [
+        "Free delivery across the UAE",
+        "Free shipping, every emirate",
+        "Delivery on us, UAE wide",
+        "No delivery fee on any order",
+    ],
+    ("free_shipping", "ar"): [
+        "توصيل مجاني لجميع إمارات الدولة",
+        "شحن مجاني على كل الطلبات",
+        "توصيل مجاني بدون حد أدنى",
+    ],
+    ("free_shipping", "bilingual"): [
+        "Free UAE delivery | توصيل مجاني",
+        "Shipping on us | الشحن علينا",
+        "No delivery fee | بدون رسوم توصيل",
+    ],
+    ("percent_off", "en"): [
+        "Up to 50% off the season edit",
+        "Mid season cut, up to 40% off",
+        "The edit, now 30% off",
+    ],
+    ("percent_off", "ar"): [
+        "خصم يصل إلى ٥٠٪ على تشكيلة الموسم",
+        "تخفيضات منتصف الموسم حتى ٤٠٪",
+        "خصم ٣٠٪ على التشكيلة",
+    ],
+    ("percent_off", "bilingual"): [
+        "Season sale | تخفيضات الموسم",
+        "Up to 40% off | خصم حتى ٤٠٪",
+    ],
+    ("bundle", "en"): [
+        "Three piece abaya bundle",
+        "Build a two piece set and save",
+        "The everyday abaya bundle",
+    ],
+    ("bundle", "ar"): [
+        "باقة ثلاث قطع من العبايات",
+        "اختاري قطعتين ووفري",
+        "باقة العباية اليومية",
+    ],
+    ("bundle", "bilingual"): [
+        "Abaya bundle | باقة العبايات",
+        "Two piece set | طقم من قطعتين",
+    ],
+    ("gift", "en"): [
+        "Free scarf with every order",
+        "A gift in every parcel",
+        "Complimentary hijab with your order",
+    ],
+    ("gift", "ar"): [
+        "شال مجاني مع كل طلب",
+        "هدية مع كل طلبية",
+        "حجاب مجاني مع طلبك",
+    ],
+    ("gift", "bilingual"): [
+        "Free gift | هدية مجانية",
+        "Scarf on us | شال مجاني",
+    ],
+    ("bnpl", "en"): [
+        "Pay in 4, no interest",
+        "Split it over four payments",
+        "Buy now, pay in instalments",
+    ],
+    ("bnpl", "ar"): [
+        "ادفع على ٤ دفعات بدون فوائد",
+        "قسّمي طلبك على أربع دفعات",
+    ],
+    ("bnpl", "bilingual"): [
+        "Pay in 4 | قسّمها على ٤ دفعات",
+        "Instalments | تقسيط بدون فوائد",
+    ],
+    ("none", "en"): [
+        "New season modest edit",
+        "The new arrivals edit",
+        "Everyday modest essentials",
+    ],
+    ("none", "ar"): [
+        "تشكيلة محتشمة لموسم جديد",
+        "وصل حديثاً",
+        "أساسيات يومية محتشمة",
+    ],
+    ("none", "bilingual"): [
+        "New edit | تشكيلة جديدة",
+        "Just in | وصل حديثاً",
+    ],
 }
 
 
@@ -717,6 +790,8 @@ def build_competitors(rng: np.random.Generator) -> pd.DataFrame:
                 hook = "offer"
             else:
                 hook = str(rng.choice(["product_demo", "problem"]))
+            bank = COMP_HEADLINES[(offer, lang)]
+            headline = bank[int(rng.integers(0, len(bank)))]
             rows.append(
                 {
                     "snapshot_date": SNAPSHOT.isoformat(),
@@ -739,8 +814,8 @@ def build_competitors(rng: np.random.Generator) -> pd.DataFrame:
                     "offer_type": offer,
                     "discount_pct": int(rng.choice([30, 40, 50])) if offer == "percent_off" else 0,
                     "occasion": occasion,
-                    "headline": COMP_HEADLINES[(offer, lang)],
-                    "primary_text": COMP_HEADLINES[(offer, lang)]
+                    "headline": headline,
+                    "primary_text": headline
                     + ". Shop the modest edit.",
                     "landing_domain": "brand-"
                     + brand.split()[1].lower()
@@ -786,10 +861,10 @@ def build_calendar() -> pd.DataFrame:
         ("White Friday", "2026-11-26", "2026-11-30", "sale", "", "no",
          "estimated", "Retailer led, with no official date. Estimated from Black Friday, "
                       "27 Nov 2026, which is the day after the fourth Thursday in November."),
-        # Commemoration Day and National Day are fixed by the holiday schedule.
-        ("Eid Al Etihad", "2026-12-01", "2026-12-03", "festival", uae_gov, "no",
-         "fixed", "Commemoration Day 1 Dec, National Day 2 and 3 Dec, fixed in the UAE "
-                  "public holiday schedule."),
+        # National Day is fixed in the UAE public holiday schedule.
+        ("Eid Al Etihad", "2026-12-02", "2026-12-03", "festival", uae_gov, "no",
+         "fixed", "National Day, 2 and 3 December, fixed in the UAE public holiday "
+                  "schedule."),
     ]
     return pd.DataFrame(
         rows,

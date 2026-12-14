@@ -22,7 +22,7 @@ export default function OverviewPage() {
     spend: `${meta.counts.ads} ads across ${meta.counts.adsets} ad sets and ${meta.counts.campaigns} campaigns.`,
     roas: `Breakeven is ${multiple(kpis.secondary.breakeven_roas, 1)} at a ${meta.assumptions.find((a) => a.key === "gross_margin")?.value} gross margin.`,
     cpa: `${kpis.secondary.purchases} purchases, ${kpis.secondary.new_customers} of them new customers.`,
-    wasted_spend: `${percent(kpis.secondary.wasted_share_pct, 0)} of spend, on ads past the learning phase returning under their own breakeven. A discounted ad needs more than 2.0x: at 30% off it needs 3.5x.`,
+    wasted_spend: `${percent(kpis.secondary.wasted_share_pct, 0)} of spend, on ads past the learning phase returning under their own breakeven. A discounted ad needs more than 2.0x: at 30% off it needs 3.5x. The pause and offer actions reach ${aed(kpis.waste_coverage.addressed_aed)} of it, ${percent(kpis.waste_coverage.addressed_pct, 0)}. The rest sits in ads not yet flagged.`,
   };
 
   return (

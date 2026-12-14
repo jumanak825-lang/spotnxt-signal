@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T15:38:19Z",
+ "generated_at": "2026-12-14T16:06:27Z",
  "seed": 42,
  "brand_name": "Demo Brand (simulated)",
  "brand_is_simulated": true,
@@ -53,11 +53,11 @@
   },
   {
    "layer": "Calendar",
-   "source": "Dubai 2027 retail calendar, UAE Astronomy Centre estimates",
+   "source": "UAE government public holiday schedule, Khaleej Times and Gulf News date reports",
    "status": "real",
    "gives": "Festival, sale and religious dates with source links",
-   "limit": "Moon sighting can shift Ramadan and Eid by a day.",
-   "note": "Dates are real and each row carries its source URL."
+   "limit": "Moon sighting can shift Ramadan and Eid by a day. White Friday is estimated and has no official date, so it carries no source.",
+   "note": "Dates are real. Each row records how its date is known: fixed, announced, moon sighting or estimated."
   },
   {
    "layer": "Commerce",
@@ -144,7 +144,7 @@
   {
    "key": "holdout",
    "label": "Driver model holdout",
-   "value": "last 4 weeks, R2 0.26, MAE 1.65",
+   "value": "last 4 weeks, R2 0.37, MAE 1.57",
    "note": "Time based split. Reported as measured, not tuned to look good."
   }
  ],

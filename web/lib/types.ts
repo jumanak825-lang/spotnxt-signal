@@ -69,6 +69,15 @@ export interface OccasionAdvantage {
   claimed_delta: number;
 }
 
+export interface WasteCoverage {
+  waste_30d_aed: number;
+  /** Spend the pause and offer actions actually reach. */
+  addressed_aed: number;
+  addressed_pct: number;
+  remaining_aed: number;
+  action_count: number;
+}
+
 export interface Upcoming {
   today: string;
   lead_window_days: number;
@@ -95,6 +104,7 @@ export interface Kpis {
   daily: DailyPoint[];
   events: CalendarEvent[];
   upcoming: Upcoming;
+  waste_coverage: WasteCoverage;
 }
 
 /* ------------------------------------------------------------- drivers.json */

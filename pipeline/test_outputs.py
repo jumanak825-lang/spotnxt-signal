@@ -286,6 +286,127 @@ def main() -> int:
                 )
                 check(cb <= brands, "a cell has more brands than the whole set")
 
+    # ------------------------------------------------------------------
+    # Second review. One check per defect, so none can come back quietly.
+    # ------------------------------------------------------------------
+    if "kpis.json" in loaded:
+        kp = loaded["kpis.json"]
+        # 1. Eid Al Etihad is National Day, 2 and 3 December. Two days.
+        eid = next((e for e in kp["events"] if e["event"] == "Eid Al Etihad"), None)
+        check(eid is not None, "Eid Al Etihad is missing from the calendar")
+        if eid:
+            check(
+                eid["start_date"] == "2026-12-02" and eid["end_date"] == "2026-12-03",
+                f"Eid Al Etihad should run 2 to 3 Dec, got {eid['start_date']} to "
+                f"{eid['end_date']}",
+            )
+            check(
+                "Commemoration" not in eid["basis_note"],
+                "Eid Al Etihad still claims Commemoration Day, which the cited "
+                "u.ae page does not list under National Day",
+            )
+        # 7b. The waste the plan actually reaches is computed, not asserted.
+        wc = kp.get("waste_coverage")
+        check(wc is not None, "kpis.json carries no waste_coverage block")
+        if wc:
+            check(
+                abs(wc["addressed_aed"] + wc["remaining_aed"] - wc["waste_30d_aed"]) < 1.0,
+                "waste coverage parts do not add up to the waste total",
+            )
+            check(
+                0 <= wc["addressed_pct"] <= 100,
+                f"waste addressed share out of range: {wc['addressed_pct']}",
+            )
+
+    if "actions.json" in loaded:
+        acts = loaded["actions.json"]["actions"]
+        # 3. The action type label every surface renders.
+        for a in acts:
+            if a["type"] == "pause_fatigued":
+                check(
+                    a["type_label"] == "Pause underperforming ads",
+                    f"{a['id']} still labelled {a['type_label']!r}",
+                )
+        # 4. The offer sentence must quote a breakeven computed at the
+        #    discount it prints, not at the unrounded average behind it.
+        import re as _re
+        for a in acts:
+            if a["type"] != "offer_correction":
+                continue
+            shown = a["evidence"]["deep"].get("shown_discount_pct")
+            check(shown is not None, f"{a['id']} does not record the discount it shows")
+            m = _re.search(r"At (\d+)% off", a["reason"])
+            check(m is not None, f"{a['id']} reason does not state the discount")
+            if m and shown is not None:
+                check(
+                    int(m.group(1)) == int(shown),
+                    f"{a['id']} says {m.group(1)}% off but computed at {shown}%",
+                )
+            be = a["evidence"]["deep"]["breakeven_roas"]
+            m2 = _re.search(r"breakeven rises to ([\d.]+)x", a["reason"])
+            if m2:
+                check(
+                    abs(float(m2.group(1)) - round(be, 1)) < 0.05,
+                    f"{a['id']} reason says {m2.group(1)}x but evidence says "
+                    f"{be}x: the text and the table must agree",
+                )
+        # 5. Seasonal windows must not overlap, or the same days pay twice.
+        windows = [
+            (a["evidence"]["start_date"], a["evidence"]["end_date"])
+            for a in acts
+            if a["type"] == "seasonal_prep"
+        ]
+        for i, (s1, e1) in enumerate(windows):
+            for s2, e2 in windows[i + 1 :]:
+                check(
+                    s1 > e2 or s2 > e1,
+                    f"two seasonal actions overlap: {s1} to {e1} and {s2} to {e2}",
+                )
+        for a in acts:
+            if a["type"] == "seasonal_prep":
+                check(
+                    "season_total_aed" in a["evidence"]
+                    and "window_days" in a["evidence"],
+                    f"{a['id']} does not say what the whole season is worth",
+                )
+        # 9. Titles read as a person would write them.
+        for a in acts:
+            check(
+                not _re.search(r"\b(english|arabic|bilingual) copy\b", a["title"]),
+                f"{a['id']} has an uncapitalised language: {a['title']!r}",
+            )
+            check(
+                not _re.search(r"\bset_\d{3}_\d\b", a["title"]),
+                f"{a['id']} prints a raw ad set id: {a['title']!r}",
+            )
+
+    # 6. A hit rate from a handful of measurements must not move confidence.
+    if "ledger.json" in loaded and "actions.json" in loaded:
+        led = loaded["ledger.json"]
+        for h in led["hit_rate_by_type"]:
+            check(
+                "measured" in h and h["measured"] >= 1,
+                f"{h['type']} reports a hit rate with no measured count",
+            )
+        thin = {h["type"] for h in led["hit_rate_by_type"] if h["measured"] < 5}
+        for a in loaded["actions.json"]["actions"]:
+            if a["type"] in thin:
+                check(
+                    "% of the time" not in a["confidence_reason"],
+                    f"{a['id']} quotes a percentage hit rate off "
+                    f"fewer than 5 measurements: {a['confidence_reason']!r}",
+                )
+
+    # 9. Competitor ad copy should not be one sentence repeated.
+    if "competitors.json" in loaded:
+        longest = loaded["competitors.json"]["long_running"][:12]
+        heads = {r["headline"] for r in longest}
+        check(
+            len(heads) >= 3,
+            f"the longest running table shows only {len(heads)} distinct "
+            f"headlines across {len(longest)} ads",
+        )
+
     print(f"{checks} checks run")
     if failures:
         print(f"\n{len(failures)} FAILED:")

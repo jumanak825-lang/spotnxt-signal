@@ -138,7 +138,8 @@ export function FatigueTable({
           Fatigued means link CTR down {thresholds.ctr_drop_pct}% or more against the
           ad&apos;s own first week and frequency above {thresholds.frequency}. Each ad
           is judged against its own breakeven, which rises with its discount: 2.0x at
-          full price, 3.5x at 30% off.
+          full price, 3.5x at 30% off. Fatigue and economics are separate: an ad can
+          be unfatigued and still lose money, so both are shown.
         </p>
       </div>
 
@@ -181,7 +182,8 @@ export function FatigueTable({
                   );
                 })}
                 <TableHead className="h-10 text-xs">CTR trend</TableHead>
-                <TableHead className="h-10 text-xs">State</TableHead>
+                <TableHead className="h-10 text-xs">Fatigue</TableHead>
+                <TableHead className="h-10 text-xs">Economics</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -235,6 +237,19 @@ export function FatigueTable({
                   </TableCell>
                   <TableCell>
                     <FatiguePill flag={ad.flag} />
+                  </TableCell>
+                  <TableCell>
+                    <span
+                      className={cn(
+                        "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                        ad.below_breakeven
+                          ? "bg-danger-bg text-danger-fg"
+                          : "bg-success-bg text-success-fg",
+                      )}
+                      title={`${multiple(ad.roas_14d)} against a breakeven of ${multiple(ad.breakeven_roas)} at ${ad.discount_pct}% off`}
+                    >
+                      {ad.below_breakeven ? "Below breakeven" : "Clears breakeven"}
+                    </span>
                   </TableCell>
                 </TableRow>
               ))}
